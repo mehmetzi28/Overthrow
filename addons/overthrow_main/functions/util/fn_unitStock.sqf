@@ -103,6 +103,17 @@ if !(isNil "_theseItems") then {
     } forEach (_theseItems);
 
     _theseItems = _theseItems - [objNull];
-    _items = _theseItems call BIS_fnc_consolidateArray;
+
+    // Same result as BIS_fnc_consolidateArray, which gets very slow with a lot of items
+    private _indexes = createHashMap;
+    {
+        private _index = _indexes getOrDefault [_x, -1];
+        if (_index < 0) then {
+            _indexes set [_x, _items pushBack [_x, 1]];
+        } else {
+            private _entry = _items select _index;
+            _entry set [1, (_entry select 1) + 1];
+        };
+    } forEach (_theseItems);
 };
 _items;

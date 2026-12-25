@@ -3,6 +3,12 @@ if (_target isEqualTo player) exitWith {};
 
 if ((nearestObjects [player, OT_portBuilding, 30]) isEqualTo []) exitWith {};
 
+// Without this, pressing the button again during the progress bar paid for the same cargo twice
+if (missionNamespace getVariable ["OT_exporting", false]) exitWith {
+    "Already exporting, please wait" call OT_fnc_notifyMinor;
+};
+OT_exporting = true;
+
 private _town = player call OT_fnc_nearestTown;
 private _doillegal = false;
 if (_town in (server getVariable ["NATOabandoned", []])) then {
@@ -15,11 +21,40 @@ if (_town in (server getVariable ["NATOabandoned", []])) then {
 [5, false] call OT_fnc_progressBar;
 sleep 5;
 
+if (!alive player || { !alive _target } || { (vehicle player) isNotEqualTo _target } || { (nearestObjects [player, OT_portBuilding, 30]) isEqualTo [] }) exitWith {
+    OT_exporting = false;
+    "Export cancelled, you left the port or the vehicle" call OT_fnc_notifyMinor;
+};
+
+// Everything can be sold, so detach attachments and unload magazines to sell them separately
+if (_doillegal) then {
+    isNil {
+        {
+            private _container = _x;
+            private _weapons = weaponsItemsCargo _container;
+            if (_weapons isNotEqualTo []) then {
+                clearWeaponCargoGlobal _container;
+                {
+                    [_x, 1, _container] call OT_fnc_dumpWeapon;
+                } forEach _weapons;
+            };
+        } forEach ([_target] + ((everyContainer _target) apply { _x select 1 }));
+    };
+};
+
 private _combinedItems = OT_allItems + OT_allBackpacks + OT_Resources;
 private _total = 0;
 
+// Backpacks and vests go last, otherwise the items inside them would be lost
+private _stock = _target call OT_fnc_unitStock;
+private _fnc_isContainer = {
+    params ["_cls"];
+    _cls isKindOf "Bag_Base" || { getText (configFile >> "CfgWeapons" >> _cls >> "ItemInfo" >> "containerClass") isNotEqualTo "" }
+};
+_stock = (_stock select { !([_x select 0] call _fnc_isContainer) }) + (_stock select { [_x select 0] call _fnc_isContainer });
+
 {
-    _x params ["_cls", "_qty"];
+    _x params ["_cls"];
     if ((_doillegal || _cls in _combinedItems) && !(_cls in OT_allClothing)) then {
         private _baseprice = [OT_nation, _cls, 0] call OT_fnc_getSellPrice;
         private _costprice = round (_baseprice * 0.6); //The cost of export
@@ -30,58 +65,11 @@ private _total = 0;
             _costprice = round (_baseprice * 0.3);
         };
 
-        _total = _total + (_costprice * _qty);
-
-        private _noncontaineritems = ((weaponCargo _target) + (itemCargo _target) + (magazineCargo _target) + (backpackCargo _target)) call BIS_fnc_consolidateArray;
-        private _ncqty = 0;
-        {
-            _x params ["_thiscls", "_thisqty"];
-            if (_thiscls isEqualTo _cls) exitWith {
-                _ncqty = _thisqty;
-            };
-        } forEach (_noncontaineritems);
-        if (_ncqty > 0) then {
-            if !([_target, _cls, _ncqty] call CBA_fnc_removeItemCargo) then {
-                if !([_target, _cls, _ncqty] call CBA_fnc_removeWeaponCargo) then {
-                    if !([_target, _cls, _ncqty] call CBA_fnc_removeMagazineCargo) then {
-                        if !([_target, _cls, _ncqty] call CBA_fnc_removeBackpackCargo) then {};
-                    };
-                };
-            };
-        };
-        _qty = _qty - _ncqty;
-        if (_qty > 0) then {
-            //still need to find more items in backpacks, uniforms etc
-            {
-                _x params ["_itemcls", "_item"];
-                {
-                    _x params ["_c", "_q"];
-                    if (_c isEqualTo _cls) exitWith {
-                        [_item, _cls, _q] call CBA_fnc_removeItemCargo;
-                        _qty = _qty - _q;
-                    };
-                } forEach ((itemCargo _item) call BIS_fnc_consolidateArray);
-                if (_qty > 0) then {
-                    {
-                        _x params ["_c", "_q"];
-                        if (_c isEqualTo _cls) exitWith {
-                            [_item, _cls, _q] call CBA_fnc_removeWeaponCargo;
-                            _qty = _qty - _q;
-                        };
-                    } forEach ((weaponCargo _item) call BIS_fnc_consolidateArray);
-                };
-                if (_qty > 0) then {
-                    {
-                        _x params ["_c", "_q"];
-                        if (_c isEqualTo _cls) exitWith {
-                            [_item, _cls, _q] call CBA_fnc_removeMagazineCargo;
-                            _qty = _qty - _q;
-                        };
-                    } forEach ((magazineCargo _item) call BIS_fnc_consolidateArray);
-                };
-            } forEach (everyContainer _target);
-        };
+        // Only pay for what was really taken
+        private _removed = [_target, _cls] call OT_fnc_removeStock;
+        _total = _total + (_costprice * _removed);
     };
-} forEach (_target call OT_fnc_unitStock);
+} forEach _stock;
 
 [_total] call OT_fnc_money;
+OT_exporting = false;
