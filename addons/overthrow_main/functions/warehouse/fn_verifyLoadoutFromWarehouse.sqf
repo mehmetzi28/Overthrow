@@ -8,6 +8,7 @@ private _warehouse = [_unit] call OT_fnc_nearestWarehouse;
 if (isNull _warehouse) exitWith { hint "No warehouse near by!" };
 
 private _ignore = [];
+private _missing = [];
 {
     _x params [["_cls", ""], ["_count", 0]];
     if !(_cls in _ignore) then {

@@ -305,13 +305,14 @@ buildOnMouseUp = {
                     private _ownedWarehouses = warehouse getVariable ["owned", []];
                     _ownedWarehouses pushBack _created;
                     warehouse setVariable ["owned", _ownedWarehouses, true];
+                    OT_warehouseLocationCache = createHashMap; // Places without a warehouse nearby are remembered too
                 };
 
                 if (modeCode != "") then {
                     _created setVariable ["OT_init", modeCode, true];
                     [_created, modeValue, modeCode] remoteExec ["OT_fnc_initBuilding", 2];
                 };
-                private _clu = createVehicle ["Land_ClutterCutter_large_F", (getPos modeTarget), [], 0, "CAN_COLLIDE"];
+                private _clu = createVehicle ["Land_ClutterCutter_large_F", (getPos _created), [], 0, "CAN_COLLIDE"];
                 _clu enableDynamicSimulation true;
             };
             deleteVehicle modeVisual;

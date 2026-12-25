@@ -59,7 +59,8 @@ private _count = 0;
 sleep 2;
 
 //Send ground forces by land
-if (_strength >= 150) then {
+//Without a base in reach by land, somebody always comes by air
+if (_strength >= 150 || _ground isEqualTo []) then {
     {
         _x params ["_obpos", "_name", "_pri"];
 

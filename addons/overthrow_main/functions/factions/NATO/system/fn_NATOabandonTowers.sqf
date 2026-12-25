@@ -25,7 +25,7 @@ private _abandoned = server getVariable ["NATOabandoned", []];
                 _abandoned pushBack _name;
                 _name setMarkerColor "ColorGUER";
                 format ["Resistance has captured the %1 tower", _name] remoteExec ["OT_fnc_notifyGood", 0, false];
-                _resources = _resources - 100;
+                server setVariable ["NATOresources", (server getVariable ["NATOresources", 2000]) - 100];
                 _countered = true;
                 format ["%1_restrict", _name] setMarkerAlpha 0;
             };

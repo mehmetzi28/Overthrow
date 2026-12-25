@@ -14,10 +14,10 @@ if ((allPlayers - (entities "HeadlessClient_F")) isEqualTo []) exitWith {};
 
 private _phase = server getVariable ["commanderPhase", 0];
 private _diff = server getVariable ["OT_difficulty", 1];
-private _timer = ((server getVariable ["commanderTimer", 0]) - 10) max 0;
 
 // Nobody is in command
 if (_phase isNotEqualTo 1) exitWith {
+    private _timer = ((server getVariable ["commanderTimer", 0]) - 10) max 0;
     server setVariable ["commanderTimer", _timer];
     if (_timer > 0) exitWith {};
     if (_phase isEqualTo 0 && { (server getVariable ["commanderKills", 0]) < ([40, 25, 15] select _diff) }) exitWith {};
@@ -33,12 +33,23 @@ if ((spawner getVariable ["commanderPostAttacked", false]) && { !([server getVar
 
 private _order = server getVariable ["commanderOrder", []];
 if (_order isEqualTo []) exitWith {
-    server setVariable ["commanderTimer", _timer];
-    if (_timer > 0) exitWith {};
+    // Without interruption, his death or a broken order set the timer as well
+    private _ready = false;
+    isNil {
+        if ((server getVariable ["commanderPhase", 0]) isNotEqualTo 1) exitWith {};
+        private _timer = ((server getVariable ["commanderTimer", 0]) - 10) max 0;
+        server setVariable ["commanderTimer", _timer];
+        _ready = _timer isEqualTo 0;
+    };
+    if !(_ready) exitWith {};
     // He waits for the outcome of a battle
     if ((server getVariable ["NATOattacking", ""]) isNotEqualTo "") exitWith {};
     if !([] call OT_fnc_commanderIssueOrder) then {
-        server setVariable ["commanderTimer", 120];
+        isNil {
+            if ((server getVariable ["commanderPhase", 0]) isEqualTo 1) then {
+                server setVariable ["commanderTimer", 120];
+            };
+        };
     };
 };
 

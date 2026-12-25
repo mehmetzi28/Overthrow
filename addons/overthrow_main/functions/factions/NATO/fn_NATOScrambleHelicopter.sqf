@@ -56,7 +56,7 @@ if !(isNil "_from") then {
 
     waitUntil {
         sleep 10;
-        alive _veh && time > _timeout;
+        !alive _veh || { time > _timeout } || { (units _group) findIf { alive _x } isEqualTo -1 };
     };
 
     while { (waypoints _group) isNotEqualTo [] } do {
@@ -72,7 +72,7 @@ if !(isNil "_from") then {
 
     waitUntil {
         sleep 10;
-        (alive _veh && (_veh distance _frompos) < 150) || !alive _veh;
+        (alive _veh && (_veh distance _frompos) < 150) || !alive _veh || { (units _group) findIf { alive _x } isEqualTo -1 };
     };
 
     if (alive _veh) then {

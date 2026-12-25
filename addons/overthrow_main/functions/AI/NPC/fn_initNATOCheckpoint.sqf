@@ -109,10 +109,10 @@ while { !(isNil "_group") && (units _group) isNotEqualTo [] } do {
                             if (_cls in OT_illegalItems) then {
                                 private _count = _x select 1;
                                 if (!isNull objectParent _unit) then {
-                                    [_unit, _cls, _count] call CBA_fnc_removeItemCargo;
+                                    [objectParent _unit, _cls, _count] call CBA_fnc_removeItemCargo;
                                 } else {
                                     for "_i" from 1 to _count do {
-                                        _unit removeItem _cls;
+                                        [_unit, _cls] remoteExec ["removeItem", _unit, false];
                                     };
                                 };
                                 _foundillegal = true;
@@ -139,7 +139,7 @@ while { !(isNil "_group") && (units _group) isNotEqualTo [] } do {
                                 {
                                     _x setCaptive false;
                                     [_x] call OT_fnc_revealToNATO;
-                                } forEach (units vehicle _unit);
+                                } forEach (crew vehicle _unit);
                             };
                         };
                         [[_leader, _msg], { (_this select 0) globalChat (_this select 1) }] remoteExec ["call", _x, false];

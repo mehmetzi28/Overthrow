@@ -16,12 +16,14 @@ private _outofspawndistance = [];
         };
     };
 } forEach (OT_allTowns);
+if (_outofspawndistance isEqualTo []) exitWith { [] };
 private _destinationName = selectRandom _outofspawndistance;
 private _posTown = server getVariable [_destinationName, []];
 
 private _building = [_posTown, OT_allHouses] call OT_fnc_getRandomBuilding;
+if !(_building isEqualType objNull) exitWith { [] };
 private _destination = selectRandom (_building buildingPos -1);
-if (isNil "_destination") exitWith {};
+if (isNil "_destination") exitWith { [] };
 if (_destination isEqualTo [0, 0, 0]) then { _destination = _posTown getPos [random 600, random 360] };
 private _params = [_faction, _destination, _destinationName, _jobid];
 private _markerPos = _destination; //randomize the marker position a bit
@@ -67,6 +69,7 @@ private _title = format ["%1 Traitor in %2", _factionName, _destinationName];
         private _count = 0;
         private _bgroup = createGroup [blufor, true];
         _bgroup setVariable ["VCM_TOUGHSQUAD", true, true];
+        spawner setVariable [format ["fugitiveguards%1", _jobid], _bgroup, false];
         _bgroup setVariable ["VCM_NORESCUE", true, true];
         while { (_count < _numGoons) } do {
             private _start = [[[_destination, 5]]] call BIS_fnc_randomPos;
@@ -117,7 +120,7 @@ private _title = format ["%1 Traitor in %2", _factionName, _destinationName];
             format ["Incoming message from %1: Traitor has been alerted.", _factionName] remoteExec ["OT_fnc_notifyMinor", 0, false];
             private _wp = group _civ addWaypoint [[[[_destination, 500]]] call BIS_fnc_randomPos, 0];
             _wp setWaypointSpeed "FULL";
-            _wp setWaypointCombatMode "COMBAT";
+            _wp setWaypointCombatMode "RED";
             _civ setVariable ["OT_fugitiveAlerted", true, false];
         };
     },
@@ -147,6 +150,8 @@ private _title = format ["%1 Traitor in %2", _factionName, _destinationName];
         //Clean up
         private _civ = spawner getVariable [format ["fugitive%1", _jobid], objNull];
         [group _civ] call OT_fnc_cleanup;
+        [spawner getVariable [format ["fugitiveguards%1", _jobid], grpNull]] call OT_fnc_cleanup;
+        spawner setVariable [format ["fugitiveguards%1", _jobid], nil, false];
         spawner setVariable [format ["fugitive%1", _jobid], nil, false];
     },
     _params

@@ -18,7 +18,7 @@ private _data = [];
                 private _pos = buildingpositions getVariable [_buildid, []];
                 if (_pos isEqualTo []) then {
                     //fallback to current pos
-                    _v = getPos player;
+                    _v = getPos _player;
                 } else {
                     _v = _pos;
                 };

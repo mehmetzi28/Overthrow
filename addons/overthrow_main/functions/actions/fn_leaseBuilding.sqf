@@ -16,7 +16,7 @@ if (damage _building isEqualTo 1) exitWith {
             owners setVariable ["damagedBuildings", _damaged, true];
         };
     } else {
-        format ["You need $%1", [_price, 1, 0, true] call CBA_fnc_formatNumber];
+        format ["You need $%1", [_price, 1, 0, true] call CBA_fnc_formatNumber] call OT_fnc_notifyMinor;
     };
 };
 if (typeOf _building == OT_policeStation) exitWith { [] call OT_fnc_policeDialog };
@@ -57,6 +57,9 @@ if (_b isEqualType []) then {
 };
 if (_err) exitWith {};
 if (_handled) then {
+    if (([_building] call OT_fnc_getBuildID) in (player getVariable ["leased", []])) exitWith {
+        "You are already leasing this building" call OT_fnc_notifyMinor;
+    };
 
     // If the house is player-built, we set its lease variable to true
     if (_building getVariable ["OT_house_isPlayerBuilt", false]) then {

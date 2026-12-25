@@ -24,9 +24,9 @@ if ((count _this) isEqualTo 3) then {
 };
 if (isNil "_cop" || isNil "_target") exitWith {};
 
-_cop setVariable ["OT_searching", true, true];
-
 if ((isPlayer _target) && !(captive _target)) exitWith {};
+
+_cop setVariable ["OT_searching", true, true];
 
 private _group = group _cop;
 private _hdl = objNull;
@@ -141,7 +141,7 @@ if (isPlayer _target) then {
         if (_cls in OT_allWeapons + OT_allMagazines + OT_illegalHeadgear + OT_illegalVests + OT_allStaticBackpacks + OT_allOptics) then {
             private _count = _x select 1;
             for "_i" from 1 to _count do {
-                _target removeItem _cls;
+                [_target, _cls] remoteExec ["removeItem", _target, false];
                 _cop addItem _cls;
             };
             _foundweapons = true;
@@ -149,7 +149,7 @@ if (isPlayer _target) then {
         if (_cls in OT_illegalItems) then {
             private _count = _x select 1;
             for "_i" from 1 to _count do {
-                _target removeItem _cls;
+                [_target, _cls] remoteExec ["removeItem", _target, false];
                 _cop addItem _cls;
             };
             _foundillegal = true;

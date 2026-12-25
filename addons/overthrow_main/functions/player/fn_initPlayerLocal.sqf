@@ -398,7 +398,7 @@ player addEventHandler [
         if !(_veh call OT_fnc_playerIsOwner) then {
             private _isgen = call OT_fnc_playerIsGeneral;
             if (!_isgen && (_veh getVariable ["OT_locked", false])) exitWith {
-                hint format ["This inventory has been locked by %1", server getVariable "name" + (_veh call OT_fnc_getOwner)];
+                hint format ["This inventory has been locked by %1", players_NS getVariable [format ["name%1", _veh call OT_fnc_getOwner], "somebody else"]];
                 _locked = true;
             };
         };
@@ -433,7 +433,7 @@ player addEventHandler [
                 private _isgen = call OT_fnc_playerIsGeneral;
                 if (!_isgen && (_veh getVariable ["OT_locked", false])) then {
                     moveOut player;
-                    hint format ["This vehicle has been locked by %1", server getVariable "name" + (_veh call OT_fnc_getOwner)];
+                    hint format ["This vehicle has been locked by %1", players_NS getVariable [format ["name%1", _veh call OT_fnc_getOwner], "somebody else"]];
                 };
             };
         } else {
@@ -442,7 +442,7 @@ player addEventHandler [
                     private _isgen = call OT_fnc_playerIsGeneral;
                     if (!_isgen && (_veh getVariable ["OT_locked", false])) then {
                         moveOut player;
-                        hint format ["This vehicle has been locked by %1", server getVariable "name" + (_veh call OT_fnc_getOwner)];
+                        hint format ["This vehicle has been locked by %1", players_NS getVariable [format ["name%1", _veh call OT_fnc_getOwner], "somebody else"]];
                     };
                 };
             };
@@ -451,7 +451,7 @@ player addEventHandler [
         if (_g isEqualType "") then {
             private _vg = server getVariable format ["vehgarrison%1", _g];
             _vg deleteAt (_vg find (typeOf _veh));
-            server setVariable [format ["vehgarrison%1", _g], _vg, false];
+            server setVariable [format ["vehgarrison%1", _g], _vg, true];
             _veh setVariable ["vehgarrison", nil, true];
             {
                 _x setCaptive false;
@@ -462,7 +462,7 @@ player addEventHandler [
         if (_g isEqualType "") then {
             private _vg = server getVariable format ["airgarrison%1", _g];
             _vg deleteAt (_vg find (typeOf _veh));
-            server setVariable [format ["airgarrison%1", _g], _vg, false];
+            server setVariable [format ["airgarrison%1", _g], _vg, true];
             _veh setVariable ["airgarrison", nil, true];
             {
                 _x setCaptive false;

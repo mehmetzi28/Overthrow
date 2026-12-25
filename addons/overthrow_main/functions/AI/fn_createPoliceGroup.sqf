@@ -11,7 +11,7 @@ _group setVariable ["VCM_NORESCUE", true, true];
 for "_i" from 1 to _amount do {
     private _pos = [[[_posTown, 35]]] call BIS_fnc_randomPos;
 
-    private _unit = [_soldier, _pos, _group] call OT_fnc_createSoldier;
+    private _unit = [_soldier, _pos, _group, false] call OT_fnc_createSoldier; // Whoever pays for it takes the gear from the warehouse
     [_unit] joinSilent _group;
     _unit setRank "SERGEANT";
     [_unit, _town] call OT_fnc_initPolice;

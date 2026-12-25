@@ -412,7 +412,7 @@ if ((date select 4) != _lastmin) then {
                             server setVariable ["factoryQueue", _queue, true];
                         };
 
-                        server setVariable ["GEURproducing", ""];
+                        server setVariable ["GEURproducing", "", true];
                     };
                 };
                 server setVariable ["GEURproducetime", _timespent, true];

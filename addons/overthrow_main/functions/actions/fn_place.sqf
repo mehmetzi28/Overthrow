@@ -239,7 +239,7 @@ if (_cost > 0) then {
                         };
                     } forEach (_camp nearObjects 10);
                 };
-                player setVariable ["camp", getPos modeTarget];
+                player setVariable ["camp", getPos modeTarget, true];
                 _mrkid setMarkerShapeLocal "ICON";
                 _mrkid setMarkerTypeLocal "ot_Camp";
                 _mrkid setMarkerColorLocal "ColorWhite";

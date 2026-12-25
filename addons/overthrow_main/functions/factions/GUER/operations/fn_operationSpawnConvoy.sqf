@@ -34,7 +34,7 @@ private _trucks = [];
     private _vehicle = createVehicle [_class, _pos, [], 0, "NONE"];
     _vehicle setDir _dir;
     _vehicle setVectorUp (surfaceNormal _pos);
-    _vehicle setVariable ["garrison", "HQ", false];
+    _vehicle setVariable ["garrison", "OPERATION", false];
     _vehicles pushBack _vehicle;
     _objects pushBack _vehicle;
 

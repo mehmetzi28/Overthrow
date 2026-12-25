@@ -27,7 +27,7 @@ private _params = [_town, _startValue];
         //Success Check
         params ["_town", "_startValue"];
 
-        (server getVariable [format ["tagsin%1", _town], 0]) == _startValue + 5;
+        (server getVariable [format ["tagsin%1", _town], 0]) >= _startValue + 5;
     },
     {
         params ["_town", "_startValue", "_wassuccess"];
