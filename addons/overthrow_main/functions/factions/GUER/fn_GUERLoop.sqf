@@ -172,7 +172,7 @@ if ((date select 3) != _lasthr) then {
                                     if (_foundFertilizer) exitWith {};
                                 } forEach (_pos nearObjects [OT_item_CargoContainer, 50]);
                                 if (_foundFertilizer) then {
-                                    _output = round (_output * 1.5);
+                                    _outnum = round (_outnum * 1.5);
                                 };
                             };
                             _container addItemCargoGlobal [_output, _outnum];
