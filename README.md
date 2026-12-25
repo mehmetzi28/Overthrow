@@ -11,6 +11,7 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * Pick the enemy from any loaded BLUFOR faction in the New Game menu. It uses its own vehicles too
 * Buy several items at once, and sell your vehicles to car and boat dealers
 * Optional town markets, where prices react to what players buy and sell
+* Operations: ambush a supply convoy, rescue prisoners or sabotage NATO equipment, close to where you are
 * Co-op fixes: recruits and squads of other players are kept
 * Fixes for selling, exporting, warehouses, factories, delivery jobs and Arma 3 2.18+ buttons
 * Zeus tools for battles and player money (with Zeus Enhanced)

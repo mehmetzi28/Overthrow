@@ -13,4 +13,5 @@ OT_allJobs = [];
 if (isServer) then {
     job_system_counter = 12;
     ["job_system", "_counter % 10 isEqualTo 0", "call OT_fnc_jobLoop"] call OT_fnc_addActionLoop;
+    [] spawn OT_fnc_operationInit;
 };

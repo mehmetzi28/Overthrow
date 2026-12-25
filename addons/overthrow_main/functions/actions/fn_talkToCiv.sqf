@@ -834,6 +834,15 @@ if (_canSellDrugs) then {
     } forEach (OT_allDrugs);
 };
 
+// There is only room for six buttons, so a gun dealer has to be asked about other things first
+if (
+    (_canTute || _canMission)
+        && { (["ot_operations", 2] call BIS_fnc_getParamValue) isNotEqualTo 0 }
+        && { ({ _x isEqualType [] } count _options) < 5 }
+) then {
+    _options pushBack ["Do you know of any operations?", OT_fnc_operationMenu];
+};
+
 _options pushBack ["Cancel", {}];
 
 _options call OT_fnc_playerDecision;
