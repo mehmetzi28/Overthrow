@@ -12,7 +12,7 @@ if (_possible isNotEqualTo []) then {
     _gangid = (OT_civilians getVariable ["autogangid", -1]) + 1;
     OT_civilians setVariable ["autogangid", _gangid];
     private _vest = selectRandom OT_allProtectiveVests;
-    private _weapon = selectRandom (OT_CRIM_Weapons + OT_allCheapRifles);
+    private _weapon = selectRandom (OT_CRIM_Weapons + OT_crimCheapRifles);
     private _loadout = [(format ["gang%1", _gangid]), OT_CRIMBaseLoadout, [[_weapon]]] call OT_fnc_getRandomLoadout;
     (_loadout # 4) set [0, _vest];
 

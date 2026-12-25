@@ -49,7 +49,7 @@ if (_hour < 8 || _hour > 15) then {
 _unit linkItem "ACE_Altimeter";
 _unit linkItem "ACE_Cellphone";
 
-private _weapon = selectRandom (OT_CRIM_Weapons + OT_allCheapRifles);
+private _weapon = selectRandom (OT_CRIM_Weapons + OT_crimCheapRifles);
 private _base = [_weapon] call BIS_fnc_baseWeapon;
 private _magazine = (getArray (configFile >> "CfgWeapons" >> _base >> "magazines")) select 0;
 _unit addMagazine _magazine;

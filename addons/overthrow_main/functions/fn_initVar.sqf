@@ -781,6 +781,12 @@ private _caliberRegex = "(\d*\.\d+)\s*x\s*(\d+)|(\d+)\.(\d+)|\.(\d+)|(\d+)x(\d+)
     };
 } forEach (_allWeapons);
 
+// Criminals shouldn't carry the occupying army's rifles. The MX family is checked by
+// parent class because its colour variants aren't all carried by a BLUFOR unit.
+OT_crimCheapRifles = (OT_allCheapRifles - OT_allBLURifles - OT_allBLUSMG - OT_allBLUGLRifles) select {
+    !(_x isKindOf ["arifle_MX_Base_F", _cfgWeapons])
+};
+
 {
     private _cost = 0;
     private _steel = 0;
