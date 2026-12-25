@@ -23,6 +23,9 @@ if (_data isEqualType "" && { _data isEqualTo "" }) exitWith {
 
 private _cc = 0;
 
+// Forget a faction picked in the new game menu before loading instead
+server setVariable ["OT_enemyFaction", nil, true];
+
 //make sure server vars are done first
 {
     if (isNil "_x") then { continue };

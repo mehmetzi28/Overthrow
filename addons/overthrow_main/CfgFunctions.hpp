@@ -520,6 +520,8 @@ class CfgFunctions {
         class NATO {
             file = "\overthrow_main\functions\factions\NATO";
             class initNATO {};
+            class getEnemyFactions {};
+            class selectEnemyFaction {};
             class NATOselectVehicles {};
 
             class NATOQRF {};

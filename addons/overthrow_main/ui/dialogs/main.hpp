@@ -1349,9 +1349,9 @@ class OT_dialog_newgame {
         class RscStructuredText_1100: RscOverthrowStructuredText {
             idc = 1100;
             x = "0.324687 * safeZoneW + safeZoneX";
-            y = "0.269 * safeZoneH + safeZoneY";
+            y = "0.181 * safeZoneH + safeZoneY";
             w = "0.345469 * safeZoneW";
-            h = "0.495 * safeZoneH";
+            h = "0.583 * safeZoneH";
             colorBackground[] = {0.1, 0.1, 0.1, 1};
             colorActive[] = {0.1, 0.1, 0.1, 1};
         };
@@ -1362,6 +1362,24 @@ class OT_dialog_newgame {
         // GUI EDITOR OUTPUT START (by ARMAzac, v1.063, #Zosiwi)
         ////////////////////////////////////////////////////////
 
+        class RscStructuredText_1104: RscOverthrowStructuredText {
+            idc = 1104;
+            text = "<t size='1.5'>Enemy Faction</t>"; //--- ToDo: Localize;
+            x = "0.329844 * safeZoneW + safeZoneX";
+            y = "0.181 * safeZoneH + safeZoneY";
+            w = "0.159844 * safeZoneW";
+            h = "0.033 * safeZoneH";
+            colorBackground[] = {0, 0, 0, 0};
+        };
+        class RscCombo_2100: RscOverthrowCombo {
+            idc = 2100;
+            x = "0.329844 * safeZoneW + safeZoneX";
+            y = "0.22 * safeZoneH + safeZoneY";
+            w = "0.335156 * safeZoneW";
+            h = "0.033 * safeZoneH";
+            onLBSelChanged = "params ['_combo', '_index']; if (_index >= 0) then { server setVariable ['OT_enemyFaction', _combo lbData _index, true] };";
+            tooltip = "The army occupying the map. Lists every loaded BLUFOR faction with infantry and vehicles";
+        };
         class RscButton_1600: RscOverthrowButton {
             idc = 1600;
             text = "Easy"; //--- ToDo: Localize;

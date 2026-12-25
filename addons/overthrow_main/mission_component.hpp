@@ -43,7 +43,7 @@ allowProfileGlasses = 0;
 //Disable ACE blood (just too much of it in a heavy game)
 class Params {
     class ot_enemy_faction {
-        title = "Occupying faction";
+        title = "Occupying faction (Default for new campaigns)";
         texts[] = {
             "0. Map default",
             "1. Vanilla NATO",

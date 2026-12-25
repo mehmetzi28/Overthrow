@@ -52,7 +52,9 @@ OT_centerPos = getArray (configFile >> "CfgWorlds" >> worldName >> "centerPositi
 [OT_fnc_initBaseVar] call CBA_fnc_directCall;
 call compileScript ["initVar.sqf", false];
 
-// Get faction before final variable init & detection takes place
+// The lobby setting is only the default, the player starting a new campaign can change it
+OT_mapFaction = OT_faction_NATO;
+publicVariable "OT_mapFaction";
 private _faction = ["ot_enemy_faction", 0] call BIS_fnc_getParamValue;
 switch (_faction) do {
     case 0: { _faction = OT_faction_NATO };
@@ -77,9 +79,8 @@ if !(isClass (configFile >> "CfgFactionClasses" >> _faction)) then {
     _faction = OT_faction_NATO;
 };
 
-private _isCustomFaction = _faction isNotEqualTo OT_faction_NATO;
-OT_faction_NATO = _faction;
-publicVariable "OT_faction_NATO";
+OT_lobbyFaction = _faction;
+publicVariable "OT_lobbyFaction";
 
 // Dedicated servers need a separate definition for mission params
 if (isDedicated) then {
@@ -91,10 +92,6 @@ if (isDedicated) then {
 
 // Call final variable init
 [OT_fnc_initVar] call CBA_fnc_directCall;
-
-if (_isCustomFaction) then {
-    [OT_faction_NATO] call OT_fnc_NATOselectVehicles;
-};
 
 diag_log "Overthrow: Server Pre-Init";
 server setVariable ["StartupType", "", true];
@@ -126,6 +123,7 @@ OT_tpl_checkpoint = [] call compileScript ["data\templates\NATOcheckpoint.sqf", 
 
     //Init factions
     (selectRandom OT_loadingMessages) remoteExec ['OT_fnc_notifyStart', 0];
+    [OT_fnc_selectEnemyFaction] call CBA_fnc_directCall;
     [OT_fnc_initNATO] call CBA_fnc_directCall; // directCall is way faster, but won't show script errors, so switch to a normal call for debug!
     (selectRandom OT_loadingMessages) remoteExec ['OT_fnc_notifyStart', 0];
     [] call OT_fnc_factionNATO;
