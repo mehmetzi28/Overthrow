@@ -1,7 +1,7 @@
 if (OT_taking) exitWith {};
 
 private _warehouse = [player] call OT_fnc_nearestWarehouse;
-if (_warehouse == objNull) exitWith { hint "No warehouse near by!" };
+if (isNull _warehouse) exitWith { hint "No warehouse near by!" };
 
 OT_taking = true;
 private _idx = lbCurSel 1500;
@@ -16,7 +16,7 @@ if (_num > _in || _num isEqualTo -1) then {
 
 private _count = 0;
 private _veh = (vehicle player);
-if (_veh isEqualTo player) then {
+if (_veh isEqualTo player && { !isNil "OT_warehouseTarget" }) then {
     private _b = OT_warehouseTarget call OT_fnc_nearestRealEstate;
     if (_b isEqualType []) then {
         private _building = _b select 0;
@@ -26,6 +26,7 @@ if (_veh isEqualTo player) then {
     };
 };
 if (_veh isEqualTo player) exitWith {
+    OT_taking = false;
     "No warehouse within range" call OT_fnc_notifyMinor;
 };
 
