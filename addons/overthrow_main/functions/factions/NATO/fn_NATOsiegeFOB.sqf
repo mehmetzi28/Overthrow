@@ -38,7 +38,10 @@ private _charges = [];
 {
     private _pos = getPosATL _x;
     _demoExpert commandMove _pos;
-    waitUntil { unitReady _demoExpert };
+    waitUntil {
+        sleep 1;
+        !alive _demoExpert || { unitReady _demoExpert };
+    };
     if (alive _demoExpert) then {
         if (_demoExpert distance _pos < 10) then {
             _demoExpert removeMagazineGlobal "DemoCharge_Remote_Mag";

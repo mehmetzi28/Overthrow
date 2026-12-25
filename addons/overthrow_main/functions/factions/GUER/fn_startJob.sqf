@@ -90,7 +90,11 @@ if !(_jobparams call _setup) exitWith {
 
                         [_handle] call CBA_fnc_removePerFrameHandler;
                     };
-                    spawner setVariable [format ["OT_jobRemain%1", _id], _remains, true];
+                    // Counts in-game minutes, so most of the time it's still the same
+                    private _remainVar = format ["OT_jobRemain%1", _id];
+                    if ((spawner getVariable [_remainVar, -1]) isNotEqualTo _remains) then {
+                        spawner setVariable [_remainVar, _remains, true];
+                    };
                 };
             },
             2,

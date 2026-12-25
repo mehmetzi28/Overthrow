@@ -28,7 +28,7 @@ if (_possible isNotEqualTo []) then {
         private _veh = createVehicle ["Campfire_burning_F", _home, [], 0, "CAN_COLLIDE"];
 
         private _spawnid = spawner getVariable [format ["townspawnid%1", _town], -1];
-        private _groups = spawner getVariable [str _spawnid, []];
+        private _groups = if (_spawnid isEqualType "") then { spawner getVariable [_spawnid, []] } else { [] };
         _groups pushBack _veh;
 
         private _numtents = 2 + round (random 3);
@@ -71,7 +71,10 @@ if (_possible isNotEqualTo []) then {
         spawner setVariable [format ["gangspawn%1", _gangid], _group, true];
         _groups pushBack _group;
         _groups pushBack _leaderGroup;
-        //spawner setvariable [_spawnid,_groups,false];
+        // Without this the gang would never despawn, and spawn again on every visit
+        if (_spawnid isEqualType "") then {
+            spawner setVariable [_spawnid, _groups, false];
+        };
 
         [_group, _townpos] call OT_fnc_initCriminalGroup;
 

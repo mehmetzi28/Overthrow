@@ -21,6 +21,7 @@ if (_diff isEqualTo 2) then {
 if (_popControl > 3000) then {
     _strength = round (_strength * 1.5);
 };
+_strength = round (_strength * OT_battleSize);
 
 spawner setVariable ["NATOattackforce", [], false];
 //determine possible vectors && distribute strength to each
@@ -197,7 +198,10 @@ server setVariable ["QRFprogress", 0, true];
 
 // Zeus can start the fighting early or change the progress, see OT_fnc_zenBattleStatus
 spawner setVariable ["QRFoverride", nil, false];
-waitUntil { (time - _start) > 600 || { !isNil { spawner getVariable "QRFoverride" } } };
+waitUntil {
+    sleep 1;
+    (time - _start) > 600 || { !isNil { spawner getVariable "QRFoverride" } };
+};
 if ((time - _start) <= 600) then {
     // Started early, so skip the countdown on everyone's screen as well
     { OT_QRFstart = time - 601 } remoteExec ["call", 0, false];

@@ -606,6 +606,7 @@ if (_canBuyBoats) then {
                             systemChat format ["Departing for %1, press Y to skip (-$%2)", _desttown, _cost];
 
                             waitUntil {
+                                sleep 0.5;
                                 !alive player
                                     || !alive _veh
                                     || !alive _driver
@@ -631,7 +632,10 @@ if (_canBuyBoats) then {
                             _wp setWaypointType "MOVE";
                             _wp setWaypointSpeed "NORMAL";
 
-                            waitUntil { _veh distance _pos < 100 || time > _timeout };
+                            waitUntil {
+                                sleep 1;
+                                _veh distance _pos < 100 || time > _timeout;
+                            };
                             if (!alive _driver) exitWith {};
 
                             [_veh] call OT_fnc_cleanupVehicle;

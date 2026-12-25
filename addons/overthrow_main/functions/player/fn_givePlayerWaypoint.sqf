@@ -8,10 +8,15 @@ private _wp = (group player) addWaypoint [_destpos, 15];
 OT_missionMarker = _destpos;
 OT_missionMarkerText = _txt;
 
-[_target, _radius, _wp] spawn {
-    params ["_target", "_radius", "_wp"];
-    while { !isNil "_wp" && (player distance waypointPosition _wp) > _radius } do {};
-    if (!isNil "_wp") then {
+[_target, _radius, _destpos] spawn {
+    params ["_target", "_radius", "_destpos"];
+    // The marker is removed or moved when the waypoint is cleared or replaced
+    private _isCurrent = { !isNil "OT_missionMarker" && { OT_missionMarker isEqualTo _destpos } };
+    waitUntil {
+        sleep 1;
+        !(call _isCurrent) || { (player distance _destpos) <= _radius };
+    };
+    if (call _isCurrent) then {
         while { (waypoints group _target) isNotEqualTo [] } do {
             deleteWaypoint ((waypoints group _target) select 0);
         };

@@ -92,6 +92,6 @@ while {
                 };
             };
         } forEach (_targets);
-        spawner setVariable ["NATOknownTargets", _targets, true];
+        [spawner, "NATOknownTargets", _targets] call OT_fnc_publishIfChanged;
     };
 };

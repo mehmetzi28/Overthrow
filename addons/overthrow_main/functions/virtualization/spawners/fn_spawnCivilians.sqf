@@ -58,6 +58,9 @@ _group call OT_fnc_initCivilianGroup;
 
 // Spawn the rest of the civvies
 while { _count < _numCiv } do {
+    // Every town gets at least a few civilians, even if the limit is reached
+    if (_count >= 5 && { ({ _x getVariable ["civ", false] } count (units civilian)) >= OT_maxCivilians }) exitWith {};
+
     private _groupCount = 0;
     private _group = createGroup [civilian, true];
     _group setBehaviour "SAFE";
@@ -70,6 +73,9 @@ while { _count < _numCiv } do {
         _civ setBehaviour "SAFE";
         _civ setVariable ["hometown", _hometown, true];
         [_civ] call OT_fnc_initCivilian;
+        {
+            _civ disableAI _x;
+        } forEach OT_civDisabledAI;
 
         private _identity = call OT_fnc_randomLocalIdentity;
         [_civ, _identity] call OT_fnc_applyIdentity;
@@ -78,6 +84,7 @@ while { _count < _numCiv } do {
         sleep 0.5;
     };
     _group call OT_fnc_initCivilianGroup;
+    _group setVariable ["OT_canFreeze", true, false];
 };
 sleep 0.3;
 //Do gangs

@@ -88,6 +88,11 @@ OT_informantJobRate = (["ot_informantjobrate", 100] call BIS_fnc_getParamValue) 
 OT_informantReward = ["ot_informantreward", 1500] call BIS_fnc_getParamValue;
 OT_dynamicMarket = (["ot_dynamicmarket", 0] call BIS_fnc_getParamValue) isEqualTo 1;
 
+// Performance settings, only used by the server
+OT_maxCivilians = ["ot_maxcivilians", 100] call BIS_fnc_getParamValue;
+OT_civFreezeDistance = ["ot_civfreezedistance", 600] call BIS_fnc_getParamValue;
+OT_battleSize = (["ot_battlesize", 100] call BIS_fnc_getParamValue) * 0.01;
+
 // Dedicated servers need a separate definition for mission params
 if (isDedicated) then {
     OT_randomizeLoadouts = (["ot_randomizeloadouts", 0] call BIS_fnc_getParamValue) isEqualTo 1;

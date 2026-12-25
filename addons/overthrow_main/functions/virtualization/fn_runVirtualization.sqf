@@ -55,9 +55,12 @@ OT_townSpawners = [
         _pos,
         {
             params ["_spawntown", "_spawnid"];
-            {
-                [_spawntown, _spawnid] spawn _x;
-            } forEach (OT_townSpawners);
+            private _spawning = OT_townSpawners apply { [_spawntown, _spawnid] spawn _x };
+            // The town can't despawn before this is done, see OT_virtualization_loop
+            waitUntil {
+                sleep 1;
+                (_spawning findIf { !scriptDone _x }) isEqualTo -1;
+            };
         },
         [_town]
     ] call OT_fnc_registerSpawner;
@@ -65,18 +68,25 @@ OT_townSpawners = [
 
 diag_log format ["Overthrow: %1 towns virtualized", count OT_allTowns];
 
+[
+    "OT_freeze_civilians_loop",
+    "_counter % 2 isEqualTo 0",
+    "[] call OT_fnc_freezeCivilians"
+] call OT_fnc_addActionLoop;
+
 //Start Virtualization Loop
+//Something only despawns once it has finished spawning. What spawns after that would never be deleted.
 [
     "OT_virtualization_loop",
     "true",
     "
         {
-            _x params ['_id', '_start', '_end', '', '', '_time'];
+            _x params ['_id', '_start', '_end', '', '', '_time', ['_spawning', scriptNull]];
             private _spawnidx = OT_allSpawned find _id;
             private _val = (_spawnidx > -1);
             if ((_start select 0) isEqualTo (_end select 0)) then {
                 if (_val) then {
-                    if ((time - _time) > 30) then {
+                    if ((time - _time) > 30 && { scriptDone _spawning }) then {
                         if !([_start] call OT_fnc_inSpawnDistance) then {
                             OT_allSpawned deleteAt _spawnidx;
                             _x spawn OT_fnc_despawn;
@@ -85,12 +95,12 @@ diag_log format ["Overthrow: %1 towns virtualized", count OT_allTowns];
                 } else {
                     if ([_start] call OT_fnc_inSpawnDistance) then {
                         OT_allSpawned pushBack _id;
-                        _x spawn OT_fnc_spawn;
+                        _x call OT_fnc_spawn;
                     };
                 };
             } else {
                 if (_val) then {
-                    if ((time - _time) > 30) then {
+                    if ((time - _time) > 30 && { scriptDone _spawning }) then {
                         if !(([_start] call OT_fnc_inSpawnDistance) || { [_end] call OT_fnc_inSpawnDistance }) then {
                             OT_allSpawned deleteAt _spawnidx;
                             _x spawn OT_fnc_despawn;
@@ -99,7 +109,7 @@ diag_log format ["Overthrow: %1 towns virtualized", count OT_allTowns];
                 } else {
                     if (([_start] call OT_fnc_inSpawnDistance) || { ([_end] call OT_fnc_inSpawnDistance) }) then {
                         OT_allSpawned pushBack _id;
-                        _x spawn OT_fnc_spawn;
+                        _x call OT_fnc_spawn;
                     };
                 };
             };

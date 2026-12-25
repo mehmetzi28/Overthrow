@@ -15,6 +15,7 @@ class CfgFunctions {
             class cleanupVehicle {};
             class cleanDead {};
             class cleanupBattlefield {};
+            class runWhenAway {};
         };
 
         class Factions {
@@ -357,6 +358,7 @@ class CfgFunctions {
             class deregisterSpawner {};
             class updateSpawnerPosition {};
             class resetSpawn {};
+            class freezeCivilians {};
         };
 
         class Spawners {
@@ -627,6 +629,7 @@ class CfgFunctions {
         class Util {
             file = "\overthrow_main\functions\util";
             class performanceLog {};
+            class publishIfChanged {};
             class getOwner {};
             class getOwnerUnit {};
             class hasOwner {};

@@ -18,7 +18,9 @@ if (_town in OT_capitals) then {
 //record the spawn ID for job tasks
 spawner setVariable [format ["spawnid%1", _town], _spawnid];
 
-while { _count < _numNATO } do {
+private _attempts = 0;
+while { _count < _numNATO && _attempts < 200 } do {
+    _attempts = _attempts + 1;
 
     private _home = _town call OT_fnc_getRandomRoadPosition;
     private _pos = _home findEmptyPosition [2, 50];

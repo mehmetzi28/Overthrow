@@ -201,18 +201,18 @@ publicVariable "OT_nextNATOTurn";
             if (_diff > 1 && _popControl > 2000) then { _limit = _limit + 500 };
             if (_resources > _limit) then { _resources = _limit };
 
-            server setVariable ["NATOresources", _resources, true];
+            [server, "NATOresources", _resources] call OT_fnc_publishIfChanged;
 
             private _abandoned = server getVariable ["NATOabandoned", []];
-            server setVariable ["NATOabandoned", _abandoned, true];
+            [server, "NATOabandoned", _abandoned] call OT_fnc_publishIfChanged;
 
             _knownTargets = spawner getVariable ["NATOknownTargets", []];
-            spawner setVariable ["NATOknownTargets", _knownTargets, true];
+            [spawner, "NATOknownTargets", _knownTargets] call OT_fnc_publishIfChanged;
 
-            server setVariable ["NATOschedule", _schedule, true];
+            [server, "NATOschedule", _schedule] call OT_fnc_publishIfChanged;
 
             private _fobs = server getVariable ["NATOfobs", []];
-            server setVariable ["NATOfobs", _fobs, true];
+            [server, "NATOfobs", _fobs] call OT_fnc_publishIfChanged;
         };
     },
     10,

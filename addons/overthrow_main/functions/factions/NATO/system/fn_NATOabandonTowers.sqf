@@ -34,6 +34,6 @@ private _abandoned = server getVariable ["NATOabandoned", []];
     if (_countered) exitWith {};
 } forEach OT_NATOComms;
 
-server setVariable ["NATOabandoned", _abandoned, true];
+[server, "NATOabandoned", _abandoned] call OT_fnc_publishIfChanged;
 
 _countered;

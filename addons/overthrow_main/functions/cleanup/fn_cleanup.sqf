@@ -14,7 +14,7 @@ if (_force) exitWith {
 if (_vehicle isEqualType grpNull) exitWith {
     if ((units _vehicle) isEqualTo []) exitWith { deleteGroup _vehicle };
     [
-        { !([(_this # 0)] call OT_fnc_inSpawnDistance) },
+        (units _vehicle) select 0,
         {
             private _vehs = [];
             params ["", "_vehicle"];
@@ -30,7 +30,7 @@ if (_vehicle isEqualType grpNull) exitWith {
             deleteGroup _vehicle;
         },
         [(units _vehicle) select 0, _vehicle]
-    ] call CBA_fnc_waitUntilAndExecute;
+    ] call OT_fnc_runWhenAway;
 };
 
 if (_vehicle getVariable ["OT_cleanup", false]) exitWith {};
@@ -42,7 +42,7 @@ if (OT_adminMode) then {
 };
 
 [
-    { !([(_this select 0)] call OT_fnc_inSpawnDistance) },
+    _vehicle,
     {
         params ["_vehicle"];
         if (_vehicle isKindOf "CAManBase") then {
@@ -59,4 +59,4 @@ if (OT_adminMode) then {
         };
     },
     [_vehicle]
-] call CBA_fnc_waitUntilAndExecute;
+] call OT_fnc_runWhenAway;
