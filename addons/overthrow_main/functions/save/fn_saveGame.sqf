@@ -225,6 +225,12 @@ private _recruits = ((server getVariable ["recruits", []]) select {
         _d set [4, getUnitLoadout _unitOrPos];
         _d set [2, getPosATL _unitOrPos];
         _d set [6, _unitOrPos getVariable ["OT_xp", 0]];
+
+        // Keep the higher rank, soldiers hired in older versions were registered as privates
+        private _ranks = ["PRIVATE", "CORPORAL", "SERGEANT", "LIEUTENANT", "CAPTAIN", "MAJOR", "COLONEL"];
+        if ((rankId _unitOrPos) > (_ranks find (_d select 3))) then {
+            _d set [3, _ranks select (rankId _unitOrPos)];
+        };
     };
 
     _d;

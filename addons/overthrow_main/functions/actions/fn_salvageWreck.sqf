@@ -3,24 +3,7 @@ private _doSalvage = {
     [_this] spawn {
         private _veh = _this select 0;
         private _wreck = OT_salvageVehicle;
-        private _steel = 3;
-        private _plastic = 0;
-        private _cost = cost getVariable [typeOf _wreck, [100, 0, 0, 0]];
-        if ((_cost select 2) > 10) then {
-            _steel = 4;
-        };
-        if ((_cost select 2) > 20) then {
-            _steel = 5;
-        };
-        if ((_cost select 2) > 40) then {
-            _steel = 6;
-        };
-        if ((_cost select 2) > 80) then {
-            _steel = 8;
-        };
-        if ((_cost select 3) > 0 && (random 100) > 90) then {
-            _plastic = 1;
-        };
+        ((typeOf _wreck) call OT_fnc_getSalvageYield) params ["_steel", "_plastic"];
 
         closeDialog 0;
         private _toname = (typeOf _veh) call OT_fnc_vehicleGetName;

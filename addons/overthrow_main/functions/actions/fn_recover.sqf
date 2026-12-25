@@ -20,10 +20,10 @@ if (isPlayer _user) then {
         _veh enableSimulation true;
         //Fail safe for user input disabled.
     };
-    format ["Looting all bodies and item piles within %1m", _range] call OT_fnc_notifyMinor;
+    format ["Looting all bodies, wrecks and item piles within %1m", _range] call OT_fnc_notifyMinor;
     [_time, false] call OT_fnc_progressBar;
 } else {
-    _user globalChat format ["Looting bodies and item piles within %1m using Recovery vehicle", _range];
+    _user globalChat format ["Looting bodies, wrecks and item piles within %1m using Recovery vehicle", _range];
 };
 
 sleep _time;
@@ -64,9 +64,28 @@ private _countBodies = 0;
     } forEach crew _vehicleOrMan;
 } forEach (_veh nearObjects ["AllVehicles", _range]);
 
+// Salvage the wrecks. The bodies inside them were already looted above.
+private _countWrecks = 0;
+private _countSteel = 0;
+private _countPlastic = 0;
+{
+    ((typeOf _x) call OT_fnc_getSalvageYield) params ["_steel", "_plastic"];
+    _countSteel = _countSteel + _steel;
+    _countPlastic = _countPlastic + _plastic;
+    _countWrecks = _countWrecks + 1;
+    [_x] call OT_fnc_cleanupVehicle;
+} forEach (vehicles select {
+    !alive _x
+        && { (_x distance _veh) <= _range }
+        && { !(_x isKindOf "StaticWeapon") }
+        && { _x isKindOf "LandVehicle" || _x isKindOf "Air" || _x isKindOf "Ship" }
+});
+if (_countSteel > 0) then { _veh addItemCargoGlobal ["OT_Steel", _countSteel] };
+if (_countPlastic > 0) then { _veh addItemCargoGlobal ["OT_Plastic", _countPlastic] };
+
 if (isPlayer _user) then {
     _veh enableSimulation true;
-    format ["Looted %1 item piles and %2 bodies into this truck", _countWeaponHolders, _countBodies] call OT_fnc_notifyMinor;
+    format ["Looted %1 item piles, %2 bodies and %3 wrecks (%4 x Steel, %5 x Plastic) into this truck", _countWeaponHolders, _countBodies, _countWrecks, _countSteel, _countPlastic] call OT_fnc_notifyMinor;
 } else {
-    _user globalChat format ["All done! Looted %1 item piles and %2 bodies", _countWeaponHolders, _countBodies];
+    _user globalChat format ["All done! Looted %1 item piles, %2 bodies and %3 wrecks", _countWeaponHolders, _countBodies, _countWrecks];
 };

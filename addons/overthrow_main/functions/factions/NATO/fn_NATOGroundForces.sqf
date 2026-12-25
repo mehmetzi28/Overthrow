@@ -176,24 +176,20 @@ if !(_byair) then {
     _wp2 setWaypointSpeed "FULL";
 };
 
-// Once the attack is over and attack position is unloaded, despawn all alive units.
-// Bodies are left for looting purposes
+// Once the attack is over and nobody is near the attack position, despawn all alive units.
+// Bodies are left for looting purposes, OT_fnc_cleanupBattlefield takes care of them later.
 [
-    { server getVariable ["NATOattacking", ""] isEqualTo "" && { !([_this # 2] call OT_fnc_inSpawnDistance) } },
+    { server getVariable ["NATOattacking", ""] isEqualTo "" && { !([_this # 1] call OT_fnc_inSpawnDistance) } },
     {
-        params ["_group1", "_group2"];
+        params ["_groups"];
         {
-            if (alive _x) then { continue };
-            [_x] call OT_fnc_cleanup;
-        } forEach (units _group1);
-
-        {
-            if (alive _x) then { continue };
-            [_x] call OT_fnc_cleanup;
-        } forEach (units _group2);
+            {
+                // Waits until nobody is near the unit itself
+                if (alive _x) then { [_x] call OT_fnc_cleanup };
+            } forEach (units _x);
+        } forEach _groups;
     },
-    [_group1, _group2, _attackpos],
-    (120 * 60) // Timeout 2 hours
+    [[_group1, _group2] select { _x isEqualType grpNull }, _attackpos]
 ] call CBA_fnc_waitUntilAndExecute;
 
 if (_tgroup isEqualType grpNull) then {

@@ -1,12 +1,23 @@
 params ["_p", "_create", ["_charge", true]];
 
 private _b = _p call OT_fnc_nearestBase;
-private _pos = _b select 0;
-private _code = format ["fob%1", _pos];
-if ((_pos distance _p) > 250) then {
+private _pos = [];
+private _code = "";
+private _held = false;
+if (!isNil "_b" && { ((_b select 0) distance _p) <= 250 }) then {
+    _pos = _b select 0;
+    _code = format ["fob%1", _pos];
+    _held = true;
+} else {
     _b = _p call OT_fnc_nearestObjective;
     _pos = _b select 0;
     _code = _b select 1;
+    _held = (_pos distance _p) <= 250 && { _code in (server getVariable ["NATOabandoned", []]) };
+};
+
+// Garrisons from a save are not charged for and always belong where they are
+if (_charge && !_held) exitWith {
+    "There is no resistance base or captured objective here to garrison" call OT_fnc_notifyMinor;
 };
 
 if (((_pos nearEntities ["CAManBase", 50]) findIf { side _x isEqualTo blufor || side _x isEqualTo opfor } != -1)

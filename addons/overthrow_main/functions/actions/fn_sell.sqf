@@ -1,3 +1,5 @@
+params [["_amount", 1]];
+
 if (OT_selling) exitWith {};
 OT_selling = true;
 
@@ -12,39 +14,24 @@ private _price = [_town, _cls, _standing] call OT_fnc_getSellPrice;
 
 if (isNil "_price") exitWith { OT_selling = false };
 
-[_price] call OT_fnc_money;
-
-if (OT_hasTFAR) then {
-    private _c = _cls splitString "_";
-    if ((_c select 0) == "tf") then {
-        {
-            if ((_x find _cls) isEqualTo 0) exitWith { _cls = _x };
-        } forEach (items player);
-    };
-};
 private _target = player;
-if ((player getVariable ["OT_shopTarget", "Self"]) == "Vehicle") then {
+if ((player getVariable ["OT_shopTarget", "Self"]) isEqualTo "Vehicle") then {
     _target = vehicle player;
-    if !([_target, _cls, 1] call CBA_fnc_removeItemCargo) then {
-        if !([_target, _cls, 1] call CBA_fnc_removeWeaponCargo) then {
-            if !([_target, _cls, 1] call CBA_fnc_removeMagazineCargo) then {
-                if !([_target, _cls, 1] call CBA_fnc_removeBackpackCargo) then {
-                    //item must be in a backpack/uniform etc
-                    {
-                        _x params ["_itemcls", "_item"];
-                        if (_cls in (itemCargo _item)) exitWith { [_item, _cls, 1] call CBA_fnc_removeItemCargo };
-                        if (_cls in (weaponCargo _item)) exitWith { [_item, _cls, 1] call CBA_fnc_removeWeaponCargo };
-                        if (_cls in (magazineCargo _item)) exitWith { [_item, _cls, 1] call CBA_fnc_removeMagazineCargo };
-                    } forEach (everyContainer _target);
-                };
-            };
-        };
-    };
+};
+
+// Take the items first and only pay for what was really taken
+private _removed = [_target, _cls, _amount] call OT_fnc_removeStock;
+
+if (_removed > 0) then {
+    private _total = _price * _removed;
+    [_total] call OT_fnc_money;
+    if (_amount < 0 && _total > 100) then { [_town, round (_total / 100)] call OT_fnc_support };
 } else {
-    _target removeItem _cls;
+    "This item is equipped or attached to a weapon, take it off before selling it" call OT_fnc_notifyMinor;
 };
 
 lbClear 1500;
 private _cat = player getVariable ["OT_shopTargetCategory", ""];
 [[_target, _cat] call OT_fnc_unitStock, _town, _standing] call OT_fnc_sellDialog;
+
 OT_selling = false;

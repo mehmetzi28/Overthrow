@@ -277,6 +277,19 @@ if (_progress > 0) then {
     server setVariable ["NATOresources", -_strength, true];
 } else {
     _params call _fail;
+
+    //The remaining attackers have nothing left to do, despawn them when nobody is near
+    {
+        private _group = _x;
+        if (side _group isEqualTo blufor && { (units _group) findIf { (_x getVariable ["garrison", ""]) isEqualTo "HQ" && { isNil { _x getVariable "hvt_id" } } } > -1 }) then {
+            [_group] call OT_fnc_cleanup;
+        };
+    } forEach (groups blufor);
+    {
+        if (side _x isEqualTo blufor && { (_x getVariable ["garrison", ""]) isEqualTo "HQ" }) then {
+            [_x] call OT_fnc_cleanup;
+        };
+    } forEach (vehicles);
 };
 server setVariable ["NATOlastattack", time, true]; //Ensures NATO takes some time after a QRF to recover (even if they win)
 server setVariable ["QRFpos", nil, true];
