@@ -168,6 +168,12 @@ class Params {
         values[] = {100, 150, 200, 250, 300, 350, 400, 450, 500, 1000};
         default = 100;
     };
+    class ot_performancelog {
+        title = "Performance Log (Writes the frame rate to the game's log file)";
+        texts[] = {"Off", "On"};
+        values[] = {0, 1};
+        default = 1;
+    };
     class ace_medical_level {
         title = "ACE Medical Level";
         ACE_setting = 1;

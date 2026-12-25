@@ -522,3 +522,5 @@ _introcam cameraEffect ["Terminate", "BACK"];
 camDestroy _introcam;
 
 OT_localPlayerInitDone = true;
+
+[] call OT_fnc_performanceLog;

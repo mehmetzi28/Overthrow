@@ -218,4 +218,6 @@ OT_tpl_checkpoint = [] call compileScript ["data\templates\NATOcheckpoint.sqf", 
     private _initFinish = diag_tickTime;
     private _initTime = _initFinish - _initStart;
     diag_log format ["Overthrow: server init finished in %1", _initTime];
+
+    [] call OT_fnc_performanceLog;
 };

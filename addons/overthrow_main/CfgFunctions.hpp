@@ -626,6 +626,7 @@ class CfgFunctions {
 
         class Util {
             file = "\overthrow_main\functions\util";
+            class performanceLog {};
             class getOwner {};
             class getOwnerUnit {};
             class hasOwner {};
