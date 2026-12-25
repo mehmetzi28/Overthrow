@@ -275,7 +275,7 @@ private _vehgarrison = server getVariable [format ["vehgarrison%1", _name], []];
     };
 
     if (_pos isNotEqualTo []) then {
-        if (_vehtype in OT_staticWeapons) then {
+        if (_vehtype isKindOf "StaticWeapon") then {
             //put sandbags
             private _p = _pos getPos [1.5, _dir];
             private _veh = OT_NATO_Sandbag_Curved createVehicle _p;

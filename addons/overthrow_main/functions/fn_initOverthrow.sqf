@@ -72,6 +72,12 @@ switch (_faction) do {
     default { _faction = OT_faction_NATO };
 };
 
+if !(isClass (configFile >> "CfgFactionClasses" >> _faction)) then {
+    diag_log format ["Overthrow: Faction %1 isn't loaded, using the map default", _faction];
+    _faction = OT_faction_NATO;
+};
+
+private _isCustomFaction = _faction isNotEqualTo OT_faction_NATO;
 OT_faction_NATO = _faction;
 publicVariable "OT_faction_NATO";
 
@@ -85,6 +91,10 @@ if (isDedicated) then {
 
 // Call final variable init
 [OT_fnc_initVar] call CBA_fnc_directCall;
+
+if (_isCustomFaction) then {
+    [OT_faction_NATO] call OT_fnc_NATOselectVehicles;
+};
 
 diag_log "Overthrow: Server Pre-Init";
 server setVariable ["StartupType", "", true];

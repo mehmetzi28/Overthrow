@@ -1,4 +1,9 @@
 if (!isServer) exitWith {};
+
+if (isNil "OT_NATO_Vehicles_HQGarrison") then {
+    OT_NATO_Vehicles_HQGarrison = ["B_T_APC_Tracked_01_AA_F", "B_T_APC_Tracked_01_AA_F", "B_GMG_01_high_F", "B_GMG_01_high_F", "B_GMG_01_high_F", "B_HMG_01_high_F", "B_HMG_01_high_F", "B_HMG_01_high_F"];
+};
+
 OT_NATO_Group_Recon = ["", 0]; // 2nd param used to keep track of group size, see below
 OT_NATO_Group_Engineers = "";
 OT_NATO_GroundForces = [];
@@ -48,7 +53,7 @@ OT_NATO_Group_Recon = (OT_NATO_Group_Recon # 0);
     {
         private _name = toLower (configName _x);
         if ("eng" in _name) then {
-            OT_NATO_Group_Engineers = _name;
+            OT_NATO_Group_Engineers = _x;
         };
     } forEach ("true" configClasses _config);
 } forEach ("'support' in toLower (configName _x)" configClasses (configFile >> "CfgGroups" >> "West" >> OT_faction_NATO));
@@ -98,7 +103,7 @@ OT_NATO_Units_CTRGSupport = [];
             spawner setVariable [format ["loadouts_%1", _name], _loadouts, false];
         };
     };
-} forEach (format ["(getNumber (_x >> 'scope') == 2) && (getText (_x >> 'faction') == '%1') && (configName _x) isKindOf 'SoldierWB'", OT_faction_NATO] configClasses (configFile >> "CfgVehicles"));
+} forEach (format ["(getNumber (_x >> 'scope') == 2) && (getText (_x >> 'faction') == '%1') && (getNumber (_x >> 'side') == 1) && (configName _x) isKindOf 'CAManBase'", OT_faction_NATO] configClasses (configFile >> "CfgVehicles"));
 
 //Generate and cache gendarm loadouts
 private _loadout = getUnitLoadout OT_NATO_Unit_Police;
@@ -116,6 +121,18 @@ for "_i" from 1 to 5 do {
 spawner setVariable [format ["loadouts_%1", OT_NATO_Unit_PoliceCommander], _loadouts, false];
 
 OT_NATO_Units_LevelTwo = OT_NATO_Units_LevelOne + OT_NATO_Units_LevelTwo;
+
+// Not every modded faction fills in roles, groups or special forces
+if (OT_NATO_Units_LevelTwo isEqualTo []) then { OT_NATO_Units_LevelTwo = [OT_NATO_Unit_TeamLeader] };
+if (OT_NATO_Units_LevelOne isEqualTo []) then { OT_NATO_Units_LevelOne = +OT_NATO_Units_LevelTwo };
+if (OT_NATO_Units_CTRGSupport isEqualTo []) then {
+    OT_NATO_Units_CTRGSupport = [OT_NATO_Unit_TeamLeader];
+    for "_i" from 1 to 7 do { OT_NATO_Units_CTRGSupport pushBack (selectRandom OT_NATO_Units_LevelTwo) };
+};
+private _fallbackGroup = [OT_NATO_Unit_SquadLeader];
+for "_i" from 1 to 5 do { _fallbackGroup pushBack (selectRandom OT_NATO_Units_LevelTwo) };
+if (OT_NATO_Group_Recon isEqualTo "") then { OT_NATO_Group_Recon = _fallbackGroup };
+if (OT_NATO_Group_Engineers isEqualTo "") then { OT_NATO_Group_Engineers = _fallbackGroup };
 
 OT_NATOobjectives = [];
 OT_NATOcomms = [];
@@ -170,14 +187,14 @@ if ((server getVariable "StartupType") == "NEW" || (server getVariable ["NATOver
             server setVariable [format ["vehgarrison%1", _name], [], true];
 
             private _base = 8;
-            private _statics = OT_NATO_StaticGarrison_LevelOne;
+            private _statics = +OT_NATO_StaticGarrison_LevelOne;
             if (_worth > 500) then {
                 _base = 16;
-                _statics = OT_NATO_StaticGarrison_LevelTwo;
+                _statics = +OT_NATO_StaticGarrison_LevelTwo;
             };
             if (_worth > 1000) then {
                 _base = 24;
-                _statics = OT_NATO_StaticGarrison_LevelThree;
+                _statics = +OT_NATO_StaticGarrison_LevelThree;
             };
             if ((random 150) < ((count _groundvehs) + _base)) then {
                 private _veh = (selectRandom _groundvehs);
@@ -188,7 +205,7 @@ if ((server getVariable "StartupType") == "NEW" || (server getVariable ["NATOver
 
             if (_name isEqualTo OT_NATO_HQ) then {
                 _garrison = 48;
-                server setVariable [format ["vehgarrison%1", _name], ["B_T_APC_Tracked_01_AA_F", "B_T_APC_Tracked_01_AA_F", "B_GMG_01_high_F", "B_GMG_01_high_F", "B_GMG_01_high_F", "B_HMG_01_high_F", "B_HMG_01_high_F", "B_HMG_01_high_F"], true];
+                server setVariable [format ["vehgarrison%1", _name], OT_NATO_Vehicles_HQGarrison, true];
                 private _garr = [];
                 {
                     _x params ["_class", "_num"];
