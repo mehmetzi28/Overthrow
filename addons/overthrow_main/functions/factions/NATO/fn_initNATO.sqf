@@ -74,6 +74,7 @@ OT_NATO_Units_CTRGSupport = [];
                 || "lite" in _name
                 || "heavygunner" in _name
                 || "officer" in _name
+                || "_off" in _name
                 || "crew" in _name
                 || "diver" in _name
                 || "pilot" in _name

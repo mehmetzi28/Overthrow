@@ -1,7 +1,7 @@
 /*
 	Description:
 	Replaces the map's default NATO vehicles, static weapons and specialists with ones
-	from the occupying faction picked in the lobby. Anything the faction doesn't have
+	from the chosen occupying faction. Anything the faction doesn't have
 	keeps the map default, so every NATO operation still has something to use.
 
 	Must run on the server, after initVar.sqf and before OT_fnc_initNATO.
@@ -55,12 +55,25 @@ private _aaSpecs = [];
 private _aaAssistants = [];
 private _officers = [];
 
+private _lowerFaction = toLowerANSI _faction;
+
+// Factions whose vehicles are used alongside the chosen one
 private _factions = [_faction];
 // RHS keeps US jets in a separate air force faction
-if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "rhs_faction_usaf" };
+if ("rhs_faction_us" in _lowerFaction || "rhs_faction_socom" in _lowerFaction) then { _factions pushBackUnique "rhs_faction_usaf" };
+// and some armies split into a ground and an air faction
+if ("ground" in _lowerFaction) then { _factions pushBackUnique (_lowerFaction regexReplace ["ground", "air"]) };
 
-{
-    private _currentFaction = _x;
+// Factions that only fill in for what those don't have
+private _fillInFactions = [];
+if ("rhs_faction_usmc" in _lowerFaction) then { _fillInFactions pushBack (_lowerFaction regexReplace ["usmc", "usarmy"]) };
+if ("rhs_faction_socom" in _lowerFaction) then { _fillInFactions pushBack "rhs_faction_usarmy_d" };
+
+// Class name parts that mark support vehicles, for mods that leave out the config values
+private _supportNames = ["reammo", "refuel", "repair", "recovery", "_fuel", "_ammo", "_amb", "medical", "medevac", "_med_"];
+
+private _scanFaction = {
+    params ["_currentFaction"];
     {
         private _cls = configName _x;
         private _name = toLowerANSI _cls;
@@ -68,11 +81,16 @@ if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "r
         if (_cls isKindOf "CAManBase") then {
             // Infantry only comes from the chosen faction itself
             if (_currentFaction isNotEqualTo _faction) then { continue };
-            if ("sniper" in _name) then { _snipers pushBack _cls };
-            if ("spotter" in _name) then { _spotters pushBack _cls };
-            if ("officer" in _name) then { _officers pushBack _cls };
-            if ("_aaa_" in _name || "_aaa" isEqualTo (_name select [((count _name) - 4) max 0])) then { _aaAssistants pushBack _cls };
-            if ("_aa_" in _name || "_aa" isEqualTo (_name select [((count _name) - 3) max 0])) then { _aaSpecs pushBack _cls };
+            // 3CB shortens these to SNI, SPOT, OFF and AA_ASST
+            private _parts = _name splitString "_";
+            if ("sniper" in _name || "sni" in _parts) then { _snipers pushBack _cls };
+            if ("spotter" in _name || "spot" in _parts) then { _spotters pushBack _cls };
+            if ("officer" in _name || "off" in _parts) then { _officers pushBack _cls };
+            if ("aaa" in _parts || { "aa" in _parts && { "asst" in _parts } }) then {
+                _aaAssistants pushBack _cls;
+            } else {
+                if ("aa" in _parts) then { _aaSpecs pushBack _cls };
+            };
             continue;
         };
 
@@ -82,6 +100,7 @@ if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "r
             || { getNumber (_x >> "transportRepair") > 0 }
             || { getNumber (_x >> "transportAmmo") > 0 }
             || { getNumber (_x >> "attendant") > 0 }
+            || { _supportNames findIf { _x in _name } != -1 }
         ) then { continue };
 
         private _turrets = _x call _allTurretConfigs;
@@ -89,9 +108,12 @@ if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "r
         if (_cls isKindOf "StaticWeapon") then {
             if (_cls isKindOf "StaticMortar" || "mortar" in _name) then { _mortars pushBack _cls; continue };
             if (getNumber (_x >> "artilleryScanner") > 0) then { continue };
+            // RHS and 3CB don't always use the vanilla base classes, so go by the name first
+            if (["stinger", "igla", "rbs70", "zu23"] findIf { _x in _name } != -1) then { _staticAAs pushBack _cls; continue };
+            if (["tow_", "milan", "kornet", "metis", "spg9"] findIf { _x in _name } != -1) then { _staticATs pushBack _cls; continue };
             if (_cls isKindOf "StaticAAWeapon" || "static_aa" in _name) then { _staticAAs pushBack _cls; continue };
             if (_cls isKindOf "StaticATWeapon" || "static_at" in _name) then { _staticATs pushBack _cls; continue };
-            if (_cls isKindOf "StaticGrenadeLauncher" || "gmg" in _name || "mk19" in _name) then { _gmgs pushBack _cls; continue };
+            if (_cls isKindOf "StaticGrenadeLauncher" || "gmg" in _name || "mk19" in _name || "ags30" in _name) then { _gmgs pushBack _cls; continue };
             if (_cls isKindOf "StaticMGWeapon") then { _hmgs pushBack _cls };
             continue;
         };
@@ -119,7 +141,9 @@ if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "r
         };
         if (_cls isKindOf "Tank") then {
             if (!_armed || { getNumber (_x >> "artilleryScanner") > 0 }) then { continue };
-            if (_seats >= 4) then { _apcs pushBack _cls } else { _tanks pushBack _cls };
+            if (_seats >= 4) then { _apcs pushBack _cls; continue };
+            // Self-propelled anti-air guns can't fill in for a tank
+            if !("zsu" in _name) then { _tanks pushBack _cls };
             continue;
         };
         if (_cls isKindOf "Wheeled_APC_F") then {
@@ -127,7 +151,10 @@ if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "r
             continue;
         };
         if (_cls isKindOf "Truck_F") then {
-            if (!_armed && { _seats >= 8 }) then { _trucks pushBack _cls };
+            if (getNumber (_x >> "artilleryScanner") > 0) then { continue };
+            // RHS builds its MRAPs on the truck class
+            if (_armed) then { _armedCars pushBack _cls; continue };
+            if (_seats >= 8) then { _trucks pushBack _cls };
             continue;
         };
         if (_cls isKindOf "Car" && { !(_cls isKindOf "Quadbike_01_base_F") }) then {
@@ -135,7 +162,23 @@ if ("rhs_faction_us" in toLowerANSI _faction) then { _factions pushBackUnique "r
             if (_armed) then { _armedCars pushBack _cls } else { _cars pushBack [_seats, _cls] };
         };
     } forEach (format ["(getNumber (_x >> 'scope') == 2) && { getNumber (_x >> 'side') == 1 } && { getText (_x >> 'faction') == '%1' }", _currentFaction] configClasses _cfgVehicles);
-} forEach _factions;
+};
+
+{ [_x] call _scanFaction } forEach _factions;
+
+if (_fillInFactions isNotEqualTo []) then {
+    private _lists = [
+        _hmgs, _gmgs, _staticATs, _staticAAs, _mortars, _trucks, _cars, _armedCars, _apcs, _tanks,
+        _attackHelis, _transportHelis, _smallHelis, _jets, _boats
+    ];
+    private _counts = _lists apply { count _x };
+    { [_x] call _scanFaction } forEach _fillInFactions;
+    // Undo the additions to everything the faction already had
+    {
+        private _count = _counts # _forEachIndex;
+        if (_count > 0) then { _x resize _count };
+    } forEach _lists;
+};
 
 // Low tripods can't shoot over the sandbags and railings NATO puts these behind
 private _isTall = { !("mini" in toLowerANSI _this) && { !("_low" in toLowerANSI _this) } };
