@@ -1,7 +1,7 @@
-name = "Overthrow Community Edition"
+name = "Overthrow: New Eden"
 prefix = "OT"
-author = "The Overthrow community"
-modname = "Overthrow-Community-Edition"
+author = "ARMAzac, Overthrow Community & mehmetzi28"
+modname = "Overthrow-New-Eden"
 
 [version]
 path = "addons/overthrow_main/script_version.hpp"
@@ -16,9 +16,9 @@ include = [
 ]
 folder_optionals = false
 reuse_private_key = false
-key_name = "overthrow-community-{{version}}"
-authority = "overthrow-community-{{version}}"
+key_name = "overthrow-new-eden-{{version}}"
+authority = "overthrow-new-eden-{{version}}"
 sig_version = 3
 
 [hemtt.release]
-folder = "Overthrow-Community-Edition"
+folder = "Overthrow-New-Eden"

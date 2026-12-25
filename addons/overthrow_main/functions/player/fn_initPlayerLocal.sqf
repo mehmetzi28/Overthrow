@@ -2,7 +2,7 @@ if (!hasInterface) exitWith {};
 
 if !(isClass (configFile >> "CfgPatches" >> "OT_Overthrow_Main")) exitWith {
     [
-        format ["<t size='0.5' color='#000000'>Overthrow addon not detected, you must add @Overthrow to your -mod commandline</t>"],
+        format ["<t size='0.5' color='#000000'>Overthrow: New Eden addon not detected, make sure the mod is enabled in the launcher or your -mod commandline</t>"],
         0,
         0.2,
         30,
@@ -508,13 +508,13 @@ player call OT_fnc_mapSystem;
 
 // ZEN integration
 if (isClass (configFile >> "CfgPatches" >> "zen_common")) then {
-    systemChat "Zeus Enhanced has been detected, Overthrow specific functionality has been added to Zeus";
-    ["Overthrow", "Change Town Stability", { _this call OT_fnc_zenSetStability }] call zen_custom_modules_fnc_register;
-    ["Overthrow", "Change Town Support", { _this call OT_fnc_zenChangeSupport }] call zen_custom_modules_fnc_register;
-    ["Overthrow", "Set Player Money", { [_this select 1] call OT_fnc_zenSetMoney }] call zen_custom_modules_fnc_register;
-    ["Overthrow", "Battle Status", { _this call OT_fnc_zenBattleStatus }] call zen_custom_modules_fnc_register;
+    systemChat "Zeus Enhanced has been detected, Overthrow: New Eden specific functionality has been added to Zeus";
+    ["Overthrow: New Eden", "Change Town Stability", { _this call OT_fnc_zenSetStability }] call zen_custom_modules_fnc_register;
+    ["Overthrow: New Eden", "Change Town Support", { _this call OT_fnc_zenChangeSupport }] call zen_custom_modules_fnc_register;
+    ["Overthrow: New Eden", "Set Player Money", { [_this select 1] call OT_fnc_zenSetMoney }] call zen_custom_modules_fnc_register;
+    ["Overthrow: New Eden", "Battle Status", { _this call OT_fnc_zenBattleStatus }] call zen_custom_modules_fnc_register;
 } else {
-    systemChat "Zeus Enhanced not detected, consider adding it to your modlist for Overthrow specific functionality";
+    systemChat "Zeus Enhanced not detected, consider adding it to your modlist for Overthrow: New Eden specific functionality";
 };
 
 [] call OT_fnc_setupPlayer;

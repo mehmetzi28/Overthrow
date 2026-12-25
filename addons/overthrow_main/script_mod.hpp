@@ -22,7 +22,7 @@
  *     @see https://github.com/acemod/ACE3/blob/master/LICENSE
  */
 
-#define MOD_NAME Overthrow
+#define MOD_NAME Overthrow: New Eden
 
 #define PREFIX overthrow_main
 

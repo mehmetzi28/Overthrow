@@ -680,7 +680,7 @@ class OT_dialog_options {
             y = "0.225 * safeZoneH + safeZoneY";
             w = "0.2475 * safeZoneW";
             h = "0.077 * safeZoneH";
-            tooltip = "A more secure save than default, this will work across updates of both Arma and Overthrow. To load this just restart the mission and choose ""load persistent""."; //--- ToDo: Localize;
+            tooltip = "A more secure save than default, this will work across updates of both Arma and Overthrow: New Eden. To load this just restart the mission and choose ""load persistent""."; //--- ToDo: Localize;
         };
         class RscButton_1607: RscOverthrowButton {
             idc = 1607;
@@ -789,7 +789,7 @@ class OT_dialog_upload {
     class controlsBackground {
         class background1: RscOverthrowText {
             idc = -1;
-            text = "OVERTHROW MISSION EXPORT"; //--- ToDo: Localize;
+            text = "OVERTHROW: NEW EDEN MISSION EXPORT"; //--- ToDo: Localize;
             x = "0.29375 * safeZoneW + safeZoneX";
             y = "0.225 * safeZoneH + safeZoneY";
             w = "0.4125 * safeZoneW";
