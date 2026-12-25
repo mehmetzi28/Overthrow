@@ -66,6 +66,7 @@ class CfgFunctions {
         class Player {
             file = "\overthrow_main\functions\player";
             class initPlayerLocal {};
+            class claimStart {};
             class mapSystem {};
             class mapHandler {};
             class notificationLoop {};

@@ -67,10 +67,28 @@ _introcam camCommit 0;
 waitUntil { camCommitted _introcam };
 showCinemaBorder false;
 
-if ((isServer || count ([] call CBA_fnc_players) == 1) && (server getVariable ["StartupType", ""] isEqualTo "")) then {
-    waitUntil { !(isNull (findDisplay 46)) && OT_varInitDone };
+if (server getVariable ["StartupType", ""] isEqualTo "") then {
+    waitUntil { !(isNull (findDisplay 46)) && OT_varInitDone && !isNil "server_nosave" };
 
-    if (isServer || count ([] call CBA_fnc_players) == 1) then {
+    // The server picks one player to start the campaign. If they leave before
+    // starting it, the next player to ask takes over.
+    private _isStarter = false;
+    waitUntil {
+        private _starter = server_nosave getVariable ["starter", objNull];
+        _isStarter = _starter isEqualTo player;
+        private _done = _isStarter || { server getVariable ["StartupType", ""] isNotEqualTo "" };
+        if (!_done) then {
+            if (isNull _starter) then {
+                [player] remoteExecCall ["OT_fnc_claimStart", 2, false];
+            } else {
+                "Waiting for another player to start the campaign" call OT_fnc_notifyStart;
+            };
+            sleep 1;
+        };
+        _done;
+    };
+
+    if (_isStarter && { server getVariable ["StartupType", ""] isEqualTo "" }) then {
         sleep 1;
         if ((["ot_start_autoload", 0] call BIS_fnc_getParamValue) == 1) then {
             server setVariable ["OT_difficulty", ["ot_start_difficulty", 1] call BIS_fnc_getParamValue, true];
@@ -80,6 +98,8 @@ if ((isServer || count ([] call CBA_fnc_players) == 1) && (server getVariable ["
         } else {
             createDialog "OT_dialog_start";
         };
+    } else {
+        "Loading" call OT_fnc_notifyStart;
     };
 } else {
     "Loading" call OT_fnc_notifyStart;
