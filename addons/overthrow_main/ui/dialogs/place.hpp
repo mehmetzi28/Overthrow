@@ -44,7 +44,7 @@ class OT_dialog_name {
             y = "0.478 * safeZoneH + safeZoneY";
             w = "0.04125 * safeZoneW";
             h = "0.055 * safeZoneH";
-            action = "_this call OT_fnc_onNameDone";
+            action = "[] call OT_fnc_onNameDone";
         };
         ////////////////////////////////////////////////////////
         // GUI EDITOR OUTPUT END
