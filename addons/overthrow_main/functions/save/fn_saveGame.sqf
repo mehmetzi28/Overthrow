@@ -242,14 +242,17 @@ private _squads = ((server getVariable ["squads", []]) select {
         || { (units _group) findIf { alive _x } != -1 };
 }) apply {
     _x params ["_owner", "_cls", "_group"];
-    if !(_group isEqualType grpNull) then { continueWith _x };
-    private _units = [];
-    {
-        if (alive _x) then {
-            _units pushBack [typeOf _x, getPos _x, getUnitLoadout _x];
-        };
-    } forEach (units _group);
-    [_owner, _cls, "Not a group, pls recreate", _units, groupId _group];
+    if (_group isEqualType grpNull) then {
+        private _units = [];
+        {
+            if (alive _x) then {
+                _units pushBack [typeOf _x, getPos _x, getUnitLoadout _x];
+            };
+        } forEach (units _group);
+        [_owner, _cls, "Not a group, pls recreate", _units, groupId _group];
+    } else {
+        _x;
+    };
 };
 _data pushBack ["squads", _squads];
 
