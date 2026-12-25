@@ -14,7 +14,6 @@ private _expert = objNull;
 
 if (_gotexp) then {
     private _p = _targetPos;
-    _expert setVariable ["NOAI", true, true];
     _group setCombatMode "COMBAT";
     _expert commandMove _p;
     waitUntil {
@@ -33,7 +32,6 @@ if (_gotexp) then {
         _wp setWaypointType "MOVE";
         _wp setWaypointBehaviour "COMBAT";
         _wp setWaypointSpeed "FULL";
-        _expert setVariable ["NOAI", false, true];
 
         sleep 120;
         [[_charge], 0] call ace_explosives_fnc_scriptedExplosive;

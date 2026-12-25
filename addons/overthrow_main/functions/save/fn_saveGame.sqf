@@ -172,7 +172,7 @@ private _vehicles = (_tocheck) apply {
             _att = [_attachedClass, (_attached weaponsTurret [0]) apply { [_x, _attached ammo _x] }];
         };
         /* 7 */
-        _params set [7, [fuel _x, getAllHitPointsDamage _x, _x call ace_refuel_fnc_getFuel, _x getVariable ["OT_locked", false], _ammo, _att]];
+        _params set [7, [fuel _x, getAllHitPointsDamage _x, _x call ace_refuel_fnc_getFuel, _x getVariable ["OT_locked", false], _ammo, _att, _x getVariable ["stolen", false]]];
     };
 
     // If the house is player-built, save some extra variables

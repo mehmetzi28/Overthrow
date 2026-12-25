@@ -25,4 +25,7 @@ if (_cls in (OT_allWeapons + OT_allMagazines) && (_town in OT_allTowns)) then {
 
 if (_price < 0) then { _price = 1 };
 
-round (_price);
+// A flooded market pays less, down to 40%
+private _surplus = 0 max ([_town, _cls] call OT_fnc_marketPressure);
+
+round (_price * (1 - (0.6 * _surplus)));

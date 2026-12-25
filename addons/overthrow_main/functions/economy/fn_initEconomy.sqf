@@ -47,10 +47,11 @@ OT_allShops = [];
 		if (_x in (OT_shops + OT_offices + OT_warehouses + OT_carShops + OT_portBuildings)) then {_allshops pushBack (getPos _x)};
 	} forEach (nearestTerrainObjects [_pos, ["House"], _mSize, false]);
     */
+    // Apartment blocks count on their own, so a town without shops still has the people living in them
     private _lopop = round (count (_low) * (random (2) + 1));
     private _medpop = round (count (_med) * (random (4) + 2));
-    private _highpop = round (count (_hi) * (count (_allshops)) * 0.2);
-    private _hugepop = round (count (_huge) * (count (_allshops)) * 0.8);
+    private _highpop = round (count (_hi) * (random (4) + 4));
+    private _hugepop = round (count (_huge) * (random (8) + 12));
 
     private _pop = round ((_lopop + _medpop + _highpop + _hugepop) * OT_populationMultiplier);
 

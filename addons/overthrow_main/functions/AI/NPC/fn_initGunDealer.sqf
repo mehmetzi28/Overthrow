@@ -14,7 +14,6 @@ removeBackpack _unit;
 removeHeadgear _unit;
 removeVest _unit;
 
-_unit setVariable ["NOAI", true, false];
 
 private _group = group _unit;
 

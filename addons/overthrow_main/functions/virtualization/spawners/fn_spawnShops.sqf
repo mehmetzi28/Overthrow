@@ -40,7 +40,6 @@ if (_activeshops isNotEqualTo []) exitWith {
         _shopkeeper setDir _facing;
         doStop _shopkeeper;
         _shopkeeper allowDamage false;
-        _shopkeeper setVariable ["NOAI", true, false];
         _shopkeeper setVariable ["shopcheck", true, true];
         _shopkeeper setVariable ["shop", format ["%1", _pos], true];
         _shopkeeper setVariable ["OT_shopCategory", _category, true];

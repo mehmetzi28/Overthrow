@@ -169,6 +169,7 @@ class CfgFunctions {
             class gunDealerDialog {};
             class factoryDialog {};
             class garrisonDialog {};
+            class garrisonOverview {};
             class newGameDialog {};
             class optionsDialog {};
             class resistanceDialog {};
@@ -248,6 +249,8 @@ class CfgFunctions {
             class buy {};
             class sell {};
             class sellAll {};
+            class sellVehicle {};
+            class canBuyMultiple {};
 
             /* Factory */
             class factoryQueueAdd {};
@@ -386,6 +389,9 @@ class CfgFunctions {
             class getPrice {};
             class getSellPrice {};
             class getDrugPrice {};
+            class getVehicleSellPrice {};
+            class marketPressure {};
+            class marketTrade {};
             class nearestRealEstate {};
             class getRealEstateData {};
             class getBusinessData {};
@@ -644,6 +650,7 @@ class CfgFunctions {
             class zenSetMoney {};
             class zenSetStability {};
             class zenChangeSupport {};
+            class zenBattleStatus {};
         };
     };
 };

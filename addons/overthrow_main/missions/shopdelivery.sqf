@@ -67,7 +67,6 @@ private _title = format ["Deliver %1 x %2 for %3 store in %4", _numitems, _itemn
         //Make sure hes in the group
         [_civ] joinSilent nil;
         [_civ] joinSilent _group;
-        _civ setVariable ["NOAI", true, false];
         _group setVariable ["Vcm_Disable", true, true];
         _this pushBack _civ;
 

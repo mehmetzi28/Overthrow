@@ -40,12 +40,56 @@ class OT_dialog_buy {
         class RscButton_1600: RscOverthrowButton {
             idc = 1600;
             text = "Buy"; //--- ToDo: Localize;
-            x = "0.752656 * safeZoneW + safeZoneX";
+            x = "0.654688 * safeZoneW + safeZoneX";
             y = "0.676 * safeZoneH + safeZoneY";
-            w = "0.139219 * safeZoneW";
-            h = "0.099 * safeZoneH";
+            w = "0.237187 * safeZoneW";
+            h = "0.0475 * safeZoneH";
             colorBackground[] = {0, 0, 0, 0.8};
             action = "[] call OT_fnc_buy;";
+        };
+        class RscButton_1610: RscOverthrowButton {
+            idc = 1610;
+            text = "x5"; //--- ToDo: Localize;
+            tooltip = "Buy 5";
+            x = "0.654688 * safeZoneW + safeZoneX";
+            y = "0.7275 * safeZoneH + safeZoneY";
+            w = "0.0564 * safeZoneW";
+            h = "0.0475 * safeZoneH";
+            colorBackground[] = {0, 0, 0, 0.8};
+            action = "[5] call OT_fnc_buy;";
+        };
+        class RscButton_1611: RscOverthrowButton {
+            idc = 1611;
+            text = "x10"; //--- ToDo: Localize;
+            tooltip = "Buy 10";
+            x = "0.714950 * safeZoneW + safeZoneX";
+            y = "0.7275 * safeZoneH + safeZoneY";
+            w = "0.0564 * safeZoneW";
+            h = "0.0475 * safeZoneH";
+            colorBackground[] = {0, 0, 0, 0.8};
+            action = "[10] call OT_fnc_buy;";
+        };
+        class RscButton_1612: RscOverthrowButton {
+            idc = 1612;
+            text = "x50"; //--- ToDo: Localize;
+            tooltip = "Buy 50";
+            x = "0.775212 * safeZoneW + safeZoneX";
+            y = "0.7275 * safeZoneH + safeZoneY";
+            w = "0.0564 * safeZoneW";
+            h = "0.0475 * safeZoneH";
+            colorBackground[] = {0, 0, 0, 0.8};
+            action = "[50] call OT_fnc_buy;";
+        };
+        class RscButton_1613: RscOverthrowButton {
+            idc = 1613;
+            text = "Max"; //--- ToDo: Localize;
+            tooltip = "Buy as many as you can afford and carry";
+            x = "0.835474 * safeZoneW + safeZoneX";
+            y = "0.7275 * safeZoneH + safeZoneY";
+            w = "0.0564 * safeZoneW";
+            h = "0.0475 * safeZoneH";
+            colorBackground[] = {0, 0, 0, 0.8};
+            action = "[-1] call OT_fnc_buy;";
         };
         class RscStructuredText_1100: RscOverthrowStructuredText {
             idc = 1100;

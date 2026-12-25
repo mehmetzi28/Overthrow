@@ -23,7 +23,7 @@ private _params = [_destination, _destinationName, _jobid];
 private _markerPos = _destination; //randomize the marker position a bit
 
 //Build a mission description and title
-private _description = format ["A defector from the resistance is hiding in %1 under NATO protection and giving them sensitive information. He needs to be silenced. <br/><br/>Reward: $1500", _destinationName];
+private _description = format ["A defector from the resistance is hiding in %1 under NATO protection and giving them sensitive information. He needs to be silenced. <br/><br/>Reward: $%2", _destinationName, [OT_informantReward, 1, 0, true] call CBA_fnc_formatNumber];
 private _title = format ["NATO informant in %1", _destinationName];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
@@ -49,11 +49,10 @@ private _title = format ["NATO informant in %1", _destinationName];
         //Make sure hes in the group
         [_civ] joinSilent nil;
         [_civ] joinSilent _group;
-        _civ setVariable ["NOAI", true, false];
         _group setVariable ["Vcm_Disable", true, true];
 
         //reward to killer
-        _civ setVariable ["OT_bounty", 1500, true];
+        _civ setVariable ["OT_bounty", OT_informantReward, true];
 
         //Save him for access later
         spawner setVariable [format ["informant%1", _jobid], _civ, false];

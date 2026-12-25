@@ -35,4 +35,7 @@ if (_cls isEqualTo "FUEL") then {
     _price = _price - 9;
 };
 
-round (_price - (_price * _discount));
+// Scarce goods cost up to half as much again
+private _scarcity = 0 max -([_town, _cls] call OT_fnc_marketPressure);
+
+round ((_price - (_price * _discount)) * (1 + (0.5 * _scarcity)));

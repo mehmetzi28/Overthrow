@@ -7,7 +7,6 @@ _civ removeAllEventHandlers "FiredNear";
 
 _civ setSkill 0.1 + (random 0.3);
 _civ setRank _rank;
-_civ setVariable ["NOAI", true, true];
 
 _civ call OT_fnc_wantedSystem;
 

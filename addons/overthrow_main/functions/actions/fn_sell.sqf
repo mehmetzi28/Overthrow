@@ -23,7 +23,8 @@ if ((player getVariable ["OT_shopTarget", "Self"]) isEqualTo "Vehicle") then {
 private _removed = [_target, _cls, _amount] call OT_fnc_removeStock;
 
 if (_removed > 0) then {
-    private _total = _price * _removed;
+    // Selling a lot of one item lowers its price in this town, see OT_fnc_marketTrade
+    private _total = round (_price * _removed * ([_town, _cls, _removed, true] call OT_fnc_marketTrade));
     [_total] call OT_fnc_money;
     if (_amount < 0 && _total > 100) then { [_town, round (_total / 100)] call OT_fnc_support };
 } else {

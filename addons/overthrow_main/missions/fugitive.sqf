@@ -54,7 +54,6 @@ private _title = format ["%1 Traitor in %2", _factionName, _destinationName];
         //Make sure hes in the group
         [_civ] joinSilent nil;
         [_civ] joinSilent _group;
-        _civ setVariable ["NOAI", true, false];
         _group setVariable ["Vcm_Disable", true, true];
 
         //reward to killer

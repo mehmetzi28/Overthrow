@@ -138,6 +138,30 @@ class Params {
         values[] = {300, 600, 900, 1500};
         default = 600;
     };
+    class ot_gangspawnrate {
+        title = "Gang Spawn Rate";
+        texts[] = {"No new gangs", "50%", "100%", "150%", "200%", "300%"};
+        values[] = {0, 50, 100, 150, 200, 300};
+        default = 100;
+    };
+    class ot_informantjobrate {
+        title = "Informant Job Frequency";
+        texts[] = {"No informant jobs", "50%", "100%", "200%", "400%"};
+        values[] = {0, 50, 100, 200, 400};
+        default = 100;
+    };
+    class ot_informantreward {
+        title = "Informant Job Reward";
+        texts[] = {"$500", "$1000", "$1500", "$3000", "$5000"};
+        values[] = {500, 1000, 1500, 3000, 5000};
+        default = 1500;
+    };
+    class ot_dynamicmarket {
+        title = "Town Markets (Prices react to what players buy and sell)";
+        texts[] = {"Off", "On"};
+        values[] = {0, 1};
+        default = 0;
+    };
     class ot_factoryproductionmulti {
         title = "Factory Production Multiplier";
         texts[] = {"100% Speed", "150% Speed", "200% Speed", "250% Speed", "300% Speed", "350% Speed", "400% Speed", "450% Speed", "500% Speed", "1000% Speed"};

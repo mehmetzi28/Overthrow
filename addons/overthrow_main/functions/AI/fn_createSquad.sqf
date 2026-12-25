@@ -4,7 +4,6 @@ private _group = createGroup independent;
 private _cc = player getVariable ["OT_squadcount", 1];
 {
     if (_x != player) then {
-        _x setVariable ["NOAI", false, false];
         [_x] joinSilent _group;
     };
 } forEach (_units);

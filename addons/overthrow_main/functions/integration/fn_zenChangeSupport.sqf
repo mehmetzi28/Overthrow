@@ -3,14 +3,12 @@
     Creates the dialog to change the support of the nearest town.
     Parameters:
         _position: ARRAY - The position the module was placed
-        _logic: OBJECT - The module object
     Usage:
-    [_hoveredEntity] call OT_zenChangeSupport;
+    [_position] call OT_zenChangeSupport;
     Returns: BOOL - Dialog created
 */
 
-params ["_position", "_logic"];
-deleteVehicle _logic;
+params ["_position"];
 
 private _nearestTown = _position call OT_fnc_nearestTown;
 private _support = [_nearestTown] call OT_fnc_support;

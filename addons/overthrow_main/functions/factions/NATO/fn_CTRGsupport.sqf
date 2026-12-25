@@ -49,7 +49,6 @@ _tgroup addVehicle _veh;
 createVehicleCrew _veh;
 {
     [_x] joinSilent _tgroup;
-    _x setVariable ["NOAI", 1, false];
     _x setVariable ["garrison", "HQ", false];
 } forEach (crew _veh);
 

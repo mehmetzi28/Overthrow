@@ -54,7 +54,6 @@ if (_possible isNotEqualTo []) then {
         private _pos = _home getPos [10, random 360];
         private _civ = _leaderGroup createUnit [OT_CRIM_Unit, _pos, [], 0, "NONE"];
         _civ setRank "COLONEL";
-        _civ setVariable ["NOAI", true, false];
         _civ setBehaviour "SAFE";
         [_civ] joinSilent nil;
         [_civ] joinSilent _leaderGroup;

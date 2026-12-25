@@ -195,7 +195,14 @@ server setVariable ["QRFpos", _pos, true];
 ["OT_QRFstart", []] call CBA_fnc_globalEvent;
 server setVariable ["QRFprogress", 0, true];
 
-waitUntil { (time - _start) > 600 };
+// Zeus can start the fighting early or change the progress, see OT_fnc_zenBattleStatus
+spawner setVariable ["QRFoverride", nil, false];
+waitUntil { (time - _start) > 600 || { !isNil { spawner getVariable "QRFoverride" } } };
+if ((time - _start) <= 600) then {
+    // Started early, so skip the countdown on everyone's screen as well
+    { OT_QRFstart = time - 601 } remoteExec ["call", 0, false];
+    spawner setVariable ["QRFstart", time - 601, true];
+};
 
 private _timeout = time + 800; // ~13 minutes
 private _maxTime = time + 1800; // 30 minutes
@@ -224,6 +231,12 @@ while {
     if (time > _timeout && { _alive isEqualTo 0 && _enemy isEqualTo 0 }) then { _enemy = 1 };
 
     _progress = _progress + ((-20 max (_alive - _enemy)) min 10);
+
+    private _override = spawner getVariable "QRFoverride";
+    if (!isNil "_override") then {
+        _progress = _override * 1500;
+        spawner setVariable ["QRFoverride", nil, false];
+    };
 
     private _progressPercent = 0;
     if (_progress isNotEqualTo 0) then { _progressPercent = _progress / 1500 };

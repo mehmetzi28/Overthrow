@@ -41,7 +41,6 @@ private _groups = [];
     _shopkeeper allowDamage false;
     _shopkeeper disableAI "MOVE";
     _shopkeeper disableAI "AUTOCOMBAT";
-    _shopkeeper setVariable ["NOAI", true, false];
     _shopkeeper setVariable ["carshop", true, true];
     _shopkeeper setVariable ["shopcheck", true, true];
     [_shopkeeper] call OT_fnc_initCarDealer;
