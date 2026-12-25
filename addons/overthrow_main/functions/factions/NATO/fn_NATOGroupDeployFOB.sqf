@@ -6,6 +6,9 @@ private _veh = vehicle _leader;
 
 private _near = false;
 
+//They arrived, the next FOB can be planned
+spawner setVariable ["NATOdeployingUntil", 0, false];
+
 {
     unassignVehicle _x;
 } forEach (units _group);

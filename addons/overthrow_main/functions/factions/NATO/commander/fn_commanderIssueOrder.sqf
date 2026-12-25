@@ -14,6 +14,7 @@
 private _resources = server getVariable ["NATOresources", 2000];
 if (_resources < 200) exitWith { false };
 
+// The search takes a while, so the file and the resources are read again before they are changed
 private _habits = +(server getVariable ["commanderHabits", [0, 0, 0, 0]]);
 private _last = server getVariable ["commanderLastOrder", -1];
 
@@ -36,15 +37,27 @@ private _site = [];
 if (_site isEqualTo []) exitWith { false };
 
 _site params ["_pos", "_town"];
-private _men = ([6, 4, 6, 8] select _type) + ([0, 0, 2] select (server getVariable ["OT_difficulty", 1]));
 
-server setVariable ["NATOresources", _resources - 200];
-// He mostly cares about what happened recently, so changing tactics changes his orders
-server setVariable ["commanderHabits", _habits apply { _x * 0.5 }];
-server setVariable ["commanderLastOrder", _type];
-server setVariable ["commanderOrder", [_type, _pos, _town, _men, 5400], true];
+// He could have been killed during the search. Without interruption, or a kill could be lost
+private _issued = false;
+isNil {
+    _resources = server getVariable ["NATOresources", 2000];
+    if (_resources < 200) exitWith {};
+    if ((server getVariable ["commanderPhase", 0]) isNotEqualTo 1) exitWith {};
+    if ((server getVariable ["commanderOrder", []]) isNotEqualTo []) exitWith {};
+    _issued = true;
+    _habits = +(server getVariable ["commanderHabits", [0, 0, 0, 0]]);
+    private _men = ([6, 4, 6, 8] select _type) + ([0, 0, 2] select (server getVariable ["OT_difficulty", 1]));
 
-["commanderOrderSite", _pos, OT_fnc_commanderSpawnOrder, [_type, _pos, _town]] call OT_fnc_commanderAddSite;
+    server setVariable ["NATOresources", _resources - 200];
+    // He mostly cares about what happened recently, so changing tactics changes his orders
+    server setVariable ["commanderHabits", _habits apply { _x * 0.5 }];
+    server setVariable ["commanderLastOrder", _type];
+    server setVariable ["commanderOrder", [_type, _pos, _town, _men, 5400], true];
+
+    ["commanderOrderSite", _pos, OT_fnc_commanderSpawnOrder, [_type, _pos, _town]] call OT_fnc_commanderAddSite;
+};
+if !(_issued) exitWith { false };
 [] call OT_fnc_commanderPublish;
 
 private _text = [

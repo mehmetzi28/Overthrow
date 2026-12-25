@@ -60,9 +60,11 @@ if (_tertiary isNotEqualTo []) then {
     };
 };
 
+private _uniformCls = "";
+private _uniformItems = [];
 if (_uniform isNotEqualTo []) then {
-    private _uniformCls = _uniform select 0;
-    private _uniformItems = _uniform select 1;
+    _uniformCls = _uniform select 0;
+    _uniformItems = _uniform select 1;
 };
 
 if (_vest isNotEqualTo []) then {
@@ -103,7 +105,7 @@ if (_backpack isNotEqualTo []) then {
     if ([_ammobox, _bpCls, 1] call CBA_fnc_removeBackpackCargo) then {
         _unit addBackpack _bpCls;
         {
-            params ["_cc", "_num"];
+            _x params ["_cc", "_num"];
             if (_cc isEqualType []) then { _cc = _cc select 0 };
             private _count = 0;
 
@@ -140,7 +142,7 @@ if (_uniform isNotEqualTo []) then {
 };
 
 {
-    params ["_cc", "_num"];
+    _x params ["_cc", "_num"];
     if (_cc isEqualType []) then { _cc = _cc select 0 };
     private _count = 0;
 

@@ -60,9 +60,10 @@ switch (_type) do {
 if !(_op get "spawned") exitWith {};
 [_op] spawn {
     params ["_op"];
+    private _timeout = time + 300;
     waitUntil {
         sleep 1;
-        _op get "ready";
+        _op get "ready" || { time > _timeout };
     };
     {
         [

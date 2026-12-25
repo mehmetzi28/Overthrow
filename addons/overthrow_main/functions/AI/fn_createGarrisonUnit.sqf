@@ -12,7 +12,7 @@ if (isNull _group) then {
     _doinit = true;
 };
 
-private _unit = [_soldier, _pos, _group] call OT_fnc_createSoldier;
+private _unit = [_soldier, _pos, _group, false] call OT_fnc_createSoldier; // Whoever pays for it takes the gear from the warehouse
 
 if (_doinit) then {
     _group call OT_fnc_initMilitaryPatrol;

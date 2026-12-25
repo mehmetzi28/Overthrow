@@ -91,6 +91,7 @@ if (_target isEqualType "") then {
         {
             _thisArgs params ["", "_unit", "_ammobox"];
             private _ignore = [];
+            private _missing = [];
             private _boxstock = _ammobox call OT_fnc_unitStock;
             {
                 _x params [["_cls", ""], ["_count", 0]];
@@ -197,7 +198,7 @@ if (_target isEqualType "") then {
                             if (_x isKindOf ["Default", configFile >> "CfgMagazines"]) exitWith {
                                 [_ammobox, _x, 1] call CBA_fnc_addMagazineCargo;
                             };
-                            [_ammobox, _x, 1] call CBA_fnc_removeItemCargo;
+                            [_ammobox, _x, 1] call CBA_fnc_addItemCargo;
                         };
                     } forEach (backpackItems _unit);
                     removeBackpack _unit;
@@ -228,7 +229,7 @@ if (_target isEqualType "") then {
                             if (_x isKindOf ["Default", configFile >> "CfgMagazines"]) exitWith {
                                 [_ammobox, _x, 1] call CBA_fnc_addMagazineCargo;
                             };
-                            [_ammobox, _x, 1] call CBA_fnc_removeItemCargo;
+                            [_ammobox, _x, 1] call CBA_fnc_addItemCargo;
                         };
                     } forEach (vestItems _unit);
                     removeVest _unit;

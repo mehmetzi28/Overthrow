@@ -14,7 +14,7 @@ private _expert = objNull;
 
 if (_gotexp) then {
     private _p = _targetPos;
-    _group setCombatMode "COMBAT";
+    _group setCombatMode "RED";
     _expert commandMove _p;
     waitUntil {
         sleep 1;

@@ -38,6 +38,11 @@ if (_create isEqualType 1) then {
     };
     if (_charge) then {
         [-_cost] call OT_fnc_money;
+        if (!isNull ([player] call OT_fnc_nearestWarehouse)) then {
+            {
+                _x call OT_fnc_removeFromWarehouse;
+            } forEach ((_soldier select 4) call BIS_fnc_consolidateArray);
+        };
     };
 
     [_code, _pos, _soldier, _charge] remoteExec ["OT_fnc_createGarrisonUnit", 2];

@@ -39,6 +39,9 @@ if (_player call OT_fnc_unitSeenNATO) then {
 };
 
 if (_first) then {
+    // Enough time to bring them back, even if the operation was about to end (in-game minutes)
+    private _remainVar = format ["OT_jobRemain%1", _op get "id"];
+    spawner setVariable [_remainVar, (spawner getVariable [_remainVar, 0]) max 480, true];
     "The prisoners are free, bring them to the safe house" remoteExec ["OT_fnc_notifyGood", 0, false];
 } else {
     "The prisoners are following you" remoteExec ["OT_fnc_notifyMinor", _player, false];

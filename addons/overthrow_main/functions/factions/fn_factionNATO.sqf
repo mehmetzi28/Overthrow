@@ -151,7 +151,7 @@ publicVariable "OT_nextNATOTurn";
                     _chance = _chance - 5;
                 };
 
-                if (!(spawner getVariable ["NATOdeploying", false]) && { (_spend > 500) } && { (count (server getVariable ["NATOfobs", []])) < 3 } && { (random 100) > _chance }) then {
+                if (time > (spawner getVariable ["NATOdeployingUntil", 0]) && { (_spend > 500) } && { (count (server getVariable ["NATOfobs", []])) < 3 } && { (random 100) > _chance }) then {
                     [] call OT_fnc_NATOdeployFOB;
                 };
 
@@ -209,6 +209,7 @@ publicVariable "OT_nextNATOTurn";
             _knownTargets = spawner getVariable ["NATOknownTargets", []];
             [spawner, "NATOknownTargets", _knownTargets] call OT_fnc_publishIfChanged;
 
+            _schedule = server getVariable ["NATOschedule", []];
             [server, "NATOschedule", _schedule] call OT_fnc_publishIfChanged;
 
             private _fobs = server getVariable ["NATOfobs", []];

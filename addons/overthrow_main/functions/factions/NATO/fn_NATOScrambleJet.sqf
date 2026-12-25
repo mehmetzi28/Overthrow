@@ -48,7 +48,7 @@ if !(OT_NATO_HQ in _abandoned) then {
 
     waitUntil {
         sleep 10;
-        alive _veh && time > _timeout;
+        !alive _veh || { time > _timeout } || { (units _group) findIf { alive _x } isEqualTo -1 };
     };
 
     while { (waypoints _group) isNotEqualTo [] } do {
@@ -64,7 +64,7 @@ if !(OT_NATO_HQ in _abandoned) then {
 
     waitUntil {
         sleep 10;
-        (alive _veh && (_veh distance OT_NATO_JetLandPos) < 150) || !alive _veh;
+        (alive _veh && (_veh distance OT_NATO_JetLandPos) < 150) || !alive _veh || { (units _group) findIf { alive _x } isEqualTo -1 };
     };
 
     if (alive _veh) then {

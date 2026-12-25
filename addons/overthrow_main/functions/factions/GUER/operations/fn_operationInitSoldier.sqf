@@ -1,6 +1,7 @@
 /*
     Description:
     Prepares a NATO soldier that belongs to an operation, he counts like one from a base.
+    His garrison is not "HQ", because a finished battle sends everybody from HQ home.
 
     Parameters:
         _op: HASHMAP - Operation
@@ -13,7 +14,7 @@
 
 params ["_op", "_unit"];
 
-_unit setVariable ["garrison", "HQ", false];
+_unit setVariable ["garrison", "OPERATION", false];
 [_unit] call OT_fnc_initMilitary;
 _unit setBehaviour "SAFE";
 (_op get "objects") pushBack _unit;

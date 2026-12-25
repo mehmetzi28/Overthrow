@@ -53,7 +53,8 @@ if (_lowest isNotEqualTo "") then {
     if (_gotPos isNotEqualTo []) then {
         _spend = _spend - 500;
         _resources = _resources - 500;
-        spawner setVariable ["NATOdeploying", true, false];
+        //Engineers that never arrive don't block the next FOB forever
+        spawner setVariable ["NATOdeployingUntil", time + 1800, false];
         [_gotPos] spawn OT_fnc_NATOMissionDeployFOB;
         _fobEstablished = true;
     };

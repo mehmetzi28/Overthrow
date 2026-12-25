@@ -17,24 +17,24 @@ if (hmd _unit != "") then {
         [_cls] call {
             params ["_cls"];
             if (_cls isKindOf ["Rifle", configFile >> "CfgWeapons"]) exitWith {
-                if (primaryWeapon _unit == _cls) then {
-                    _unit removeWeaponGlobal _cls;
+                if (primaryWeapon _unit != "" && { ((primaryWeapon _unit) call BIS_fnc_baseWeapon) == _cls }) then {
+                    _unit removeWeaponGlobal (primaryWeapon _unit);
                 } else {
                     _unit removeItem _cls;
                 };
             };
 
             if (_cls isKindOf ["Launcher", configFile >> "CfgWeapons"]) exitWith {
-                if (secondaryWeapon _unit == _cls) then {
-                    _unit removeWeaponGlobal _cls;
+                if (secondaryWeapon _unit != "" && { ((secondaryWeapon _unit) call BIS_fnc_baseWeapon) == _cls }) then {
+                    _unit removeWeaponGlobal (secondaryWeapon _unit);
                 } else {
                     _unit removeItem _cls;
                 };
             };
 
             if (_cls isKindOf ["Pistol", configFile >> "CfgWeapons"]) exitWith {
-                if (handgunWeapon _unit == _cls) then {
-                    _unit removeWeaponGlobal _cls;
+                if (handgunWeapon _unit != "" && { ((handgunWeapon _unit) call BIS_fnc_baseWeapon) == _cls }) then {
+                    _unit removeWeaponGlobal (handgunWeapon _unit);
                 } else {
                     _unit removeItem _cls;
                 };

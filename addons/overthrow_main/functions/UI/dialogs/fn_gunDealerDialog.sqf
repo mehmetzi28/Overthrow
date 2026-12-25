@@ -44,7 +44,7 @@ if (isNil "_stock") then {
     } forEach (OT_allOptics);
 
     {
-        _stock pushBack [_x, _price];
+        _stock pushBack [_x, 0];
     } forEach (OT_allDrugs);
 
     server setVariable [format ["gunstock%1", _town], _stock, true];

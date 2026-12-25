@@ -42,6 +42,7 @@ if (_handled) then {
             private _ownedWarehouses = warehouse getVariable ["owned", []];
             _ownedWarehouses pushBack _building;
             warehouse setVariable ["owned", _ownedWarehouses, true];
+            OT_warehouseLocationCache = createHashMap; // Places without a warehouse nearby are remembered too
         };
 
         buildingpositions setVariable [_id, getPos _building, true];

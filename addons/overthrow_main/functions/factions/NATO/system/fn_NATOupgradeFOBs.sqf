@@ -31,7 +31,7 @@ private _fobs = server getVariable ["NATOfobs", []];
             private _start = [[[_pos, 50]]] call BIS_fnc_randomPos;
 
             private _civ = _group createUnit [selectRandom OT_NATO_Units_LevelOne, _start, [], 0, "NONE"];
-            _civ setVariable ["garrison", "HQ", false];
+            _civ setVariable ["garrison", "FOB", false]; //Not "HQ", they stay after a battle somewhere else
             _civ setRank "LIEUTENANT";
             _civ setVariable ["VCOM_NOPATHING_Unit", true, false];
             _civ setBehaviour "SAFE";
