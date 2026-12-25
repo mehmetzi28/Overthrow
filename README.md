@@ -5,7 +5,7 @@ Overthrow: New Eden is an independent fork of [Overthrow Community Edition](http
 
 The goal is to modernise Overthrow: fix long-standing bugs, make it run better and add new features, while staying faithful to the original.
 
-![image](https://raw.githubusercontent.com/mehmetzi28/Overthrow/master/addons/overthrow_main/campaign/OTCE-splash.jpg)
+![image](https://raw.githubusercontent.com/mehmetzi28/Overthrow/master/addons/overthrow_main/campaign/new-eden-splash.jpg)
 
 # 🆕 New in this fork
 * Pick the enemy from any loaded BLUFOR faction in the New Game menu. It uses its own vehicles too
@@ -50,6 +50,7 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * **[Nifnat](https://github.com/Nifnat/Overthrow)**: Overthrow Plus
 * **rekterakathom, ThomasAngel** and the Overthrow community: Overthrow: Community Edition
 * **[mehmetzi28](https://github.com/mehmetzi28)**: Overthrow: New Eden
+* Logo and loading screen artwork: mehmetzi28, made with Google Gemini
 
 # 📜 License
 GPL-2.0, the same as Overthrow Community Edition. See **LICENSE.md**.

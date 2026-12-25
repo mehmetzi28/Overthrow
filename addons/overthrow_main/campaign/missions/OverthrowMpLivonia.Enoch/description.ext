@@ -3,7 +3,7 @@
 overviewPicture = "\overthrow_main\campaign\missions\overthrow_tanoa.jpg";
 briefingName = "Overthrow: New Eden - Livonia";
 OnLoadName = "Overthrow: New Eden - Livonia";
-loadScreen = "\overthrow_main\campaign\OTCE-splash.jpg";
+loadScreen = "\overthrow_main\campaign\new-eden-splash.jpg";
 
 overviewText = "TBC";
 
