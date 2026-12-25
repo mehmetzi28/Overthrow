@@ -177,19 +177,19 @@ if !(_byair) then {
 
 // Once the attack is over and nobody is near the attack position, despawn all alive units.
 // Bodies are left for looting purposes, OT_fnc_cleanupBattlefield takes care of them later.
-[
-    { server getVariable ["NATOattacking", ""] isEqualTo "" && { !([_this # 1] call OT_fnc_inSpawnDistance) } },
+[[_group1, _group2] select { _x isEqualType grpNull }, _attackpos] spawn {
+    params ["_groups", "_attackpos"];
+    waitUntil {
+        sleep 5;
+        server getVariable ["NATOattacking", ""] isEqualTo "" && { !([_attackpos] call OT_fnc_inSpawnDistance) };
+    };
     {
-        params ["_groups"];
         {
-            {
-                // Waits until nobody is near the unit itself
-                if (alive _x) then { [_x] call OT_fnc_cleanup };
-            } forEach (units _x);
-        } forEach _groups;
-    },
-    [[_group1, _group2] select { _x isEqualType grpNull }, _attackpos]
-] call CBA_fnc_waitUntilAndExecute;
+            // Waits until nobody is near the unit itself
+            if (alive _x) then { [_x] call OT_fnc_cleanup };
+        } forEach (units _x);
+    } forEach _groups;
+};
 
 if (_tgroup isEqualType grpNull) then {
 

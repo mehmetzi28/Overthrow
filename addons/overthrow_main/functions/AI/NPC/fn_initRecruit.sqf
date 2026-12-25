@@ -8,6 +8,16 @@ _civ removeAllEventHandlers "FiredNear";
 _civ setSkill 0.1 + (random 0.3);
 _civ setRank _rank;
 
+// Town civilians have parts of their AI turned off, on whichever machine they were spawned
+[
+    _civ,
+    {
+        {
+            _this enableAI _x;
+        } forEach (missionNamespace getVariable ["OT_civDisabledAI", []]);
+    }
+] remoteExec ["call", 0, false];
+
 _civ call OT_fnc_wantedSystem;
 
 private _recruits = server getVariable ["recruits", []];

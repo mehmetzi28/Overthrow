@@ -1144,6 +1144,8 @@ OT_autoSave_last_time = (10 * 60);
 OT_cleanup_civilian_loop = (5 * 60);
 OT_cleanup_battlefield_loop = (5 * 60);
 OT_trackedUnitCache = [[], 0];
+// Civilians don't fight, so they don't need to look for targets. Turned back on when they are recruited.
+OT_civDisabledAI = ["TARGET", "AUTOTARGET", "WEAPONAIM", "AIMINGERROR", "SUPPRESSION", "CHECKVISIBLE", "MINEDETECTION", "RADIOPROTOCOL"];
 OT_warehouseLocationCache = createHashMap;
 zeusToggle = true;
 

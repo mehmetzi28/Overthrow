@@ -109,7 +109,7 @@ private _popControl = call OT_fnc_getControlledPopulation;
     if (_countered) exitWith {};
 } forEach OT_townsSortedByPopulation;
 
-server setVariable ["NATOabandoned", _abandoned, true];
+[server, "NATOabandoned", _abandoned] call OT_fnc_publishIfChanged;
 server setVariable ["NATOresources", _resources];
 
 _countered;

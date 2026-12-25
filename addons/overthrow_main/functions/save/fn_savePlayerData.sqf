@@ -39,5 +39,13 @@ private _data = [];
         && { !((_x select [0, 9]) in ["seencache", "essp_core"]) };
 });
 
-players_NS setVariable [_uid, _data, true];
-players_NS setVariable [format ["loadout%1", _uid], getUnitLoadout _player, true];
+// This runs every 30 seconds for every player, so only send what has changed
+if ((players_NS getVariable [_uid, []]) isNotEqualTo _data) then {
+    // Copied because the arrays in it are changed in place later
+    players_NS setVariable [_uid, +_data, true];
+};
+private _loadoutVar = format ["loadout%1", _uid];
+private _loadout = getUnitLoadout _player;
+if ((players_NS getVariable [_loadoutVar, []]) isNotEqualTo _loadout) then {
+    players_NS setVariable [_loadoutVar, _loadout, true];
+};

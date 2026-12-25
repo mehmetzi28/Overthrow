@@ -200,8 +200,12 @@ if (_attack isNotEqualTo "") then {
 };
 
 // save the vars
-_unit setVariable ["OT_wantedTimer", _timer, true];
-_unit setVariable ["OT_hiding", _hiding, true];
+if ((_unit getVariable "OT_wantedTimer") isNotEqualTo _timer) then {
+    _unit setVariable ["OT_wantedTimer", _timer, true];
+};
+if ((_unit getVariable "OT_hiding") isNotEqualTo _hiding) then {
+    _unit setVariable ["OT_hiding", _hiding, true];
+};
 
 // loop
 [

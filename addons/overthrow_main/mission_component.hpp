@@ -168,6 +168,30 @@ class Params {
         values[] = {100, 150, 200, 250, 300, 350, 400, 450, 500, 1000};
         default = 100;
     };
+    class ot_maxcivilians {
+        title = "Maximum Civilians (All towns near players together)";
+        texts[] = {"25", "50", "75", "100", "150", "No limit"};
+        values[] = {25, 50, 75, 100, 150, 9999};
+        default = 100;
+    };
+    class ot_civfreezedistance {
+        title = "Freeze Civilians Further Away Than";
+        texts[] = {"Never freeze", "400 m", "600 m", "800 m"};
+        values[] = {0, 400, 600, 800};
+        default = 600;
+    };
+    class ot_battlesize {
+        title = "NATO Battle Size (Fewer soldiers is faster, but easier)";
+        texts[] = {"50%", "75%", "100%"};
+        values[] = {50, 75, 100};
+        default = 100;
+    };
+    class ot_performancelog {
+        title = "Performance Log (Writes the frame rate to the game's log file)";
+        texts[] = {"Off", "On"};
+        values[] = {0, 1};
+        default = 1;
+    };
     class ace_medical_level {
         title = "ACE Medical Level";
         ACE_setting = 1;
