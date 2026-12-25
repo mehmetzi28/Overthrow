@@ -22,6 +22,6 @@ private _steel = call {
     if (_costSteel > 10) exitWith { 4 };
     3;
 };
-private _plastic = [0, 1] select (_costPlastic > 0 && { (random 100) > 90 });
+private _plastic = parseNumber (_costPlastic > 0 && { (random 100) > 90 });
 
 [_steel, _plastic];
