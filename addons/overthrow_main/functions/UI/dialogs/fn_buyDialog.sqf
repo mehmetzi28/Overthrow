@@ -23,3 +23,6 @@ lbClear 1500;
     lbSetValue [1500, _idx, _price];
     lbSetData [1500, _idx, _cls];
 } forEach (_sorted);
+
+// OT_fnc_buy updates the price after each purchase
+(findDisplay 8000) setVariable ["OT_shop", [_town, _standing, _multiplier]];

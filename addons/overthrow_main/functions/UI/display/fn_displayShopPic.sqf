@@ -9,6 +9,7 @@ private _txt = "";
 private _desc = "";
 if (_price > -1) then {
     ctrlEnable [1600, true];
+    { ctrlEnable [_x, _cls call OT_fnc_canBuyMultiple] } forEach [1610, 1611, 1612, 1613];
 
     // Special cases
     if (_cls == "Set_HMG") exitWith {
@@ -60,7 +61,7 @@ if (_price > -1) then {
         _desc = format ["Required: %1 x chemicals (%2 available)<br/>%3", _cost select 3, _chems, _desc];
     };
 } else {
-    ctrlEnable [1600, false];
+    { ctrlEnable [_x, false] } forEach [1600, 1610, 1611, 1612, 1613];
     _txt = "Not Available";
     _desc = _cls;
     _price = "";

@@ -3,6 +3,7 @@ if (job_system_counter >= 12) then {
     job_system_counter = 0;
     {
         _x params ["_name", ["_target", ""], "_condition", "", "", "_chance", "", "_requestable"];
+        if (_name isEqualTo "Informant") then { _chance = _chance * OT_informantJobRate };
         if !(_requestable) then {
             private _jobdef = _x;
             private _completed = server getVariable ["OT_completedJobIds", []];

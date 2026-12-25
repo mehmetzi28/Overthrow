@@ -111,6 +111,10 @@ OT_randomizeLoadouts = (["ot_randomizeloadouts", 0] call BIS_fnc_getParamValue) 
 OT_factoryProductionMulti = (["ot_factoryproductionmulti", 0] call BIS_fnc_getParamValue) * 0.01;
 OT_gangMemberCap = ["ot_gangmembercap", 0] call BIS_fnc_getParamValue;
 OT_gangResourceCap = ["ot_gangresourcecap", 0] call BIS_fnc_getParamValue;
+OT_gangSpawnRate = (["ot_gangspawnrate", 100] call BIS_fnc_getParamValue) * 0.01;
+OT_informantJobRate = (["ot_informantjobrate", 100] call BIS_fnc_getParamValue) * 0.01;
+OT_informantReward = ["ot_informantreward", 1500] call BIS_fnc_getParamValue;
+OT_dynamicMarket = (["ot_dynamicmarket", 0] call BIS_fnc_getParamValue) isEqualTo 1;
 
 waitUntil {
     sleep 1;
@@ -198,7 +202,6 @@ private _newrecruits = [];
             _civ = group player createUnit [_type, _pos, [], 0, "NONE"];
             [_civ, getPlayerUID player] call OT_fnc_setOwner;
             _civ setVariable ["OT_xp", _xp, true];
-            _civ setVariable ["NOAI", true, true];
             _civ setRank _rank;
             if (_rank isEqualTo "PRIVATE") then { _civ setSkill 0.2 + (random 0.3) };
             if (_rank isEqualTo "CORPORAL") then { _civ setSkill 0.3 + (random 0.3) };
@@ -412,7 +415,8 @@ player addEventHandler [
 
         if !(_veh call OT_fnc_hasOwner) then {
             [_veh, getPlayerUID player] call OT_fnc_setOwner;
-            _veh setVariable ["stolen", true, true];
+            // Vehicles built at the factory are unowned until somebody collects them
+            _veh setVariable ["stolen", !(_veh getVariable ["OT_forceSaveUnowned", false]), true];
             if ((_veh getVariable ["ambient", false]) && (random 100) > 30) then {
                 ["play", _veh] call BIS_fnc_carAlarm;
                 [(getPos player) call OT_fnc_nearestTown, -5, "Stolen vehicle", player] call OT_fnc_support;
@@ -507,6 +511,8 @@ if (isClass (configFile >> "CfgPatches" >> "zen_common")) then {
     systemChat "Zeus Enhanced has been detected, Overthrow specific functionality has been added to Zeus";
     ["Overthrow", "Change Town Stability", { _this call OT_fnc_zenSetStability }] call zen_custom_modules_fnc_register;
     ["Overthrow", "Change Town Support", { _this call OT_fnc_zenChangeSupport }] call zen_custom_modules_fnc_register;
+    ["Overthrow", "Set Player Money", { [_this select 1] call OT_fnc_zenSetMoney }] call zen_custom_modules_fnc_register;
+    ["Overthrow", "Battle Status", { _this call OT_fnc_zenBattleStatus }] call zen_custom_modules_fnc_register;
 } else {
     systemChat "Zeus Enhanced not detected, consider adding it to your modlist for Overthrow specific functionality";
 };

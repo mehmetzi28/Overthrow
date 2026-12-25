@@ -13,3 +13,6 @@ lbClear 1500;
     lbSetValue [1500, _idx, _price];
     lbSetData [1500, _idx, _cls];
 } forEach (OT_allLegalClothing + ["V_RebreatherIA"] + OT_allGlasses + OT_allGoggles + OT_allFacewear);
+
+// OT_fnc_buy updates the price after each purchase
+(findDisplay 8000) setVariable ["OT_shop", [_town, _standing, 1]];

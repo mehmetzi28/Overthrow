@@ -551,6 +551,10 @@ if (_canBuyBoats) then {
         }
     ];
     _options pushBack [
+        "Sell Boat",
+        { [true] call OT_fnc_sellVehicle }
+    ];
+    _options pushBack [
         "Ferry Service",
         {
             "Where do you want to go?" call OT_fnc_notifyMinor;
@@ -663,6 +667,10 @@ if (_canBuyVehicles) then {
     _options pushBack [
         "Buy Vehicles",
         OT_fnc_buyVehicleDialog
+    ];
+    _options pushBack [
+        "Sell Vehicle",
+        { [false] call OT_fnc_sellVehicle }
     ];
 };
 

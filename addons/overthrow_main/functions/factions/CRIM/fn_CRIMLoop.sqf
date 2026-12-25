@@ -103,7 +103,7 @@ if (crim_counter >= 12) then {
                 private _chance = (50 - _stability);
                 if (_garrison < 4) then { _chance = _chance + 25 };
                 if !(_town in (server getVariable ["NATOabandoned", []])) then { _chance = 10 }; //Much lower chance of new gangs under NATO rule
-                if ((random 250) < _chance) then {
+                if ((random 250) < (_chance * OT_gangSpawnRate)) then {
                     [_town, true] call OT_fnc_formGang;
                 };
             };

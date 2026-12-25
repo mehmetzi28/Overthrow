@@ -269,6 +269,10 @@ private _hasList_buildableHouses = false;
                                 [_veh, _am] call OT_fnc_initAttached;
                             };
                         };
+                        if (count (_x select 7) > 6) then {
+                            //Stolen
+                            _veh setVariable ["stolen", (_x select 7) select 6, true];
+                        };
                     };
                 };
 

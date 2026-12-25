@@ -82,6 +82,12 @@ if !(isClass (configFile >> "CfgFactionClasses" >> _faction)) then {
 OT_lobbyFaction = _faction;
 publicVariable "OT_lobbyFaction";
 
+// Used while the campaign is being set up, before a hosting player has loaded their own settings
+OT_gangSpawnRate = (["ot_gangspawnrate", 100] call BIS_fnc_getParamValue) * 0.01;
+OT_informantJobRate = (["ot_informantjobrate", 100] call BIS_fnc_getParamValue) * 0.01;
+OT_informantReward = ["ot_informantreward", 1500] call BIS_fnc_getParamValue;
+OT_dynamicMarket = (["ot_dynamicmarket", 0] call BIS_fnc_getParamValue) isEqualTo 1;
+
 // Dedicated servers need a separate definition for mission params
 if (isDedicated) then {
     OT_randomizeLoadouts = (["ot_randomizeloadouts", 0] call BIS_fnc_getParamValue) isEqualTo 1;
