@@ -43,7 +43,7 @@ class CfgVehicles {
         author = "ARMAzac";
         displayName = "KamAZ Recovery";
         class Library {
-            libTextDesc = "The Field Assistance and Recovery Truck (FART) is a specialized heavy truck used for field repairs and gear recovery after a battle. It can recover all items and bodies within a 150m radius into it's cargohold.";
+            libTextDesc = "The Field Assistance and Recovery Truck (FART) is a specialized heavy truck used for field repairs and gear recovery after a battle. It can recover all items, bodies and wrecks within a 150m radius into it's cargohold.";
         };
     };
 

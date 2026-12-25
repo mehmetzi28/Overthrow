@@ -3,23 +3,13 @@ _jobparams params ["_gangid"];
 private _gang = OT_civilians getVariable [format ["gang%1", _gangid], []];
 
 private _startpos = getPos player;
-private _destination = [];
-private _destinationName = "";
 private _gangname = _gang select 8;
 private _gangtown = _gang select 2;
 
-{
-    private _town = _x;
-    private _posTown = server getVariable _town;
-    if ([_posTown, _startpos] call OT_fnc_regionIsConnected) exitWith {
-        _destinationName = _town;
-        private _building = [_posTown, OT_allHouses] call OT_fnc_getRandomBuilding;
-        _destination = selectRandom (_building call BIS_fnc_buildingPositions);
-        if (isNil "_destination") then {
-            _destination = _posTown findEmptyPosition [5, 100, OT_civType_local];
-        };
-    };
-} forEach ([OT_allTowns, [], { random 100 }, "ASCEND", { _x isNotEqualTo _gangtown }] call BIS_fnc_sortBy);
+//Find a destination
+private _delivery = [_startpos, _gangtown] call OT_fnc_getDeliveryDestination;
+if (_delivery isEqualTo []) exitWith { [] }; //No other town can be reached from here
+_delivery params ["_destinationName", "_destination"];
 
 private _numitems = floor (2 + random 4);
 private _reward = floor ((_startpos distance2D _destination) * 0.01 * _numitems);
@@ -82,7 +72,7 @@ private _title = format ["Deliver %2 x Ganja for %1", _gangname, _numitems];
 
         //If mission was a success
         if (_wassuccess) then {
-            _player = _civ getVariable ["OT_deliveredBy", objNull];
+            private _player = _civ getVariable ["OT_deliveredBy", objNull];
             //apply standing and pay money
             [
                 _reward,
@@ -99,7 +89,8 @@ private _title = format ["Deliver %2 x Ganja for %1", _gangname, _numitems];
             _gang set [6, _resources + 100];
             OT_civilians setVariable [format ["gang%1", _gangid], _gang, true];
         } else {
-            [_player, _gangid, -5, format ["Failed delivery of %1 x Ganja", _numitems]] call OT_fnc_gangRep;
+            //This runs where the job was accepted, so the penalty goes to the player who took it
+            [player, _gangid, -5, format ["Failed delivery of %1 x Ganja", _numitems]] call OT_fnc_gangRep;
         };
     },
     _params

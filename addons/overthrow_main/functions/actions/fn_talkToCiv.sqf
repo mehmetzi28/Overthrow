@@ -128,29 +128,14 @@ if (_delivery isNotEqualTo []) then {
                     ["I have a delivery for you", selectRandom ["About time!", "OK, thanks", "Sweet, thanks"]],
                     {
                         params ["_civ", "_itemcls", "_numitems"];
-                        private _count = 0;
-                        while { _count < _numitems } do {
-                            [player, _itemcls] call {
-                                params ["_unit", "_cls"];
-                                if (_cls isKindOf ["Rifle", configFile >> "CfgWeapons"]) exitWith {
-                                    _unit removeWeapon _cls;
-                                };
-                                if (_cls isKindOf ["Launcher", configFile >> "CfgWeapons"]) exitWith {
-                                    _unit removeWeapon _cls;
-                                };
-                                if (_cls isKindOf ["Pistol", configFile >> "CfgWeapons"]) exitWith {
-                                    _unit removeWeapon _cls;
-                                };
-                                if (_cls isKindOf ["Binocular", configFile >> "CfgWeapons"]) exitWith {
-                                    _unit removeItem _cls;
-                                };
-                                if (_cls isKindOf ["Default", configFile >> "CfgMagazines"]) exitWith {
-                                    _unit removeMagazine _cls;
-                                };
-                                _unit removeItem _cls;
+                        private _missing = _numitems - ([player, _itemcls, _numitems] call OT_fnc_removeStock);
+                        // Not enough of them in the inventory, so the player is holding one
+                        {
+                            if (_missing > 0 && { _x isNotEqualTo "" } && { (_x call BIS_fnc_baseWeapon) == _itemcls }) then {
+                                player removeWeapon _x;
+                                _missing = _missing - 1;
                             };
-                            _count = _count + 1;
-                        };
+                        } forEach [primaryWeapon player, secondaryWeapon player, handgunWeapon player];
                         _civ setVariable ["OT_deliveryDone", true, true];
                         _civ setVariable ["OT_deliveredBy", player, true];
                         _civ setVariable ["OT_delivery", [], true];
@@ -706,6 +691,7 @@ if (_isShop) then {
         format ["Do you have any jobs for me?"],
         {
             OT_jobsOffered = [];
+            private _town = player call OT_fnc_nearestTown;
             private _support = [_town] call OT_fnc_support;
             if (_support < 0) then {
                 format ["Resistance Support in this town is too low (%1)", _support] call OT_fnc_notifyMinor;
@@ -718,6 +704,15 @@ if (_isShop) then {
 
 OT_drugSelling = "";
 OT_drugQty = 0;
+
+// A gang doesn't buy back the drugs it wants to have delivered
+private _drugGang = _civ getVariable ["OT_gangid", -1];
+if (_drugGang > -1) then {
+    private _jobid = format ["GangDrugRun-%1", _drugGang];
+    if (((spawner getVariable ["OT_activeJobs", []]) findIf { (_x select 0) isEqualTo _jobid }) > -1) then {
+        _canSellDrugs = false;
+    };
+};
 
 if (_canSellDrugs) then {
     {

@@ -18,7 +18,7 @@ if (!isNil "_base" && { (_base select 0) distance _pos <= 250 }) then {
     _code = format ["fob%1", _base select 0];
 } else {
     private _objective = _pos call OT_fnc_nearestObjective;
-    if (!isNil "_objective") then { _code = _objective select 1 };
+    if (!isNil "_objective" && { (_objective select 0) distance _pos <= 250 }) then { _code = _objective select 1 };
 };
 
 private _group = spawner getVariable [format ["resgarrison%1", _code], grpNull];

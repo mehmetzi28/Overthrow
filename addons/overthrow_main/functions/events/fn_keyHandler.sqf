@@ -283,13 +283,14 @@ if (!dialog) then {
                     [-_cost] call OT_fnc_money;
                     cutText [format ["Skipping ferry to %1", _town], "BLACK", 2];
                     player setVariable ["OT_ferryDestination", [], false];
-                    [_ferry, _veh] spawn {
-                        params ["_pos", "_veh"];
+                    [_ferry, _veh, _town] spawn {
+                        params ["_pos", "_veh", "_town"];
                         sleep 2;
                         private _driver = driver _veh;
                         private _e = [];
                         {
-                            private _p = _pos getPos [random 50, random 360];
+                            private _p = [_pos] call OT_fnc_getLandPosition;
+                            if (_p isEqualTo []) then { _p = server getVariable [_town, _pos] };
                             moveOut _x;
                             _x allowDamage false;
                             _x setPos _p;

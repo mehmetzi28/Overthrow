@@ -14,6 +14,7 @@ class CfgFunctions {
             class cleanupUnit {};
             class cleanupVehicle {};
             class cleanDead {};
+            class cleanupBattlefield {};
         };
 
         class Factions {
@@ -208,6 +209,7 @@ class CfgFunctions {
 
             /* Main Menu */
             class salvageWreck {};
+            class getSalvageYield {};
             class buyBuilding {};
             class buyBusiness {};
             class manageArea {};
@@ -318,6 +320,8 @@ class CfgFunctions {
         class Geography {
             file = "\overthrow_main\functions\geography";
             class getRandomBuilding {};
+            class getDeliveryDestination {};
+            class getLandPosition {};
             class nearestBase {};
             class nearestCheckpoint {};
             class nearestComms {};
@@ -407,6 +411,7 @@ class CfgFunctions {
             file = "\overthrow_main\functions\inventory";
             class takeFromCargoContainers {};
             class hasFromCargoContainers {};
+            class removeStock {};
             class getClassDisplayName {};
             class getClassDisplayInfo {};
             class weaponGetName {};

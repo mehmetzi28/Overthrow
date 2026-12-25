@@ -4,8 +4,6 @@ private _cat = _civ getVariable "OT_shopCategory";
 
 private _startpos = getPos player;
 private _starttown = _startpos call OT_fnc_nearestTown;
-private _destination = [];
-private _destinationName = "";
 private _itemcls = "";
 
 private _numitems = floor (1 + random 2);
@@ -18,11 +16,14 @@ if (_cat isEqualTo "Clothing") then {
 } else {
     {
         if ((_x select 0) isEqualTo _cat) exitWith {
-            _itemcls = selectRandom (_x select 1);
+            private _possible = (_x select 1) select { _x isNotEqualTo "" && { !(_x isKindOf "Bag_Base") } };
+            if (_possible isNotEqualTo []) then { _itemcls = selectRandom _possible };
         };
     } forEach (OT_items);
 };
-private _worth = [_itemcls, OT_Nation, 100, 100] call OT_fnc_getPrice;
+if (_itemcls isEqualTo "") exitWith { [] };
+
+private _worth = [OT_nation, _itemcls, 100] call OT_fnc_getPrice;
 if (_worth > 20) then {
     _numitems = 1;
 };
@@ -30,18 +31,9 @@ if (_worth > 20) then {
 private _itemname = _itemcls call OT_fnc_weaponGetName;
 
 //Find a destination
-{
-    private _town = _x;
-    private _posTown = server getVariable _town;
-    if ([_posTown, _startpos] call OT_fnc_regionIsConnected) exitWith {
-        _destinationName = _town;
-        private _building = [_posTown, OT_allHouses] call OT_fnc_getRandomBuilding;
-        _destination = selectRandom (_building call BIS_fnc_buildingPositions);
-        if (isNil "_destination") then {
-            _destination = _posTown findEmptyPosition [5, 100, OT_civType_local];
-        };
-    };
-} forEach ([OT_allTowns, [], { random 100 }, "ASCEND"] call BIS_fnc_sortBy);
+private _delivery = [_startpos, _starttown] call OT_fnc_getDeliveryDestination;
+if (_delivery isEqualTo []) exitWith { [] }; //No other town can be reached from here
+_delivery params ["_destinationName", "_destination"];
 
 private _reward = floor ((_startpos distance2D _destination) * 0.005 * _numitems);
 

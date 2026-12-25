@@ -201,6 +201,16 @@ OT_tpl_checkpoint = [] call compileScript ["data\templates\NATOcheckpoint.sqf", 
         "
     ] call OT_fnc_addActionLoop;
 
+    // Bodies, wrecks and dropped weapons that were left alone for 30 minutes
+    [
+        "OT_battlefield_cleanup_crew",
+        "time > OT_cleanup_battlefield_loop",
+        "
+            OT_cleanup_battlefield_loop = time + (5 * 60);
+            [30 * 60] call OT_fnc_cleanupBattlefield;
+        "
+    ] call OT_fnc_addActionLoop;
+
     OT_serverInitDone = true;
     publicVariable "OT_serverInitDone";
     diag_log "Overthrow: Server Pre-Init Done";
