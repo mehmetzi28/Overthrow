@@ -1,12 +1,20 @@
+# ✊ Overthrow: New Eden
+**A revolution simulator for Arma 3.**
 
-# ✊ Overthrow: Community Edition
-**The work on Overthrow continues!**
+Overthrow: New Eden is an independent fork of [Overthrow Community Edition](https://github.com/rekterakathom/Overthrow) 2.7.0, modified since December 2026. It is not made or supported by the Community Edition team, so please don't send them bug reports about this version.
 
-Overthrow: Community Edition is a continuation of the Overthrow Plus project by **Nifnat**: https://github.com/Nifnat/Overthrow
+The goal is to modernise Overthrow: fix long-standing bugs, make it run better and add new features, while staying faithful to the original.
 
-The goal of the project is to update the Overthrow codebase to allow for easier modification and enhanced performance, while also adding new features, trying to stay faithful to the original vision of Overthrow.
+![image](https://raw.githubusercontent.com/mehmetzi28/Overthrow/master/addons/overthrow_main/campaign/OTCE-splash.jpg)
 
-![image](https://raw.githubusercontent.com/rekterakathom/Overthrow/master/addons/overthrow_main/campaign/OTCE-splash.jpg)
+# 🆕 New in this fork
+* Pick the enemy from any loaded BLUFOR faction in the New Game menu. It uses its own vehicles too
+* Buy several items at once, and sell your vehicles to car and boat dealers
+* Optional town markets, where prices react to what players buy and sell
+* Co-op fixes: recruits and squads of other players are kept
+* Fixes for selling, exporting, warehouses, factories, delivery jobs and Arma 3 2.18+ buttons
+* Zeus tools for battles and player money (with Zeus Enhanced)
+* Less work per frame while the map or GPS is open
 
 # 💡 Current Features
 * GTA-inspired wanted/stealth system
@@ -25,11 +33,13 @@ The goal of the project is to update the Overthrow codebase to allow for easier 
 * None, but Apex **highly** recommended (mod has been designed with Apex in mind)
 
 # 🔍 Required Addons
+* CBA_A3 [(Steam Workshop)](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
 * ACE3 (Fully integrated) [(Steam Workshop)](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057)
 
 # 🔨 To install
-* Overthrow CE is available on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2824471652) (Recommended way to play)
-* or from [Github](https://github.com/rekterakathom/Overthrow/releases) (May not always be up-to-date with Steam Workshop)
+* There is no public release yet. Until then, build it yourself, see **BUILDING.md**
+* Don't load it together with Overthrow Community Edition or the original Overthrow. They use the same internal names and will conflict
+* Campaigns saved with Overthrow Community Edition use the same save files, so back them up before you switch
 
 # 🔨 To unpack / modify / build
 * Please read **BUILDING.md** for instructions on how to obtain the source files and build this mod. PBO managers, Mikero's tools etc **WILL NOT WORK!**
@@ -37,9 +47,9 @@ The goal of the project is to update the Overthrow codebase to allow for easier 
 
 # 🙌 Credits
 * **ARMAzac**: creator of Overthrow
-* **Nifnat**: Overthrow Plus
+* **[Nifnat](https://github.com/Nifnat/Overthrow)**: Overthrow Plus
 * **rekterakathom, ThomasAngel** and the Overthrow community: Overthrow: Community Edition
-* **[mehmetzi28](https://github.com/mehmetzi28)**: contributor, this fork
+* **[mehmetzi28](https://github.com/mehmetzi28)**: Overthrow: New Eden
 
-# 💬 Join the Official Overthrow Discord Server!
-## https://discord.gg/overthrow
+# 📜 License
+GPL-2.0, the same as Overthrow Community Edition. See **LICENSE.md**.

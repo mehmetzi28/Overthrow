@@ -15,5 +15,5 @@ if (_cost isNotEqualTo [] && !(_cls in _blueprints)) then {
         player removeItem _cls;
     };
 } else {
-    "Cannot reverse-engineer this item, please contact Overthrow Devs on Discord" call OT_fnc_notifyMinor;
+    "Cannot reverse-engineer this item, please report it on the Overthrow: New Eden mod page" call OT_fnc_notifyMinor;
 };

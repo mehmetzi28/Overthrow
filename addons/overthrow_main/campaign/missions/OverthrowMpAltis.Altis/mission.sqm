@@ -399,7 +399,7 @@ class CustomAttributes {
 };
 class Mission {
     class Intel {
-        briefingName = "Overthrow CE: Altis";
+        briefingName = "Overthrow: New Eden - Altis";
         resistanceWest = 0;
         startWeather = 0.29173625;
         startWind = 0;

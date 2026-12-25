@@ -5,7 +5,7 @@ class CfgPatches {
     class OT_Overthrow_Main {
         author = QUOTE(MOD_AUTHOR);
         name = QUOTE(MOD_NAME - VERSION);
-        url = "https://steamcommunity.com/sharedfiles/filedetails/?id=774201744";
+        url = "https://github.com/mehmetzi28/Overthrow";
         requiredAddons[] = {
             "cba_ui",
             "cba_xeh",
@@ -60,7 +60,7 @@ class CfgPatches {
 
 class CfgMainMenuSpotlight {
     class Overthrow {
-        text = "Overthrow"; // Text displayed on the square button, converted to upper-case
+        text = "Overthrow: New Eden"; // Text displayed on the square button, converted to upper-case
         textIsQuote = 1; // 1 to add quotation marks around the text
         picture = "\overthrow_main\campaign\overthrow_spotlight.jpg"; // Square picture, ideally 512x512
         video = "\a3\Ui_f\Video\spotlight_1_Apex.ogv"; // Video played on mouse hover
