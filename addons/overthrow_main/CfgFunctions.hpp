@@ -641,6 +641,39 @@ class CfgFunctions {
             class GUERLoop {};
         };
 
+        /*
+         * Convoy ambush, prisoner rescue and sabotage
+         */
+        class Operations {
+            file = "\overthrow_main\functions\factions\GUER\operations";
+            class operationInit {};
+            class operationMenu {};
+            class operationRequest {};
+            class operationStart {};
+            class operationJob {};
+            class operationUpdate {};
+            class operationEnd {};
+            class operationReward {};
+            class operationFindSite {};
+            class operationFindRoute {};
+            class operationRouteSlot {};
+            class operationRouteDistance {};
+            class operationInitSoldier {};
+            class operationCreateGuard {};
+            class operationSpawnCamp {};
+            class operationPlanConvoy {};
+            class operationSpawnConvoy {};
+            class operationUpdateConvoy {};
+            class operationMoveConvoy {};
+            class operationPlanRescue {};
+            class operationSpawnRescue {};
+            class operationUpdateRescue {};
+            class operationFreePrisoners {};
+            class operationFollow {};
+            class operationPlanSabotage {};
+            class operationSpawnSabotage {};
+        };
+
         class Buildings {
             file = "\overthrow_main\functions\buildings";
             class initBuilding {};

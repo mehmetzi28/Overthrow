@@ -192,6 +192,12 @@ class Params {
         values[] = {50, 75, 100};
         default = 100;
     };
+    class ot_operations {
+        title = "Operations (Convoy ambush, prisoner rescue and sabotage)";
+        texts[] = {"Off", "Only when players ask for one", "Also offered now and then"};
+        values[] = {0, 1, 2};
+        default = 2;
+    };
     class ot_performancelog {
         title = "Performance Log (Writes the frame rate to the game's log file)";
         texts[] = {"Off", "On"};
