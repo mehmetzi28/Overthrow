@@ -10,7 +10,10 @@
 
 params ["_unit"];
 
-if !(isPlayer _unit) exitWith { false };
+if (isNull _unit || { !isPlayer _unit }) exitWith {
+    "Place this module on a player" call OT_fnc_notifyMinor;
+    false;
+};
 
 [
     "Set Unit Money",

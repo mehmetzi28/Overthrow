@@ -53,3 +53,11 @@ _cost = [OT_nation, "I_GMG_01_high_weapon_F", 0] call OT_fnc_getPrice;
 _cost = _cost + ([OT_nation, "CIV", 0] call OT_fnc_getPrice);
 _cost = _cost + 300;
 _btn ctrlSetTooltip format ["$%1", [_cost, 1, 0, true] call CBA_fnc_formatNumber];
+
+// Keep the list current while soldiers are added or lost
+[] spawn {
+    while { !isNull (findDisplay 9000) } do {
+        call OT_fnc_garrisonOverview;
+        sleep 1;
+    };
+};
