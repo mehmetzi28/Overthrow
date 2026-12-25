@@ -35,5 +35,11 @@ The goal of the project is to update the Overthrow codebase to allow for easier 
 * Please read **BUILDING.md** for instructions on how to obtain the source files and build this mod. PBO managers, Mikero's tools etc **WILL NOT WORK!**
 * You will **not** get the source files properly by unpacking the PBO! Follow the instructions.
 
+# 🙌 Credits
+* **ARMAzac**: creator of Overthrow
+* **Nifnat**: Overthrow Plus
+* **rekterakathom, ThomasAngel** and the Overthrow community: Overthrow: Community Edition
+* **[mehmetzi28](https://github.com/mehmetzi28)**: contributor, this fork
+
 # 💬 Join the Official Overthrow Discord Server!
 ## https://discord.gg/overthrow

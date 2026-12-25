@@ -6,5 +6,5 @@ actionName = "Website"; //The name of the action
 action = "http://armaoverthrow.com/"; //The action, "Authors Website Link"
 description = "Overthrow Community Edition"; // Addon Description
 overview = "A Revolution Simulator for Arma 3";
-author = "ARMAzac & Overthrow Community";
+author = "ARMAzac, Overthrow Community & mehmetzi28";
 overviewPicture = "logo_overthrow.paa";

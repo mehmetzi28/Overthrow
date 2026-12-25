@@ -26,7 +26,7 @@
 
 #define PREFIX overthrow_main
 
-#define MOD_AUTHOR ARMAzac & Overthrow Community
+#define MOD_AUTHOR ARMAzac & Overthrow Community & mehmetzi28
 
 #include "script_version.hpp"
 
