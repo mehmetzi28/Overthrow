@@ -114,6 +114,12 @@ class Params {
         texts[] = {"Yes", "No"};
         default = 1;
     };
+    class ot_showtownchange {
+        title = "Show town name when entering a town";
+        values[] = {1, 0};
+        texts[] = {"Yes", "No"};
+        default = 1;
+    };
     class ot_randomizeloadouts {
         title = "Randomize NATO loadouts";
         values[] = {1, 0};
