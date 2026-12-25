@@ -347,18 +347,7 @@ if ((date select 4) != _lastmin) then {
                 if (_timespent >= _timetoproduce) then {
                     _timespent = 0;
 
-                    _queue = server getVariable ["factoryQueue", []];
-                    if (_queue isNotEqualTo []) then {
-                        private _item = _queue select 0;
-                        if (_item select 1 > 1) then {
-                            _item set [1, (_item select 1) - 1];
-                        } else {
-                            _queue deleteAt 0;
-                        };
-                        server setVariable ["factoryQueue", _queue, true];
-                    };
-
-                    server setVariable ["GEURproducing", ""];
+                    private _produced = true;
 
                     if (!(_currentCls isKindOf "Bag_Base") && _currentCls isKindOf "AllVehicles") then {
                         private _p = OT_factoryVehicleSpawn findEmptyPosition [5, 100, _currentCls];
@@ -374,7 +363,9 @@ if ((date select 4) != _lastmin) then {
                             format ["Factory has produced %1 x %2", _numtoproduce, _currentCls call OT_fnc_vehicleGetName] remoteExec ["OT_fnc_notifyMinor", 0, false];
                         } else {
                             format ["Factory has no room to produce %1, please clear the road", _currentCls call OT_fnc_vehicleGetName] remoteExec ["OT_fnc_notifyMinor", 0, false];
+                            // Already paid for, so keep it queued and try again next time
                             _timespent = _timetoproduce;
+                            _produced = false;
                         };
                     } else {
                         private _veh = OT_factoryPos nearestObject OT_item_CargoContainer;
@@ -407,6 +398,21 @@ if ((date select 4) != _lastmin) then {
                             };
                             _veh addItemCargoGlobal [_currentCls, _numtoproduce];
                         };
+                    };
+
+                    if (_produced) then {
+                        _queue = server getVariable ["factoryQueue", []];
+                        if (_queue isNotEqualTo []) then {
+                            private _item = _queue select 0;
+                            if (_item select 1 > 1) then {
+                                _item set [1, (_item select 1) - 1];
+                            } else {
+                                _queue deleteAt 0;
+                            };
+                            server setVariable ["factoryQueue", _queue, true];
+                        };
+
+                        server setVariable ["GEURproducing", ""];
                     };
                 };
                 server setVariable ["GEURproducetime", _timespent, true];
