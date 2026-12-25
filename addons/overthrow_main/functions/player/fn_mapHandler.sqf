@@ -150,66 +150,41 @@ private _mortars = spawner getVariable ["NATOmortars", []];
 
 //Draw enemy groups on map - Mission Parameter
 if (OT_showEnemyGroups) then {
-    {
-        private _u = leader _x;
-        private _alive = alive _u;
-        if (!_alive || isNull _u) then {
+    // Checking what is known about every enemy group is slow, so only do it once a second
+    if (time > (missionNamespace getVariable ["OT_mapcache_enemiesExpire", -1])) then {
+        OT_mapcache_enemiesExpire = time + 1;
+        OT_mapcache_enemies = [];
+        {
+            _x params ["_side", "_red", "_green", "_blue"];
             {
-                if (alive _x && !isNull _x) exitWith {
-                    _u = _x;
-                    _alive = true;
+                private _u = leader _x;
+                if (!alive _u) then {
+                    private _units = units _x;
+                    private _i = _units findIf { alive _x };
+                    _u = if (_i isEqualTo -1) then { objNull } else { _units # _i };
                 };
-            } forEach (units _x);
-        };
-        if (_alive) then {
-            private _ka = independent knowsAbout _u;
-            if (_ka > 2) then {
-                private _approxPos = player getHideFrom _u;
-                if (_approxPos isEqualTo [0, 0, 0]) then {
-                    continue;
-                };
+                if (isNull _u) then { continue };
 
-                _mapCtrl drawIcon [
+                private _ka = independent knowsAbout _u;
+                if (_ka <= 2) then { continue };
+
+                private _approxPos = player getHideFrom _u;
+                if (_approxPos isEqualTo [0, 0, 0]) then { continue };
+
+                OT_mapcache_enemies pushBack [
                     "\A3\ui_f\data\map\markers\nato\b_inf.paa",
-                    [0, 0.3, 0.6, ((_ka - 2) / 1) min 1],
+                    [_red, _green, _blue, (_ka - 2) min 1],
                     _approxPos,
                     30,
                     30,
                     0
                 ];
-            };
-        };
-    } forEach (groups blufor);
+            } forEach (groups _side);
+        } forEach [[blufor, 0, 0.3, 0.6], [opfor, 0.5, 0, 0]];
+    };
     {
-        private _u = leader _x;
-        private _alive = alive _u;
-        if (!_alive || isNull _u) then {
-            {
-                if (alive _x && !isNull _x) exitWith {
-                    _u = _x;
-                    _alive = true;
-                };
-            } forEach (units _x);
-        };
-        if (_alive) then {
-            private _ka = independent knowsAbout _u;
-            if (_ka > 2) then {
-                private _approxPos = player getHideFrom _u;
-                if (_approxPos isEqualTo [0, 0, 0]) then {
-                    continue;
-                };
-
-                _mapCtrl drawIcon [
-                    "\A3\ui_f\data\map\markers\nato\b_inf.paa",
-                    [0.5, 0, 0, ((_ka - 2) / 1) min 1],
-                    _approxPos,
-                    30,
-                    30,
-                    0
-                ];
-            };
-        };
-    } forEach (groups opfor);
+        _mapCtrl drawIcon _x;
+    } forEach OT_mapcache_enemies;
 };
 
 //If zoomed in draw shop, owned properties, faction rep, corpse cache and vehicle cache
@@ -225,11 +200,14 @@ if (_scale < 0.1) then {
         _drawDist = 3000;
     };
 
-    //Make shop markers visible
-    {
-        _x setMarkerAlphaLocal 1;
-        _x setMarkerSizeLocal [(0.1 / _scale), (0.1 / _scale)];
-    } forEach (OT_allShopMarkers);
+    //Make shop markers visible, only touching them when the zoom has changed
+    if (_scale isNotEqualTo (missionNamespace getVariable ["OT_mapcache_shopScale", -1])) then {
+        {
+            _x setMarkerAlphaLocal 1;
+            _x setMarkerSizeLocal [(0.1 / _scale), (0.1 / _scale)];
+        } forEach (OT_allShopMarkers);
+        OT_mapcache_shopScale = _scale;
+    };
 
     //Draw owned properties
     {
@@ -294,9 +272,12 @@ if (_scale < 0.1) then {
     };
 } else {
     //hide shop markers
-    {
-        _x setMarkerAlphaLocal 0;
-    } forEach (OT_allShopMarkers);
+    if ((missionNamespace getVariable ["OT_mapcache_shopScale", -1]) isNotEqualTo 0) then {
+        {
+            _x setMarkerAlphaLocal 0;
+        } forEach (OT_allShopMarkers);
+        OT_mapcache_shopScale = 0;
+    };
 };
 
 //Draw QRF regions

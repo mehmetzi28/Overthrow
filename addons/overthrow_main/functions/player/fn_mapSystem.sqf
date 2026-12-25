@@ -93,6 +93,7 @@ if (!isNil "OT_OnDraw") then {
             _mrk setMarkerAlphaLocal 1;
             OT_allShopMarkers pushBack _mrkName;
         } forEach (server getVariable [format ["activepiersin%1", _tname], []]);
+        OT_mapcache_shopScale = nil; // Have the map handler apply the zoom to the new markers
     } forEach (OT_townData);
 };
 
