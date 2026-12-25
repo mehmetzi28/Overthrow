@@ -162,6 +162,12 @@ class Params {
         values[] = {0, 1};
         default = 0;
     };
+    class ot_commander {
+        title = "NATO Commander (Adapts to how you fight and can be hunted down)";
+        texts[] = {"Off", "On"};
+        values[] = {0, 1};
+        default = 1;
+    };
     class ot_factoryproductionmulti {
         title = "Factory Production Multiplier";
         texts[] = {"100% Speed", "150% Speed", "200% Speed", "250% Speed", "300% Speed", "350% Speed", "400% Speed", "450% Speed", "500% Speed", "1000% Speed"};

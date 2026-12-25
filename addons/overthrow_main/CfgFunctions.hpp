@@ -595,6 +595,32 @@ class CfgFunctions {
             class NATOsendRaid {};
         };
 
+        /*
+         * Named NATO officer who adapts to how the resistance fights
+         */
+        class NATOcommander {
+            file = "\overthrow_main\functions\factions\NATO\commander";
+            class commanderInit {};
+            class commanderLoop {};
+            class commanderArrive {};
+            class commanderEscape {};
+            class commanderDeath {};
+            class commanderFindPost {};
+            class commanderFindOrderSite {};
+            class commanderIssueOrder {};
+            class commanderEndOrder {};
+            class commanderAddSite {};
+            class commanderRemoveSite {};
+            class commanderCreateUnit {};
+            class commanderSpawnPost {};
+            class commanderSpawnOrder {};
+            class commanderTrackKill {};
+            class commanderUnitKilled {};
+            class commanderTakeOrders {};
+            class commanderPublish {};
+            class commanderBriefing {};
+        };
+
         class CRIM {
             file = "\overthrow_main\functions\factions\CRIM";
             class CRIMLoop {};

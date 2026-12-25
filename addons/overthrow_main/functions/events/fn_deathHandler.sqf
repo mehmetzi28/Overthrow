@@ -4,7 +4,7 @@ if !(local _me) exitWith {}; //Only run this on the machine where unit is local
 
 if ((isNull _killer) || { _killer == _me }) then {
     private _aceSource = _me getVariable ["ace_medical_lastDamageSource", objNull];
-    if ((!isNull _aceSource) && { _aceSource != _unit }) then {
+    if ((!isNull _aceSource) && { _aceSource != _me }) then {
         _killer = _aceSource;
     };
 };
@@ -17,6 +17,8 @@ if (_killer call OT_fnc_unitSeen) then {
     _killer setCaptive false;
     _killer setVariable ["lastkill", time, true];
 };
+
+[_me, _killer] call OT_fnc_commanderTrackKill;
 
 private _town = _me call OT_fnc_nearestTown;
 
@@ -38,6 +40,7 @@ private _airgarrison = _me getVariable "airgarrison";
 private _criminal = _me getVariable "criminal";
 private _crimleader = _me getVariable "crimleader";
 private _hvt = _me getVariable "hvt_id";
+private _commanderRole = _me getVariable "OT_commanderRole";
 
 private _standingChange = 0;
 
@@ -71,6 +74,11 @@ call {
         if (_resources < 250) then { _resources = 250 };
         server setVariable ["NATOresources", _resources, true];
         [_killer, 250] call OT_fnc_experience;
+    };
+    if (!isNil "_commanderRole") exitWith {
+        _killer setVariable ["BLUkills", (_killer getVariable ["BLUkills", 0]) + 1, true];
+        [_killer, 25] call OT_fnc_experience;
+        [_me, _killer] call OT_fnc_commanderUnitKilled;
     };
     if (!isNil "_employee") exitWith {
         _killer setVariable ["CIVkills", (_killer getVariable ["CIVkills", 0]) + 1, true];

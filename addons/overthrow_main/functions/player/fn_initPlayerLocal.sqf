@@ -523,4 +523,12 @@ camDestroy _introcam;
 
 OT_localPlayerInitDone = true;
 
+[] call OT_fnc_commanderBriefing;
+player addEventHandler [
+    "Respawn",
+    {
+        [OT_fnc_commanderBriefing, [], 5] call CBA_fnc_waitAndExecute;
+    }
+];
+
 [] call OT_fnc_performanceLog;

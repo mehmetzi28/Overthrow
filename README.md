@@ -15,6 +15,7 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * Fixes for selling, exporting, warehouses, factories, delivery jobs and Arma 3 2.18+ buttons
 * Zeus tools for battles and player money (with Zeus Enhanced)
 * Less work per frame while the map or GPS is open
+* A NATO commander who keeps a file on how you fight, answers with matching orders and can be hunted down through the papers you capture (can be turned off in the lobby)
 
 # 💡 Current Features
 * GTA-inspired wanted/stealth system
