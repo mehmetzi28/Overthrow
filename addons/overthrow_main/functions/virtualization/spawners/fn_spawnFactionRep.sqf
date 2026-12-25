@@ -26,7 +26,6 @@ removeAllAssignedItems _shopkeeper;
 _shopkeeper allowDamage false;
 _shopkeeper disableAI "MOVE";
 _shopkeeper disableAI "AUTOCOMBAT";
-_shopkeeper setVariable ["NOAI", true, false];
 
 _shopkeeper setVariable ["factionrep", true, true];
 _shopkeeper setVariable ["faction", _faction, true];

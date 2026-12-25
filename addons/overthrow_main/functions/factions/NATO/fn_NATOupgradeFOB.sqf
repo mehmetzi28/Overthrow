@@ -81,7 +81,6 @@ params ["_pos", "_upgrades"];
             _x disableAI "AUTOTARGET";
             _x disableAI "FSM";
             _x disableAI "AUTOCOMBAT";
-            _x setVariable ["NOAI", true, false];
             _g = group _x;
         } forEach (crew _v);
         _g setCombatMode "BLUE";

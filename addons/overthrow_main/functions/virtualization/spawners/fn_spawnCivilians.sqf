@@ -123,7 +123,6 @@ private _gangs = OT_civilians getVariable [format ["gangs%1", _town], []];
             private _civ = _leaderGroup createUnit [OT_CRIM_Unit, _pos, [], 0, "NONE"];
             _civ setRank "COLONEL";
             _civ setBehaviour "SAFE";
-            _civ setVariable ["NOAI", true, false];
             [_civ] joinSilent nil;
             [_civ] joinSilent _leaderGroup;
             _civ setVariable ["OT_gangid", _gangid, true];

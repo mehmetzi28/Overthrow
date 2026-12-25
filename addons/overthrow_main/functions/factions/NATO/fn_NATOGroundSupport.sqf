@@ -27,7 +27,6 @@ while { _count < _num } do {
     {
         [_x] joinSilent _group;
         _x setVariable ["garrison", "HQ", false];
-        _x setVariable ["NOAI", true, false];
     } forEach (crew _veh);
     _count = _count + 1;
     sleep 0.3;

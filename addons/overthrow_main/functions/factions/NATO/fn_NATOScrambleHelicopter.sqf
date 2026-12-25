@@ -40,7 +40,6 @@ if !(isNil "_from") then {
     {
         [_x] joinSilent _group;
         _x setVariable ["garrison", "HQ", false];
-        _x setVariable ["NOAI", true, false];
     } forEach (crew _veh);
     sleep 1;
 

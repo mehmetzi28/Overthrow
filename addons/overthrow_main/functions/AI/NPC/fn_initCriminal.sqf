@@ -2,7 +2,6 @@ params ["_unit", "_town", "_identity", "_gangid"];
 
 _unit setVariable ["criminal", true, false];
 _unit setVariable ["civ", nil, false];
-_unit setVariable ["NOAI", false, false];
 _unit setVariable ["VCOM_NOPATHING_Unit", true, false];
 _unit setRank "SERGEANT";
 _unit setSkill 0.4 + (random 0.4);

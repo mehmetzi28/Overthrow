@@ -53,7 +53,6 @@ sleep 0.5;
     if (_x isKindOf "StaticWeapon") then {
         _group addVehicle _x;
         createVehicleCrew _x;
-        ((units _x) select 0) setVariable ["NOAI", true, false];
         (units _x) joinSilent _group;
         sleep 0.5;
     };

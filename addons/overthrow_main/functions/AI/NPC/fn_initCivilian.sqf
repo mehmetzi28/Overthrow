@@ -9,7 +9,6 @@ removeBackpack _unit;
 removeHeadgear _unit;
 removeVest _unit;
 
-_unit setVariable ["NOAI", true, false];
 _unit setVariable ["civ", true, true];
 
 _unit addEventHandler [

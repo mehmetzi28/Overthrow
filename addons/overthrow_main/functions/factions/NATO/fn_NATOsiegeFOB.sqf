@@ -65,7 +65,6 @@ _wp setWaypointType "MOVE";
 _wp setWaypointBehaviour "COMBAT";
 _wp setWaypointSpeed "FULL";
 _wp setWaypointStatements ["true", "[group this] call OT_fnc_cleanup"];
-_demoExpert setVariable ["NOAI", false, true];
 
 sleep (5 * 60);
 [_charges, -3] call ace_explosives_fnc_scriptedExplosive;
