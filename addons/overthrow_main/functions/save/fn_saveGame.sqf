@@ -237,11 +237,12 @@ if !(_quiet) then {
 
 private _squads = ((server getVariable ["squads", []]) select {
     _x params ["_owner", "_cls", "_group"];
-    _group isEqualType grpNull
-        && { units _group isNotEqualTo [] }
-        && { (units _group) findIf { alive _x } != -1 };
+    // A squad that isn't a group yet belongs to a player who hasn't joined this session
+    !(_group isEqualType grpNull)
+        || { (units _group) findIf { alive _x } != -1 };
 }) apply {
     _x params ["_owner", "_cls", "_group"];
+    if !(_group isEqualType grpNull) then { continueWith _x };
     private _units = [];
     {
         if (alive _x) then {

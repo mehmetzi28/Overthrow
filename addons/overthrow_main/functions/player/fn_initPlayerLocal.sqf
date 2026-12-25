@@ -157,7 +157,8 @@ if (!_newplayer) then {
 private _recruits = server getVariable ["recruits", []];
 private _newrecruits = [];
 {
-    if !(_x params [
+    // Fresh recruits have no XP entry yet, so a missing default isn't an error here
+    _x params [
         ["_owner", ""],
         ["_name", ""],
         ["_civ", []],
@@ -165,7 +166,8 @@ private _newrecruits = [];
         ["_loadout", []],
         ["_type", ""],
         ["_xp", 0]
-    ]) then {
+    ];
+    if (_owner isEqualTo "" || { _type isEqualTo "" }) then {
         diag_log format ["Overthrow: Failed to load recruit data: %1 %2 %3 %4 %5 %6 %7", _owner, _name, _civ, _rank, _loadout, _type, _xp];
         continue;
     };
@@ -201,7 +203,7 @@ private _newrecruits = [];
             };
         };
     };
-    _newrecruits pushBack [_owner, _name, _civ, _rank, _loadout, _type];
+    _newrecruits pushBack [_owner, _name, _civ, _rank, _loadout, _type, _xp];
 } forEach (_recruits);
 server setVariable ["recruits", _newrecruits, true];
 
@@ -238,8 +240,11 @@ hcRemoveAllGroups player;
         };
         player hcSetGroup [_group, groupId _group, "teamgreen"];
         _cc = _cc + 1;
+        _newsquads pushBack [_owner, _cls, _group, []];
+    } else {
+        // Keep other players' squads as they are, theirs may not be recreated yet
+        _newsquads pushBack _x;
     };
-    _newsquads pushBack [_owner, _cls, _group, []];
 } forEach (_squads);
 player setVariable ["OT_squadcount", _cc, true];
 server setVariable ["squads", _newsquads, true];
