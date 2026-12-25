@@ -39,7 +39,8 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * ACE3 (Fully integrated) [(Steam Workshop)](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057)
 
 # 🔨 To install
-* There is no public release yet. Until then, build it yourself, see **BUILDING.md**
+* The first public version is 2.8.0, a beta on the Steam Workshop: search for "Overthrow: New Eden". Expect bugs and uneven balance. You can also build it yourself, see **BUILDING.md**
+* Back up your saves before you install or update it: copy the files that start with `OverthrowMp` from your Arma 3 profile folder
 * Don't load it together with Overthrow Community Edition or the original Overthrow. They use the same internal names and will conflict
 * Campaigns saved with Overthrow Community Edition use the same save files, so back them up before you switch
 
@@ -52,7 +53,7 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * **[Nifnat](https://github.com/Nifnat/Overthrow)**: Overthrow Plus
 * **rekterakathom, ThomasAngel** and the Overthrow community: Overthrow: Community Edition
 * **[mehmetzi28](https://github.com/mehmetzi28)**: Overthrow: New Eden
-* Logo and loading screen artwork: mehmetzi28, made with Google Gemini
+* Logo and loading screen artwork: mehmetzi28
 
 # 📜 License
 GPL-2.0, the same as Overthrow Community Edition. See **LICENSE.md**.
