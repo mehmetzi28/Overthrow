@@ -15,6 +15,8 @@ if !(_jobparams call _setup) exitWith {
     _active = spawner getVariable ["OT_activeJobIds", []];
     _active deleteAt (_active find _id);
     spawner setVariable ["OT_activeJobIds", _active, true];
+    [_id] remoteExec ["OT_fnc_jobTrack", 0, false];
+    [_id] call OT_fnc_jobReset;
 };
 
 [
@@ -38,7 +40,12 @@ if !(_jobparams call _setup) exitWith {
                     (_this select 0) set [12, _date]; //updates _lastdate
                     if (_expires < 1) then { _remains = 1 };
                     private _wassuccess = false;
+                    private _dropped = false;
                     if (call {
+                        if (spawner getVariable [format ["OT_jobDrop%1", _id], false]) exitWith {
+                            _dropped = true;
+                            true;
+                        };
                         if (_remains <= 0) exitWith {
                             _wassuccess = false;
                             true;
@@ -73,14 +80,17 @@ if !(_jobparams call _setup) exitWith {
                         if (_wassuccess) then {
                             format ["Job completed: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyGood", 0, false];
                         } else {
-                            if (_remains > 0) then {
-                                format ["Job failed: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyBad", 0, false];
-                            } else {
-                                format ["Job expired: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyBad", 0, false];
+                            private _what = call {
+                                if (_dropped) exitWith { "Job given up: %1" };
+                                if (_remains > 0) exitWith { "Job failed: %1" };
+                                "Job expired: %1";
                             };
+                            format [_what, (_job select 0) select 0] remoteExec ["OT_fnc_notifyBad", 0, false];
                         };
+                        [_id] remoteExec ["OT_fnc_jobTrack", 0, false];
+                        [_id] call OT_fnc_jobReset;
 
-                        if (_remains > 0) then {
+                        if (_remains > 0 && !_dropped) then {
                             if (_repeat < 1) then {
                                 private _completed = server getVariable ["OT_completedJobIds", []];
                                 _completed pushBack _id;

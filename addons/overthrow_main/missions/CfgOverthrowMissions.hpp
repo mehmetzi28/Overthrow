@@ -148,4 +148,54 @@ class CfgOverthrowMissions {
         expires = 6;
         requestable = 0;
     };
+
+    class LostShipment {
+        target = "Shop";
+        repeatable = 1;
+        condition = "true";
+        script = "\overthrow_main\missions\lostshipment.sqf";
+        chance = 100;
+        expires = 8;
+        requestable = 1;
+    };
+
+    class StolenCar {
+        target = "Town";
+        repeatable = 1;
+        condition = "true";
+        script = "\overthrow_main\missions\stolencar.sqf";
+        chance = 100;
+        expires = 12;
+        requestable = 1;
+    };
+
+    class GangStolenCar {
+        target = "Gang";
+        repeatable = 1;
+        condition = "true";
+        script = "\overthrow_main\missions\stolencar.sqf";
+        chance = 100;
+        expires = 12;
+        requestable = 1;
+    };
+
+    class ClearMines {
+        target = "Town";
+        repeatable = 1;
+        condition = "true";
+        script = "\overthrow_main\missions\clearmines.sqf";
+        chance = 100;
+        expires = 12;
+        requestable = 1;
+    };
+
+    class PlantBug {
+        target = "Faction";
+        repeatable = 1;
+        condition = "true";
+        script = "\overthrow_main\missions\plantbug.sqf";
+        chance = 100;
+        expires = 24;
+        requestable = 1;
+    };
 };

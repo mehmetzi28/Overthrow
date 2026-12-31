@@ -19,12 +19,17 @@ private _markerPos = _destination;
 private _factionName = server getVariable format ["factionname%1", _faction];
 
 //Build a mission description and title
-private _description = format ["%1 requests %2 x %3. Deliver them to the marked location using any vehicle, just pull up with the weapons in the inventory and you will be paid for them, including any extras of the same type. </t><br/><br/><t size='0.9'>Reward: +5 (%1), export value of weapons", _factionName, _numitems, _itemName];
+private _description = format ["%1 needs weapons and buys them from you.", _factionName];
 private _title = format ["%1 requests %2 x %3", _factionName, _numitems, _itemName];
+private _steps = [
+    format ["Get at least %1 x %2, all in one vehicle that you own", _numitems, _itemName],
+    "Park it within 30 m of the marker. The weapons are taken out and paid for, including extra ones of the same type"
+];
+private _reward = format ["The export value of the weapons, +5 standing with %1", _factionName];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //No setup required for this mission
@@ -75,6 +80,9 @@ private _title = format ["%1 requests %2 x %3", _factionName, _numitems, _itemNa
                     } forEach (_c call OT_fnc_unitStock);
                 };
             } forEach (_destination nearObjects ["AllVehicles", 30]);
+
+            // Pay whoever is there if the driver got out
+            if (isNull _driver || { !isPlayer _driver }) then { _driver = [_destination, 100] call OT_fnc_jobNearestPlayer };
 
             //apply standing and pay money
             private _topay = ([OT_nation, _itemcls, 0] call OT_fnc_getSellPrice) * _numavailable;

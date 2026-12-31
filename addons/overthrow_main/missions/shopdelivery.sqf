@@ -41,12 +41,18 @@ private _markerPos = _destination;
 private _params = [_destination, _itemcls, _numitems, _reward, _starttown];
 
 //Build a mission description and title
-private _description = format ["I need someone to deliver %1 x %2 to a customer in %3. You have 6 hours.</t><br/><br/><t size='0.9' align='center'>Reward: $%4, +2 Resistance Support", _numitems, _itemname, _destinationName, _reward];
+private _description = format ["The %1 store in %2 has a customer in %3 who can't come and pick up their order.", _cat, _starttown, _destinationName];
 private _title = format ["Deliver %1 x %2 for %3 store in %4", _numitems, _itemname, _cat, _starttown];
+private _steps = [
+    format ["You get %1 x %2 when you accept. You need room for it in your inventory", _numitems, _itemname],
+    "Take it to the customer at the marker and talk to them"
+];
+private _rewardText = format ["$%1, +2 support in %2", _reward, _starttown];
+private _fails = format ["the customer dies. Failing costs 10 support in %1", _starttown];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _rewardText, _fails],
     _markerPos,
     {
         params ["_destination", "_itemcls", "_numitems"];

@@ -7,6 +7,7 @@ _missiondef params ["", "_missiontype", "_p1", "_p2", "_hour"];
 //Build a mission description and title
 private _description = "";
 private _title = "";
+private _steps = ["Wait for the convoy along the road, or at its destination", "Kill everyone in it"];
 
 if (_missiontype == "CONVOY") then {
     _description = format ["We have received intel that NATO will be running a convoy from %1 to %2 at approximately %3:00 today.", _p1 select 1, _p2 select 1, _hour];
@@ -19,7 +20,7 @@ private _markerPos = _p2 select 0;
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, "Whatever the convoy carries", "the convoy reaches its destination"],
     _markerPos,
     {
         //No setup required

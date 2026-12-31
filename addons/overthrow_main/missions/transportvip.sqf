@@ -1,42 +1,18 @@
 //This code is called by the gun dealer or faction rep to retrieve the description and parameters of the mission
-params ["", "_jobparams"];
+params ["_id", "_jobparams"];
 _jobparams params ["_faction"];
 
 private _factionName = server getVariable format ["factionname%1", _faction];
-private _pickupTown = "";
 private _startpos = getPos player;
-private _pickup = [];
-private _destinationTown = "";
-private _destination = [];
 
 //Here is where we might randomize the parameters a bit
-//Find a pickup town
-{
-    private _town = _x;
-    private _posTown = server getVariable _town;
-    if ([_posTown, _startpos] call OT_fnc_regionIsConnected) exitWith {
-        _pickupTown = _town;
-        private _building = [_posTown, OT_allHouses] call OT_fnc_getRandomBuilding;
-        _pickup = selectRandom (_building call BIS_fnc_buildingPositions);
-        if (isNil "_pickup") then {
-            _pickup = _posTown findEmptyPosition [5, 100, OT_civType_local];
-        };
-    };
-} forEach ([OT_allTowns, [], { random 100 }, "ASCEND"] call BIS_fnc_sortBy);
-
-//Find a destination town
-{
-    private _town = _x;
-    private _posTown = server getVariable _town;
-    if ([_posTown, _pickup] call OT_fnc_regionIsConnected) exitWith {
-        _destinationTown = _town;
-        private _building = [_posTown, OT_allHouses] call OT_fnc_getRandomBuilding;
-        _destination = getPos _building;
-        if (isNil "_destination") then {
-            _destination = _posTown findEmptyPosition [5, 100, OT_civType_local];
-        };
-    };
-} forEach ([OT_allTowns, [], { random 100 }, "ASCEND"] call BIS_fnc_sortBy);
+//Find a town to pick them up in, and another one to take them to
+private _from = [_startpos] call OT_fnc_getDeliveryDestination;
+if (_from isEqualTo []) exitWith { [] };
+_from params ["_pickupTown", "_pickup"];
+private _to = [_pickup, _pickupTown] call OT_fnc_getDeliveryDestination;
+if (_to isEqualTo []) exitWith { [] };
+_to params ["_destinationTown", "_destination"];
 
 //Give our VIP an identity
 private _identity = call OT_fnc_randomLocalIdentity;
@@ -46,16 +22,23 @@ private _firstname = OT_firstNames_local # (_identity # 2 # 0);
 private _lastname = OT_lastNames_local # (_identity # 2 # 1);
 private _fullname = format ["%1 %2", _firstname, _lastname];
 
-private _params = [_faction, _pickup, _destination, _identity];
-private _markerPos = _destination;
+private _params = [_faction, _pickup, _destination, _identity, _id];
+private _markerPos = _pickup;
 
 //Build a mission description and title
-private _description = format ["Our intelligence operative %1 is in need of transport from %2 to %3. He is of local descent so you should have no problems passing through NATO checkpoints unnoticed. Please take care of it within 12 hrs.<br/><br/>Reward: +5 (%4), $250", _fullname, _pickupTown, _destinationTown, _factionName];
+private _description = format ["Our operative %1 needs a ride from %2 to %3. They are of local descent, so you should have no problems passing through NATO checkpoints unnoticed.", _fullname, _pickupTown, _destinationTown];
 private _title = format ["Operative transport for %1", _factionName];
+private _steps = [
+    format ["Pick up %1 at the marker in %2. They join your squad and wait there, so order them to follow you", _firstname, _pickupTown],
+    format ["Take them to %1. The marker moves there once you have met them", _destinationTown],
+    "Have them get out of the vehicle within 50 m of the marker"
+];
+private _reward = format ["$250, +5 standing with %1", _factionName];
+private _fails = format ["%1 dies. Failing costs 10 standing with %2", _firstname, _factionName];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward, _fails],
     _markerPos,
     {
         params ["", "_pickup", "", "_identity"];
@@ -82,18 +65,21 @@ private _title = format ["Operative transport for %1", _factionName];
     {
         //Fail check...
         //If target is dead
-        params ["", "", "", "", "_civ"];
+        params ["", "", "", "", "", "_civ"];
         !alive _civ;
     },
     {
         //Success Check
-        params ["", "", "_destination", "", "_civ"];
+        params ["", "", "_destination", "", "_id", "_civ"];
+        if !(isNull ([_civ, 15] call OT_fnc_jobNearestPlayer)) then {
+            [_id, "Take the operative to the marker and have them get out", _destination] call OT_fnc_jobUpdate;
+        };
         //near the destination and not in a vehicle
         ((_civ distance _destination) < 50) && isNull objectParent _civ;
     },
     {
         //Cleanup
-        params ["_faction", "", "", "", "_civ", "_wassuccess"];
+        params ["_faction", "", "", "", "", "_civ", "_wassuccess"];
 
         private _group = createGroup civilian;
         [_civ] joinSilent nil;

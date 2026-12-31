@@ -1,17 +1,20 @@
-params ["", "_jobparams"];
+params ["_id", "_jobparams"];
 _jobparams params ["_base", "_markerPos"];
 
 private _count = 0;
-private _params = [_base, _count];
-private _effect = "<t size='0.9'>Reward: $500 to player closest to base</t>";
-
+private _params = [_base, _count, _id];
 //Build a mission description and title
-private _description = format ["Get information on the NATO forces and vehicles garrisoned at %1. A pair of Binoculars or Rangefinder may come in handy. Be careful not to get too close as NATO bases are restricted areas.<br/><br/>%2", _base, _effect];
+private _description = format ["We need to know which forces NATO has at %1.", _base];
 private _title = format ["Recon of %1", _base];
+private _steps = [
+    "Watch the base from a safe distance with binoculars or a rangefinder. NATO bases are restricted areas, so don't get too close",
+    "Look at the leader of every group until you have found all of them. You may have to watch from more than one side"
+];
+private _reward = "$500 for the player closest to the base, and a list of the garrison for everyone";
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //No setup required for this mission
@@ -23,7 +26,7 @@ private _title = format ["Recon of %1", _base];
     },
     {
         //Success Check
-        params ["_base", "_oldcount"];
+        params ["_base", "_oldcount", "_id"];
 
         private _loc = server getVariable _base;
         private _players = [];
@@ -44,12 +47,12 @@ private _title = format ["Recon of %1", _base];
         if (_groups isEqualTo []) exitWith { false }; //Base is empty/not spawned atm
 
         private _count = 0;
-        private _missedOne = false;
+        private _missed = 0;
         {
             private _group = _x;
             if ((typeName _group isEqualTo "GROUP") && !isNull (leader _group)) then {
                 if (isNull objectParent leader _group) then {
-                    if ((independent knowsAbout (leader _x)) <= 1.2) then { _missedOne = true } else { _count = _count + (count units _group) }; //does the resistance know about the leader of this group?
+                    if ((independent knowsAbout (leader _x)) <= 1.2) then { _missed = _missed + 1 } else { _count = _count + (count units _group) }; //does the resistance know about the leader of this group?
                 }; //Removed check for vehicles as static guns are sometimes unspottable
             };
         } forEach (_groups);
@@ -59,10 +62,11 @@ private _title = format ["Recon of %1", _base];
         };
 
         _this set [1, _count];
-        !_missedOne;
+        [_id, format ["%1 soldiers spotted, %2 groups left to find", _count, _missed]] call OT_fnc_jobUpdate;
+        _missed isEqualTo 0;
     },
     {
-        params ["_base", "", "_wassuccess"];
+        params ["_base", "", "", "_wassuccess"];
 
         //If mission was a success
         if (_wassuccess) then {

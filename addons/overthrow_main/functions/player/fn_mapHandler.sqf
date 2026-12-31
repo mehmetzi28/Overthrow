@@ -187,6 +187,34 @@ if (OT_showEnemyGroups) then {
     } forEach OT_mapcache_enemies;
 };
 
+//Draw jobs, their names only when zoomed in a bit
+{
+    _x params ["_pos", "_title", "_radius"];
+    if (_radius > 0) then {
+        _mapCtrl drawEllipse [
+            _pos,
+            _radius,
+            _radius,
+            0,
+            [1, 0.6, 0, 0.6],
+            "\A3\ui_f\data\map\markerbrushes\fdiagonal_ca.paa"
+        ];
+    };
+    _mapCtrl drawIcon [
+        "\A3\ui_f\data\map\markers\military\objective_CA.paa",
+        [1, 0.6, 0, 1],
+        _pos,
+        24,
+        24,
+        0,
+        ["", _title] select (ctrlMapScale _mapCtrl < 0.3),
+        1,
+        0.04,
+        "RobotoCondensed",
+        "right"
+    ];
+} forEach OT_mapcache_jobs;
+
 //If zoomed in draw shop, owned properties, faction rep, corpse cache and vehicle cache
 private _scale = ctrlMapScale _mapCtrl;
 if (_scale < 0.1) then {

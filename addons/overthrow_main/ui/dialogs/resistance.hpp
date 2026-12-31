@@ -294,19 +294,10 @@ class OT_dialog_jobs {
             idc = 1500;
             x = "0.247344 * safeZoneW + safeZoneX";
             y = "0.225 * safeZoneH + safeZoneY";
-            w = "0.402187 * safeZoneW";
+            w = "0.3 * safeZoneW";
             h = "0.55 * safeZoneH";
             colorBackground[] = {0, 0, 0, 0.9};
             onLBSelChanged = "_this call OT_fnc_displayJobDetails";
-        };
-        class RscPicture_1200: RscOverthrowPicture {
-            idc = 1200;
-            text = "";
-            x = "0.654688 * safeZoneW + safeZoneX";
-            y = "0.225 * safeZoneH + safeZoneY";
-            w = "0.237187 * safeZoneW";
-            h = "0.165 * safeZoneH";
-            colorBackground[] = {0, 0, 0, 0};
         };
         class RscButton_1600: RscOverthrowButton {
             idc = 1600;
@@ -328,12 +319,23 @@ class OT_dialog_jobs {
             colorBackground[] = {0, 0, 0, 0.8};
             action = "[] call OT_fnc_clearPlayerWaypoint;";
         };
+        class RscButton_1602: RscOverthrowButton {
+            idc = 1602;
+            text = "Give Up"; //--- ToDo: Localize;
+            x = "0.5525 * safeZoneW + safeZoneX";
+            y = "0.676 * safeZoneH + safeZoneY";
+            w = "0.0567187 * safeZoneW";
+            h = "0.099 * safeZoneH";
+            colorBackground[] = {0.4, 0, 0, 0.8};
+            action = "[] call OT_fnc_jobDrop;";
+            tooltip = "Give up this job for all players. Counts as a failure, so it can cost support or reputation";
+        };
         class RscStructuredText_1100: RscOverthrowStructuredText {
             idc = 1100;
-            x = "0.654688 * safeZoneW + safeZoneX";
-            y = "0.4 * safeZoneH + safeZoneY";
-            w = "0.237187 * safeZoneW";
-            h = "0.265 * safeZoneH";
+            x = "0.5525 * safeZoneW + safeZoneX";
+            y = "0.225 * safeZoneH + safeZoneY";
+            w = "0.339375 * safeZoneW";
+            h = "0.44 * safeZoneH";
             colorBackground[] = {0, 0, 0, 0.3};
         };
         class RscButton_1699: RscOverthrowButton {
@@ -447,9 +449,9 @@ class OT_dialog_joboffer {
         class RscStructuredText_1199: RscOverthrowStructuredText {
             idc = 1199;
             x = "0.329844 * safeZoneW + safeZoneX";
-            y = "0.28 * safeZoneH + safeZoneY";
+            y = "0.2 * safeZoneH + safeZoneY";
             w = "0.345469 * safeZoneW";
-            h = "0.319 * safeZoneH";
+            h = "0.6 * safeZoneH";
             colorBackground[] = {0.1, 0.1, 0.1, 1};
             colorActive[] = {0.1, 0.1, 0.1, 1};
         };
@@ -463,7 +465,7 @@ class OT_dialog_joboffer {
             idc = 1600;
             text = "Accept"; //--- ToDo: Localize;
             x = "0.592812 * safeZoneW + safeZoneX";
-            y = "0.522 * safeZoneH + safeZoneY";
+            y = "0.723 * safeZoneH + safeZoneY";
             w = "0.0773437 * safeZoneW";
             h = "0.066 * safeZoneH";
             action = "[] call OT_fnc_acceptJob;";
@@ -471,19 +473,19 @@ class OT_dialog_joboffer {
         };
         class RscButton_1601: RscOverthrowButton {
             idc = 1601;
-            text = "Deny"; //--- ToDo: Localize;
+            text = "Another Job"; //--- ToDo: Localize;
             x = "0.510312 * safeZoneW + safeZoneX";
-            y = "0.522 * safeZoneH + safeZoneY";
+            y = "0.723 * safeZoneH + safeZoneY";
             w = "0.0773437 * safeZoneW";
             h = "0.066 * safeZoneH";
             action = "[] call OT_fnc_denyJob;";
-            tooltip = "Deny this job (will be offered another job if available)";
+            tooltip = "Leave this job and see what else there is";
         };
         class RscButton_1602: RscOverthrowButton {
             idc = 1602;
             text = "Cancel"; //--- ToDo: Localize;
             x = "0.335 * safeZoneW + safeZoneX";
-            y = "0.522 * safeZoneH + safeZoneY";
+            y = "0.723 * safeZoneH + safeZoneY";
             w = "0.0773437 * safeZoneW";
             h = "0.066 * safeZoneH";
             action = "closeDialog 0";

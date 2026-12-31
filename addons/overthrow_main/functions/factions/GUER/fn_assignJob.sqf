@@ -16,7 +16,9 @@ _active pushBack _j;
 spawner setVariable ["OT_activeJobs", _active, true];
 
 private _activeJobIds = spawner getVariable ["OT_activeJobIds", []];
-_activeJobIds pushBack _id;
-spawner setVariable ["OT_activeJobIds", _activeJobIds, false];
+// It can be there already, and then it would stay after the job and the same one would never come back
+_activeJobIds pushBackUnique _id;
+// Players check it, so they don't get offered a job that is running already
+spawner setVariable ["OT_activeJobIds", _activeJobIds, true];
 
 _j spawn OT_fnc_startJob;

@@ -642,6 +642,24 @@ class CfgFunctions {
             class GUERLoop {};
         };
 
+        class Jobs {
+            file = "\overthrow_main\functions\factions\GUER\jobs";
+            class jobAddAction {};
+            class jobBriefing {};
+            class jobDistanceText {};
+            class jobDrop {};
+            class jobFindSpot {};
+            class jobFollow {};
+            class jobNearestPlayer {};
+            class jobPos {};
+            class jobRemoveOrphans {};
+            class jobReset {};
+            class jobShowOffer {};
+            class jobSpawnBandits {};
+            class jobTrack {};
+            class jobUpdate {};
+        };
+
         /*
          * Convoy ambush, prisoner rescue and sabotage
          */

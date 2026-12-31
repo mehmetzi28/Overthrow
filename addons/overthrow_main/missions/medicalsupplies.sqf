@@ -23,18 +23,20 @@ private _numitems = floor (2 + random (400 / _cost));
 private _params = [_destination, _destinationName, _itemcls, _numitems];
 private _markerPos = _destination;
 
-private _effect = "Stability in the town will decrease and the local community will support the resistance more (+25 support).";
-if (_destinationName in (server getVariable ["NATOabandoned", []])) then {
-    _effect = "Stability in the town will increase and the local community will support the resistance more (+25 support).";
-};
+private _effect = ["-10 stability", "+10 stability"] select (_destinationName in (server getVariable ["NATOabandoned", []]));
 
 //Build a mission description and title
-private _description = format ["%1 is in need of medical supplies. Deliver %2 x %3 to the marked location using any vehicle, just pull up with the items in the inventory. <br/><br/>%4", _destinationName, _numitems, _itemName, _effect];
+private _description = format ["%1 is in need of medical supplies.", _destinationName];
 private _title = format ["%1 needs %2 x %3", _destinationName, _numitems, _itemName];
+private _steps = [
+    format ["Get %1 x %2, for example from a pharmacy, and put all of it in one vehicle that you own", _numitems, _itemName],
+    "Park it within 15 m of the marker"
+];
+private _reward = format ["+25 support and %1 in %2", _effect, _destinationName];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //No setup required for this mission
@@ -87,6 +89,9 @@ private _title = format ["%1 needs %2 x %3", _destinationName, _numitems, _itemN
                 };
                 if (_found) exitWith {};
             } forEach (_destination nearObjects ["AllVehicles", 15]);
+
+            // Tell whoever is there if the driver got out
+            if (isNull _driver || { !isPlayer _driver }) then { _driver = [_destination, 100] call OT_fnc_jobNearestPlayer };
 
             //apply stability and support
             [

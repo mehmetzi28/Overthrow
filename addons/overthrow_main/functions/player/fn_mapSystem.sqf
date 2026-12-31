@@ -104,6 +104,7 @@ OT_mapcache_properties = [];
 OT_mapcache_vehicles = [];
 OT_mapcache_radar = [];
 OT_mapcache_bodies = [];
+OT_mapcache_jobs = [];
 //3 second Cache
 [
     {
@@ -194,6 +195,20 @@ OT_mapcache_bodies = [];
                 ];
             };
         } forEach (OT_townData);
+
+        //Jobs, operations have their own markers
+        OT_mapcache_jobs = [];
+        {
+            _x params ["_id", "_job"];
+            private _pos = [_id, _job] call OT_fnc_jobPos;
+            if (_pos isNotEqualTo [] && { (_id find "operation-") isNotEqualTo 0 }) then {
+                OT_mapcache_jobs pushBack [
+                    _pos,
+                    (_job select 0) select 0,
+                    spawner getVariable [format ["OT_jobRadius%1", _id], 0]
+                ];
+            };
+        } forEach (spawner getVariable ["OT_activeJobs", []]);
 
         OT_mapcache_properties = _properties;
         OT_mapcache_vehicles = _vehs;

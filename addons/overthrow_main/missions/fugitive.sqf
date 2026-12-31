@@ -29,12 +29,17 @@ private _params = [_faction, _destination, _destinationName, _jobid];
 private _markerPos = _destination; //randomize the marker position a bit
 
 //Build a mission description and title
-private _description = format ["A traitor of %1 has fled here and is hiding in %2 under NATO protection. %1 will pay handsomely and be very grateful if you could just.. make them disappear. <br/><br/>Reward: +20 (%1), $2500", _factionName, _destinationName];
+private _description = format ["A traitor of %1 has fled and is hiding in %2 under NATO protection. %1 will be very grateful if you could just.. make them disappear.", _factionName, _destinationName];
 private _title = format ["%1 Traitor in %2", _factionName, _destinationName];
+private _steps = [
+    "Go to the house at the marker. There are up to 5 guards",
+    "Kill the traitor. If NATO sees you within 15 m, the traitor is warned and runs away"
+];
+private _reward = format ["$2,500 for the killer, $2,500 resistance funds, +20 standing with %1", _factionName];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //Spawn a dude and some protection
@@ -116,6 +121,7 @@ private _title = format ["%1 Traitor in %2", _factionName, _destinationName];
 
         if (_alerted && !_alreadyAlerted) then {
             _civ enableAI "MOVE";
+            [_jobid, "The traitor has been warned and is running away"] call OT_fnc_jobUpdate;
             private _factionName = server getVariable format ["factionname%1", _faction];
             format ["Incoming message from %1: Traitor has been alerted.", _factionName] remoteExec ["OT_fnc_notifyMinor", 0, false];
             private _wp = group _civ addWaypoint [[[[_destination, 500]]] call BIS_fnc_randomPos, 0];
