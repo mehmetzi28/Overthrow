@@ -132,6 +132,7 @@ private _title = format ["NATO informant in %1", _destinationName];
             [{ format ["NATO Informant in %1 has been taken care of", _this call OT_fnc_nearestTown] remoteExec ["OT_fnc_notifyMinor", 0, false] }, _destination, 2] call CBA_fnc_waitAndExecute;
         };
         //Clean up
+        [group (spawner getVariable [format ["informant%1", _jobid], objNull])] call OT_fnc_cleanup;
         [spawner getVariable [format ["informantguards%1", _jobid], grpNull]] call OT_fnc_cleanup;
         spawner setVariable [format ["informantguards%1", _jobid], nil, false];
         spawner setVariable [format ["informant%1", _jobid], nil, false];

@@ -68,10 +68,9 @@ call {
         OT_NATOhvts deleteAt _idx;
         format ["A high-ranking NATO officer has been killed"] remoteExec ["OT_fnc_notifyMinor", 0, false];
         private _resources = server getVariable ["NATOresources", 0];
-        _resources = _resources - 500;
-        if (_diff isEqualTo 1) then { _resources = _resources - 500 };
-        if (_diff isEqualTo 0) then { _resources = _resources - 1000 };
-        if (_resources < 250) then { _resources = 250 };
+        private _loss = [1500, 1000, 500] select _diff;
+        // Never below 250, but NATO doesn't gain anything either if it had less than that already
+        _resources = _resources min ((_resources - _loss) max 250);
         server setVariable ["NATOresources", _resources, true];
         [_killer, 250] call OT_fnc_experience;
     };
