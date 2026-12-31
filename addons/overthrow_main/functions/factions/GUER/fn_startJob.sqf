@@ -1,5 +1,6 @@
 params ["_id", "_job", "_repeat", "_expires"];
 _job params ["_info", "_markerPos", "_setup", "_fail", "_success", "_end", "_jobparams"];
+private _given = count _jobparams;
 if !(_jobparams call _setup) exitWith {
     private _active = spawner getVariable ["OT_activeJobs", []];
     private _idx = -1;
@@ -17,6 +18,15 @@ if !(_jobparams call _setup) exitWith {
     spawner setVariable ["OT_activeJobIds", _active, true];
     [_id] remoteExec ["OT_fnc_jobTrack", 0, false];
     [_id] call OT_fnc_jobReset;
+};
+
+// What the setup spawned, so that the server can clean it up if this player leaves. Only what it
+// added to the parameters, the others can hold things that don't belong to the job
+private _things = (flatten (_jobparams select [_given, count _jobparams])) select {
+    (_x isEqualType objNull || { _x isEqualType grpNull }) && { !isNull _x };
+};
+if (_things isNotEqualTo []) then {
+    spawner setVariable [format ["OT_jobThings%1", _id], _things, true];
 };
 
 [

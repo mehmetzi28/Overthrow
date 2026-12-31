@@ -76,6 +76,8 @@ private _reward = format ["$2,500 for the killer, $2,500 resistance funds, +20 s
         _bgroup setVariable ["VCM_TOUGHSQUAD", true, true];
         spawner setVariable [format ["fugitiveguards%1", _jobid], _bgroup, false];
         _bgroup setVariable ["VCM_NORESCUE", true, true];
+        // So that the server can clean them up if this player leaves
+        spawner setVariable [format ["OT_jobThings%1", _jobid], [_group, _bgroup], true];
         while { (_count < _numGoons) } do {
             private _start = [[[_destination, 5]]] call BIS_fnc_randomPos;
 

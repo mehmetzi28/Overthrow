@@ -17,4 +17,4 @@ params ["_id"];
     if (!isNil { spawner getVariable _name }) then {
         spawner setVariable [_name, nil, true];
     };
-} forEach ["OT_jobProgress%1", "OT_jobPos%1", "OT_jobRadius%1", "OT_jobDrop%1", "OT_jobRunner%1"];
+} forEach ["OT_jobProgress%1", "OT_jobPos%1", "OT_jobRadius%1", "OT_jobDrop%1", "OT_jobRunner%1", "OT_jobThings%1"];

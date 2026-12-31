@@ -28,6 +28,9 @@ private _ids = spawner getVariable ["OT_activeJobIds", []];
     _ids = _ids - [_id];
     format ["Job ended, the player who took it has left: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyMinor", 0, false];
     [_id] remoteExec ["OT_fnc_jobTrack", 0, false];
+    {
+        if (!isNull _x) then { [_x] call OT_fnc_cleanup };
+    } forEach (spawner getVariable [format ["OT_jobThings%1", _id], []]);
     [_id] call OT_fnc_jobReset;
 } forEach _gone;
 spawner setVariable ["OT_activeJobs", _active, true];

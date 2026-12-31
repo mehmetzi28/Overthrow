@@ -6,7 +6,8 @@ private _groups = [allGroups, [], { (leader _x) distance2D player }, "ASCEND", {
 if (_groups isEqualTo []) exitWith { [] };
 
 private _group = _groups select 0;
-private _numtokill = count units _group;
+private _units = (units _group) select { alive _x };
+private _numtokill = count _units;
 
 private _money = _numtokill * 25;
 
@@ -17,7 +18,7 @@ private _steps = [
     "Take care of all of them"
 ];
 private _reward = format ["$%1", _money];
-private _params = [_group, _money, _numtokill, _id];
+private _params = [_units, _money, _numtokill, _id, 0];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
@@ -28,18 +29,26 @@ private _params = [_group, _money, _numtokill, _id];
         true;
     },
     {
-        //No fail
+        //Fail check... they are gone, but not all of them were killed
+        params ["_units", "", "_numtokill", "", "_killed"];
+        if (_units isEqualTo [] && _killed < _numtokill) exitWith {
+            "The NATO soldiers have left the area" remoteExec ["OT_fnc_notifyMinor", 0, false];
+            true;
+        };
         false;
     },
     {
         //Success Check
-        params ["_group", "", "_numtokill", "_id"];
-        private _numleft = { alive _x } count (units _group);
-        [_id, format ["%1 of %2 soldiers killed", _numtokill - _numleft, _numtokill]] call OT_fnc_jobUpdate;
-        _numleft isEqualTo 0;
+        params ["_units", "", "_numtokill", "_id", "_killed"];
+        // Soldiers who despawn are null, only a body counts
+        _killed = _killed + ({ !isNull _x && !alive _x } count _units);
+        _this set [0, _units select { alive _x }];
+        _this set [4, _killed];
+        [_id, format ["%1 of %2 soldiers killed", _killed, _numtokill]] call OT_fnc_jobUpdate;
+        _killed >= _numtokill;
     },
     {
-        params ["", "_money", "", "", "_wassuccess"];
+        params ["", "_money", "", "", "", "_wassuccess"];
         if (_wassuccess) then {
             [_money] call OT_fnc_money;
         };

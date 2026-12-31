@@ -11,8 +11,10 @@ private _list = _display displayCtrl 1500;
 private _jobs = (spawner getVariable ["OT_activeJobs", []]) apply {
     _x params ["_id", "_job"];
     private _pos = [_id, _job] call OT_fnc_jobPos;
+    // Some jobs have no place
+    private _distance = if (_pos isEqualTo []) then { 1e9 } else { player distance2D _pos };
     [
-        [1e9, player distance2D _pos] select (_pos isNotEqualTo []),
+        _distance,
         (_job select 0) select 0,
         _id
     ];
