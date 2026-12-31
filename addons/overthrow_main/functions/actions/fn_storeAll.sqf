@@ -1,10 +1,9 @@
 private _target = vehicle player;
-private _notvehicle = false;
 if (_target isEqualTo player) then {
     _target = OT_warehouseTarget;
 };
 
-if (isNull _target || isNil "_target") exitWith {};
+if (isNil "_target" || { isNull _target }) exitWith {};
 
 private _objects = [];
 private _b = player call OT_fnc_nearestRealEstate;
@@ -15,7 +14,7 @@ if (_b isEqualType []) then {
     };
 };
 
-if (_notvehicle && _objects isEqualTo []) exitWith {
+if (_objects isEqualTo []) exitWith {
     "No warehouse within range" call OT_fnc_notifyMinor;
 };
 

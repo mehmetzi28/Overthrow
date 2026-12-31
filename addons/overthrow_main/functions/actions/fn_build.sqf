@@ -268,6 +268,7 @@ buildOnMouseUp = {
     };
     if (_btn isEqualTo 0 && _sx > (safeZoneX + (0.1 * safeZoneW)) && _sx < (safeZoneX + (0.9 * safeZoneW))) then {
         //Click LMB
+        private _couldBuild = canBuildHere; // Building several resets it
         if (!isNull modeTarget && canBuildHere) then {
             private _money = player getVariable "money";
             if (_money < modePrice) then {
@@ -320,7 +321,7 @@ buildOnMouseUp = {
                 modeSelected call build;
             };
         };
-        if (!canBuildHere) then {
+        if (!_couldBuild) then {
             "You cannot build that there" call OT_fnc_notifyMinor;
         };
     };

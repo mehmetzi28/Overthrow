@@ -92,9 +92,11 @@ private _fails = "the customer dies. Failing costs 5 reputation";
             [_player, _gangid, 5] call OT_fnc_gangRep;
             //Give resources to the gang
             private _gang = OT_civilians getVariable [format ["gang%1", _gangid], []];
-            _gang params ["", "", "", "", "", "", "_resources"];
-            _gang set [6, _resources + 100];
-            OT_civilians setVariable [format ["gang%1", _gangid], _gang, true];
+            //The gang may be gone by now
+            if (_gang isNotEqualTo []) then {
+                _gang set [6, (_gang select 6) + 100];
+                OT_civilians setVariable [format ["gang%1", _gangid], _gang, true];
+            };
         } else {
             //This runs where the job was accepted, so the penalty goes to the player who took it
             [player, _gangid, -5, format ["Failed delivery of %1 x Ganja", _numitems]] call OT_fnc_gangRep;

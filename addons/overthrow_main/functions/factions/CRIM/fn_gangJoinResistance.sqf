@@ -33,7 +33,9 @@ private _recruits = server getVariable ["squads", []];
 _recruits pushBack [getPlayerUID _player, _gangid, _group, []];
 server setVariable ["squads", _recruits, true];
 
-OT_civilians setVariable [format ["gangsin%1", _town], [], true];
+private _gangs = OT_civilians getVariable [format ["gangs%1", _town], []];
+OT_civilians setVariable [format ["gangs%1", _town], _gangs - [_gangid], true];
+deleteMarker format ["gang%1", _town];
 OT_civilians setVariable [format ["gang%1", _gangid], [], true];
 spawner setVariable [format ["gangspawn%1", _gangid], grpNull, true];
 

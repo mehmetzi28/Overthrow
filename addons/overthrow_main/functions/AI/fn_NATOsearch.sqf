@@ -7,7 +7,7 @@ if ((count _this) isEqualTo 3) then {
         private _c = leader (group _x);
         if (side _c isEqualTo blufor && !(_c getVariable ["OT_searching", false])) exitWith { _cop = _c };
     } forEach (_this nearEntities ["CAManBase", 300]);
-    if (isNil "_cop") exitWith {};
+    if (isNull _cop) exitWith {};
     {
         if !(side _x == blufor || side _x == opfor) exitWith { _target = _x };
     } forEach (_cop nearEntities ["CAManBase", 50]);
@@ -22,7 +22,7 @@ if ((count _this) isEqualTo 3) then {
         } forEach (_target nearEntities ["CAManBase", 150]);
     };
 };
-if (isNil "_cop" || isNil "_target") exitWith {};
+if (isNull _cop || isNull _target) exitWith {};
 
 if ((isPlayer _target) && !(captive _target)) exitWith {};
 
@@ -55,16 +55,17 @@ if (isPlayer _target) then {
     [_target, "MOVE"] remoteExec ["disableAI", _target, false];
 };
 private _posnow = getPos _target;
+private _escaped = false;
 private _timenow = time;
 
 private _cleanup = {
     params ["_group", "_cop", "_target", "_handler"];
     [_target, ""] remoteExec ["switchMove", _target, false];
-    if (!isNil "_group") then {
+    if (!isNull _group) then {
         _group setBehaviour "SAFE";
         _group call OT_fnc_initGendarmPatrol;
     };
-    if (!isNil "_cop") then {
+    if (!isNull _cop) then {
         _cop setVariable ["OT_searching", false, true];
         [_cop, ""] remoteExec ["switchMove", _cop, false];
     };
@@ -79,7 +80,7 @@ waitUntil {
     sleep 1;
     (_cop distance _target) < 7 || (_target distance _posnow) > 2 || (time - _timenow) > 120;
 };
-if (isNil "_cop" || isNil "_target") exitWith { [_group, _cop, _target, _hdl] call _cleanup };
+if (isNull _cop || isNull _target) exitWith { [_group, _cop, _target, _hdl] call _cleanup };
 if (!alive _cop || !alive _target) exitWith { [_group, _cop, _target, _hdl] call _cleanup };
 
 if ((isPlayer _target && !captive _target) || (!alive _cop) || ((time - _timenow) > 120)) exitWith { [_group, _cop, _target, _hdl] call _cleanup };
@@ -106,12 +107,13 @@ if ((_target distance _posnow) > 2) then {
             (_cop distance _target) < 7 || (_target distance _posnow) > 2 || (time - _timenow) > 120;
         };
         if ((_target distance _posnow) > 2) then {
-            _target setCaptive false;
-            [_group, _cop, _target, _hdl] call _cleanup;
+            [_target, false] remoteExec ["setCaptive", _target, false]; // This runs on the server
+            _escaped = true;
         };
     };
 };
-if (isNil "_cop" || isNil "_target") exitWith { [_group, _cop, _target, _hdl] call _cleanup };
+if (_escaped) exitWith { [_group, _cop, _target, _hdl] call _cleanup };
+if (isNull _cop || isNull _target) exitWith { [_group, _cop, _target, _hdl] call _cleanup };
 if (!alive _cop || !alive _target) exitWith { [_group, _cop, _target, _hdl] call _cleanup };
 [_cop, "Amovpknlmstpsraswrfldnon_gear"] remoteExec ["playMove", _cop, false];
 if (isPlayer _target) then {
@@ -128,7 +130,7 @@ if ((_target distance _posnow) > 2) exitWith {
         "You tried to escape a NATO search" remoteExecCall ["hint", _target, false];
     };
     [_group, _cop, _target, _hdl] call _cleanup;
-    _target setCaptive false;
+    [_target, false] remoteExec ["setCaptive", _target, false]; // This runs on the server
 
     [_target] call OT_fnc_revealToNATO;
 };
@@ -162,7 +164,7 @@ if (isPlayer _target) then {
                 [_cop, "What's this!?"] remoteExec ["globalChat", _target, false];
                 "NATO found weapons" remoteExecCall ["hint", _target, false];
             };
-            _target setCaptive false;
+            [_target, false] remoteExec ["setCaptive", _target, false]; // This runs on the server
             [_target] call OT_fnc_revealToNATO;
         } else {
             if (isPlayer _target) then {

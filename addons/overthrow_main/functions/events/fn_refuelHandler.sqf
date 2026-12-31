@@ -4,8 +4,10 @@ private _nozzle = _sink getVariable "ace_refuel_nozzle";
 private _source = _nozzle getVariable "ace_refuel_source";
 
 if ((typeOf _source) in OT_fuelPumps) then {
-    private _last = _sink getVariable ["ot_lastFuel", fuel _sink];
-    private _fueled = (fuel _sink) - _last;
+    (_sink getVariable ["ot_lastFuel", [fuel _sink, time]]) params ["_last", "_lastTime"];
+    // What was burned or filled up elsewhere since the last visit has nothing to do with this one
+    if ((time - _lastTime) > 10) then { _last = fuel _sink };
+    private _fueled = ((fuel _sink) - _last) max 0;
     private _litresFueled = _fueled * getNumber (configOf _sink >> "fuelCapacity");
 
     private _pricePer = [OT_nation, "FUEL", 100] call OT_fnc_getPrice;
@@ -31,5 +33,5 @@ if ((typeOf _source) in OT_fuelPumps) then {
         [-_total] remoteExec ["OT_fnc_money", _player];
     };
 
-    _sink setVariable ["ot_lastFuel", fuel _sink, false];
+    _sink setVariable ["ot_lastFuel", [fuel _sink, time], false];
 };

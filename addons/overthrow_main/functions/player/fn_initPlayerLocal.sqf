@@ -449,7 +449,7 @@ player addEventHandler [
         };
         private _g = _veh getVariable ["vehgarrison", false];
         if (_g isEqualType "") then {
-            private _vg = server getVariable format ["vehgarrison%1", _g];
+            private _vg = server getVariable [format ["vehgarrison%1", _g], []];
             _vg deleteAt (_vg find (typeOf _veh));
             server setVariable [format ["vehgarrison%1", _g], _vg, true];
             _veh setVariable ["vehgarrison", nil, true];
@@ -460,7 +460,7 @@ player addEventHandler [
         };
         _g = _veh getVariable ["airgarrison", false];
         if (_g isEqualType "") then {
-            private _vg = server getVariable format ["airgarrison%1", _g];
+            private _vg = server getVariable [format ["airgarrison%1", _g], []];
             _vg deleteAt (_vg find (typeOf _veh));
             server setVariable [format ["airgarrison%1", _g], _vg, true];
             _veh setVariable ["airgarrison", nil, true];

@@ -71,6 +71,11 @@ private _fails = format ["%1 dies. Failing costs 10 standing with %2", _firstnam
     {
         //Success Check
         params ["", "", "_destination", "", "_id", "_civ"];
+        if (!alive _civ) exitWith { false };
+        //The player gets a new group after respawning, so take the operative along
+        if (alive player && { group _civ isNotEqualTo group player }) then {
+            [_civ] joinSilent (group player);
+        };
         if !(isNull ([_civ, 15] call OT_fnc_jobNearestPlayer)) then {
             [_id, "Take the operative to the marker and have them get out", _destination] call OT_fnc_jobUpdate;
         };

@@ -22,8 +22,8 @@ private _factionName = server getVariable format ["factionname%1", _faction];
 private _description = format ["%1 needs weapons and buys them from you.", _factionName];
 private _title = format ["%1 requests %2 x %3", _factionName, _numitems, _itemName];
 private _steps = [
-    format ["Get at least %1 x %2, all in one vehicle that you own", _numitems, _itemName],
-    "Park it within 30 m of the marker. The weapons are taken out and paid for, including extra ones of the same type"
+    format ["Get at least %1 x %2, in one or more vehicles that you own", _numitems, _itemName],
+    "Park within 30 m of the marker. The weapons are taken out and paid for, including extra ones of the same type"
 ];
 private _reward = format ["The export value of the weapons, +5 standing with %1", _factionName];
 
@@ -45,7 +45,7 @@ private _reward = format ["The export value of the weapons, +5 standing with %1"
         private _numavailable = 0;
         {
             private _c = _x;
-            if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1) exitWith {
+            if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1 && { !(_x isKindOf "CAManBase") }) then {
                 {
                     _x params ["_cls", "_amt"];
                     _cls = _cls call BIS_fnc_baseWeapon;
@@ -68,7 +68,7 @@ private _reward = format ["The export value of the weapons, +5 standing with %1"
             private _driver = objNull;
             {
                 private _c = _x;
-                if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1) then {
+                if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1 && { !(_x isKindOf "CAManBase") }) then {
                     {
                         _x params ["_cls", "_amt"];
                         private _basecls = _cls call BIS_fnc_baseWeapon;
