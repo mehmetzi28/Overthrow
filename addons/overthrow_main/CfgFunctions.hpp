@@ -553,8 +553,8 @@ class CfgFunctions {
 
             class NATOResponseObjective {};
             class NATOResponseTown {};
-            class NATOCounterTown {};
-            class NATOCounterObjective {};
+            class NATOCounterAttack {};
+            class NATOfilterByRoad {};
 
             class NATOSupportSniper {};
             class NATOSupportRecon {};
@@ -582,8 +582,9 @@ class CfgFunctions {
             class NATOcheckFOBs {};
             class NATOcheckObjectives {};
             class NATOcheckTowns {};
-            class NATOcounterObjectives {};
-            class NATOcounterTowns {};
+            class NATOfindCounterTarget {};
+            class NATOlaunchDrones {};
+            class NATOstartCounterAttack {};
             class NATOdeployFOB {};
             class NATOreinforceGendarmerie {};
             class NATOscheduleConvoy {};

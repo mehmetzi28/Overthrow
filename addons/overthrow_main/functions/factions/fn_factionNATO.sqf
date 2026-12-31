@@ -117,11 +117,11 @@ publicVariable "OT_nextNATOTurn";
 
                 server setVariable ["NATOlastgain", _gain + _resourceGain + ((round (_popControl * 0.01)) * _mul), true];
 
-                // Counter Towns
-                [_chance] call OT_fnc_NATOcounterTowns;
+                // Try to retake something from the resistance
+                [] call OT_fnc_NATOstartCounterAttack;
 
-                // Spawn missing drones & counter objectives
-                [] call OT_fnc_NATOcounterObjectives;
+                // Spawn missing drones
+                [] call OT_fnc_NATOlaunchDrones;
 
                 //Decide on spend
                 _resources = server getVariable ["NATOresources", 2000];
