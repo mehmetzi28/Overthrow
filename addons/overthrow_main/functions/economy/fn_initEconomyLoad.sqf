@@ -5,6 +5,8 @@
     _x params ["_pos", "_name"];
     if (_name isEqualTo OT_NATO_HQ) then {
         OT_NATO_HQPos = _pos;
+        // Not every map has its own place for the jets
+        if (OT_NATO_HQ_garrisonPos isEqualTo []) then { OT_NATO_HQ_garrisonPos = _pos };
     };
 } forEach (OT_objectiveData + OT_airportData);
 

@@ -125,6 +125,7 @@ if (_isAir) then {
     private _spawnpos = _convoypos findEmptyPosition [10, 100, OT_NATO_Vehicle_Transport_Light];
     if (_spawnpos isEqualTo []) then { _spawnpos = _convoypos findEmptyPosition [0, 100, OT_NATO_Vehicle_Transport_Light] };
     private _veh = OT_NATO_Vehicle_Transport_Light createVehicle _spawnpos;
+    _veh setVariable ["garrison", "HQ", false];
     _group addVehicle _veh;
 
     private _wp = _group addWaypoint [_posTarget, 700];
@@ -134,6 +135,8 @@ if (_isAir) then {
 
     {
         _x moveInAny _veh;
+        // They go home after the battle as well
+        _x setVariable ["garrison", "HQ", false];
     } forEach (units _group);
 };
 {

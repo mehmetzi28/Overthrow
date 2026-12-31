@@ -206,7 +206,7 @@ private _unused = ((_strength / _available) max 0) min 1;
 diag_log format ["Overthrow: Attack start on %1", _pos];
 private _delay = 0;
 
-if (_isCoastal && !(OT_NATO_Navy_HQ in _abandoned) && (random 100) > 70) then {
+if (_isCoastal && OT_NATO_Navy_HQ isNotEqualTo "" && !(OT_NATO_Navy_HQ in _abandoned) && (random 100) > 70) then {
     private _numgroups = 1;
     if (_strength > 100) then { _numgroups = 2 };
     if (_strength > 200) then { _numgroups = 3 };
@@ -348,3 +348,6 @@ server setVariable ["QRFpos", nil, true];
 ["OT_QRFend", []] call CBA_fnc_globalEvent;
 server setVariable ["QRFprogress", nil, true];
 server setVariable ["NATOattacking", "", true];
+
+// The markers of a town are hidden during its battle and still show the old owner. Does nothing for bases
+[_garrison, 0] call OT_fnc_stability;

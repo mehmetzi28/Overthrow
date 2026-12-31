@@ -37,7 +37,7 @@ private _abandoned = server getVariable ["NATOabandoned", []];
                 server setVariable ["NATOattacking", _name, true];
                 server setVariable ["NATOattackstart", time, true];
                 diag_log format ["Overthrow: NATO responding to %1", _name];
-                if (_resources < _cost) then { _cost = _resources };
+                if (_resources < _cost) then { _cost = _resources max 0 };
                 [_name, _cost] spawn OT_fnc_NATOResponseObjective;
                 _name setMarkerAlpha 1;
                 _resources = _resources - _cost;

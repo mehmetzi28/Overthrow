@@ -238,16 +238,12 @@ if ((server getVariable "StartupType") == "NEW" || (server getVariable ["NATOver
         };
     } forEach (OT_objectiveData + OT_airportData);
 
-    private _count = 0;
-    private _done = [];
-    while { _count < _numHVTs } do {
-        private _ob = selectRandom (OT_NATOobjectives - ([[OT_NATO_HQ, OT_NATO_HQPos]] + _done));
-        private _name = _ob select 1;
-        _done pushBack _ob;
-        private _id = format ["%1%2", _name, round (random 99999)];
-        OT_NATOhvts pushBack [_id, _name, ""];
-        _count = _count + 1;
-    };
+    // Officers are never at the headquarters. Small maps have fewer bases than officers
+    private _hvtBases = (OT_NATOobjectives apply { _x select 1 }) - [OT_NATO_HQ];
+    {
+        private _id = format ["%1%2", _x, round (random 99999)];
+        OT_NATOhvts pushBack [_id, _x, ""];
+    } forEach ((_hvtBases call BIS_fnc_arrayShuffle) select [0, _numHVTs]);
 
     //Add comms towers
     {

@@ -190,7 +190,7 @@ OT_item_UAVterminal = "I_UavTerminal";
 OT_item_DefaultBlueprints = [];
 
 OT_itemCategoryDefinitions = [
-    ["General", ["ACE_fieldDressing", "Banana", "ACE_Can_Franta", "ACE_Can_RedGull", "ACE_Can_Spirit", "ACE_Canteen", "ACE_WaterBottle", "ACE_MRE_BeefStew", "ACE_MRE_ChickenTikkaMasala", "ACE_MRE_ChickenHerbDumplings", "ACE_MRE_CreamChickenSoup", "ACE_MRE_CreamTomatoSoup", "ACE_MRE_LambCurry", "ACE_MRE_MeatballsPasta", "ACE_MRE_SteakVegetables", "Map", "ToolKit", "Compass", "ACE_EarPlugs", "Watch", "Radio", "Compass", "ACE_Spraypaint", "Altimiter", "MapTools", "Binocular"]],
+    ["General", ["ACE_fieldDressing", "Banana", "ACE_Can_Franta", "ACE_Can_RedGull", "ACE_Can_Spirit", "ACE_Canteen", "ACE_WaterBottle", "ACE_MRE_BeefStew", "ACE_MRE_ChickenTikkaMasala", "ACE_MRE_ChickenHerbDumplings", "ACE_MRE_CreamChickenSoup", "ACE_MRE_CreamTomatoSoup", "ACE_MRE_LambCurry", "ACE_MRE_MeatballsPasta", "ACE_MRE_SteakVegetables", "Map", "ToolKit", "Compass", "ACE_EarPlugs", "Watch", "Radio", "Compass", "ACE_Spraypaint", "Altimeter", "MapTools", "Binocular"]],
     ["Pharmacy", ["Dressing", "Bandage", "morphine", "adenosine", "atropine", "ACE_EarPlugs", "epinephrine", "bodyBag", "quikclot", "salineIV", "bloodIV", "plasmaIV", "personalAidKit", "surgicalKit", "tourniquet", "splint"]],
     ["Electronics", ["Rangefinder", "Cellphone", "Radio", "Watch", "GPS", "monitor", "DAGR", "_dagr", "Battery", "ATragMX", "ACE_Flashlight", "I_UavTerminal", "ACE_Kestrel4500"]],
     ["Hardware", ["Tool", "CableTie", "ACE_Spraypaint", "wirecutter", "ACE_rope3", "ACE_rope6", "ACE_rope12", "ACE_rope15", "ACE_rope18", "ACE_rope27", "ACE_rope36"]],
@@ -610,7 +610,7 @@ OT_allBLURifleMagazines = [];
                         if (_base isKindOf ["Rifle", _cfgWeapons]) then {
                             private _mass = getNumber (_cfgWeapons >> _base >> "WeaponSlotsInfo" >> "mass");
                             _base call {
-                                private _itemType = ([_cls] call BIS_fnc_itemType) select 1;
+                                private _itemType = ([_base] call BIS_fnc_itemType) select 1;
                                 if (_itemType isEqualTo "MachineGun") exitWith { OT_allBLUMachineGuns pushBackUnique _base };
                                 if ((_this select [0, 7]) == "srifle_" || (_this isKindOf ["Rifle_Long_Base_F", _cfgWeapons])) exitWith { OT_allBLUSniperRifles pushBackUnique _base };
                                 if ("_GL_" in _this) exitWith { OT_allBLUGLRifles pushBackUnique _base };
@@ -622,8 +622,8 @@ OT_allBLURifleMagazines = [];
                                 } forEach (_events);
                                 if (_add && _mass < 61) exitWith { OT_allBLUSMG pushBackUnique _base };
                                 if (_add) then {
-                                    OT_allBLURifles pushBackUnique _base;
-                                    OT_allBLURifleMagazines = OT_allBLURifleMagazines + getArray (_cfgWeapons >> _base >> "WeaponSlotsInfo" >> "magazines");
+                                    if ((OT_allBLURifles pushBackUnique _base) isEqualTo -1) exitWith {};
+                                    OT_allBLURifleMagazines append (getArray (_cfgWeapons >> _base >> "magazines") select { getNumber (_cfgMagazines >> _x >> "scope") isEqualTo 2 });
                                 };
                             };
                         };
