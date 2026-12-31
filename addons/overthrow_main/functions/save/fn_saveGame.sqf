@@ -61,11 +61,6 @@ private _server = (allVariables server select {
     // copy array, we might modify them
     if (_val isEqualType []) then { _val = +_val };
 
-    // dont abondon current attacks
-    if (_x isEqualTo "natoabandoned") then {
-        _val deleteAt (_val find (server getVariable ["NATOattacking", ""]));
-    };
-
     [_x, _val];
 };
 

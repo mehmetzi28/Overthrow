@@ -1,4 +1,13 @@
-params ["_pos", "_strength", "_success", "_fail", "_params", "_garrison"];
+params [
+    "_pos",
+    "_strength",
+    "_success",
+    "_fail",
+    "_params",
+    "_garrison",
+    ["_isCounterAttack", false] // NATO started it, so it's limited in size
+];
+private _paid = _strength max 0;
 private _numPlayers = count (allPlayers - (entities "HeadlessClient_F"));
 private _popControl = call OT_fnc_getControlledPopulation;
 
@@ -22,6 +31,13 @@ if (_popControl > 3000) then {
     _strength = round (_strength * 1.5);
 };
 _strength = round (_strength * OT_battleSize);
+private _available = _strength;
+
+// How many squads of infantry are sent at most, every one of them costs frames
+private _squadsLeft = 999;
+if (_isCounterAttack) then {
+    _squadsLeft = 2 max round (([4, 6, 8] select _diff) * OT_battleSize);
+};
 
 spawner setVariable ["NATOattackforce", [], false];
 //determine possible vectors && distribute strength to each
@@ -29,6 +45,11 @@ spawner setVariable ["NATOattackforce", [], false];
 private _abandoned = server getVariable ["NATOabandoned", []];
 
 ([_pos] call OT_fnc_NATOGetAttackVectors) params ["_ground", "_air"];
+
+//Only drive where there is a good road, everybody else comes by air
+if (_isCounterAttack && { _air isNotEqualTo [] }) then {
+    _ground = [_pos, _ground] call OT_fnc_NATOfilterByRoad;
+};
 
 //Send ground forces by air
 private _count = 0;
@@ -41,26 +62,29 @@ private _count = 0;
 
     if (_pri > 100 && _popControl > 1000 && _popControl > (random 2000)) then {
         [_obpos, _ao, _pos, 0] spawn OT_fnc_NATOAPCInsertion;
+        _squadsLeft = _squadsLeft - 1;
     } else {
         [_obpos, _ao, _pos, false, 0] spawn OT_fnc_NATOGroundForces;
+        _squadsLeft = _squadsLeft - 2;
     };
 
     diag_log format ["Overthrow: NATO Sent ground forces from %1 %2", _name, str _obpos];
     _strength = _strength - 200;
-    if (_strength >= 150) then {
+    if (_strength >= 150 && _squadsLeft >= 2) then {
         _ao = [_pos, _dir] call OT_fnc_getAO;
         [_obpos, _ao, _pos, false, 120] spawn OT_fnc_NATOGroundForces;
         _strength = _strength - 200;
+        _squadsLeft = _squadsLeft - 2;
         diag_log format ["Overthrow: NATO Sent extra ground forces from %1 %2", _name, str _obpos];
     };
-    if (_strength <= 0) exitWith {};
+    if (_strength <= 0 || _squadsLeft < 2) exitWith {};
 } forEach (_ground);
 
 sleep 2;
 
 //Send ground forces by land
 //Without a base in reach by land, somebody always comes by air
-if (_strength >= 150 || _ground isEqualTo []) then {
+if (_squadsLeft > 0 && { _strength >= 150 || _ground isEqualTo [] }) then {
     {
         _x params ["_obpos", "_name", "_pri"];
 
@@ -69,16 +93,18 @@ if (_strength >= 150 || _ground isEqualTo []) then {
         [_obpos, _ao, _pos, true, 300] spawn OT_fnc_NATOGroundForces;
         diag_log format ["Overthrow: NATO Sent ground forces by air from %1 %2", _name, str _obpos];
         _strength = _strength - 150;
+        _squadsLeft = _squadsLeft - 1;
 
-        if (_pri > 600 && _strength >= 500) then {
+        if (_pri > 600 && _strength >= 500 && _squadsLeft > 0) then {
             _ao = [_pos, _dir] call OT_fnc_getAO;
             [_obpos, _ao, _pos, true, 420] spawn OT_fnc_NATOGroundForces;
             _strength = _strength - 150;
+            _squadsLeft = _squadsLeft - 1;
             diag_log format ["Overthrow: NATO Sent extra ground forces by air from %1 %2", _name, str _obpos];
         };
         _count = _count + 1;
 
-        if (_strength <= 0 || _count isEqualTo 4) exitWith {};
+        if (_strength <= 0 || _count isEqualTo 4 || _squadsLeft <= 0) exitWith {};
     } forEach (_air);
 };
 sleep 2;
@@ -136,12 +162,13 @@ sleep 2;
 if (_popControl > 1000) then {
     {
         _x params ["_obpos", "_name"];
-        if (_strength >= 200) then {
+        if (_strength >= 200 && _squadsLeft > 0) then {
             private _dir = (_pos getDir _obpos);
             private _ao = [_pos, _dir] call OT_fnc_getAO;
             [_obpos, _ao, _pos, 300] spawn OT_fnc_NATOAPCInsertion;
             diag_log format ["Overthrow: NATO Sent APC reinforcements from %1", _name];
             _strength = _strength - 200;
+            _squadsLeft = _squadsLeft - 1;
         };
     } forEach (_ground);
 };
@@ -175,6 +202,7 @@ _pos call {
     };
 };
 
+private _unused = ((_strength / _available) max 0) min 1;
 diag_log format ["Overthrow: Attack start on %1", _pos];
 private _delay = 0;
 
@@ -257,8 +285,10 @@ if (_progress > 0) then {
     //Nato has won
     _params call _success;
 
-    //Recover resources
-    server setVariable ["NATOresources", round (_strength * 0.5), true];
+    //Half of what wasn't needed for the attack goes back into the reserves
+    isNil {
+        server setVariable ["NATOresources", round ((server getVariable ["NATOresources", 0]) + _paid * _unused * 0.5), true];
+    };
     {
         if (side _x isEqualTo blufor) then {
             if ((units _x) isNotEqualTo []) then {
@@ -290,11 +320,15 @@ if (_progress > 0) then {
             };
         };
     } forEach (vehicles);
-    //Nato gets pushed back
-    server setVariable ["NATOresourceGain", 0, true];
-    server setVariable ["NATOresources", -_strength, true];
 } else {
     _params call _fail;
+
+    //NATO gets pushed back. Replacing the losses costs half of the attack again, but it never runs into deep debt
+    isNil {
+        private _resources = server getVariable ["NATOresources", 0];
+        server setVariable ["NATOresources", round (_resources min ((_resources - _paid * (1 - _unused) * 0.5) max -500)), true];
+        server setVariable ["NATOresourceGain", 0, true];
+    };
 
     //The remaining attackers have nothing left to do, despawn them when nobody is near
     {

@@ -192,6 +192,12 @@ class Params {
         values[] = {50, 75, 100};
         default = 100;
     };
+    class ot_counterattacks {
+        title = "NATO Counter-Attacks (Tries to retake towns and bases you captured)";
+        texts[] = {"Off", "Rare", "Normal", "Often"};
+        values[] = {0, 50, 100, 200};
+        default = 100;
+    };
     class ot_operations {
         title = "Operations (Convoy ambush, prisoner rescue and sabotage)";
         texts[] = {"Off", "Only when players ask for one", "Also offered now and then"};

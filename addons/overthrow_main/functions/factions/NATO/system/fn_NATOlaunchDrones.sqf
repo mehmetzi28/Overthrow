@@ -2,54 +2,25 @@
     Author: ThomasAngel, ARMAZac
 
     Description:
-    NATO checks if it can try to capture an objective for itself
+    NATO bases without a drone send one to look at places of the resistance nearby
 
     Parameters:
         -
 
-    Usage: [] call OT_fnc_NATOcounterObjectives;
+    Usage: [] call OT_fnc_NATOlaunchDrones;
 
-    Returns: Boolean - was an objective counter-attacked
+    Returns: Nothing
 */
 
 if (isNil "OT_townsSortedByPopulation") then {
     OT_townsSortedByPopulation = [OT_allTowns, [], { server getVariable format ["population%1", _x] }, "DESCEND"] call BIS_fnc_sortBy;
 };
 
-private _countered = false;
-private _popControl = call OT_fnc_getControlledPopulation;
-private _lastAttack = time - (server getVariable ["NATOlastattack", 0]);
 private _abandoned = server getVariable ["NATOabandoned", []];
 private _resources = server getVariable ["NATOresources", 2000];
-private _lastCounter = server getVariable ["NATOlastcounter", ""];
 
 {
-    _x params [
-        "_pos",
-        "_name",
-        ["_pri", 1000, [0]] // Priority isn't defined for comms
-    ];
-
-    private _chance = 99;
-    if (_pri > 800) then { _chance = _chance - 1 };
-    if (_popControl > 1000) then { _chance = _chance - 1 };
-    if (_popControl > 2000) then { _chance = _chance - 1 };
-    if (_lastAttack > 1200 && { (_name != _lastCounter) } && { (_name in _abandoned) } && { (_resources > _pri) } && { (random 100) > _chance }) exitWith {
-        //Counter an objective
-        private _multiplier = _diff + 1;
-        if (_popControl > 1000) then { _multiplier = 2 };
-        if (_popControl > 2000) then { _multiplier = 4 };
-        if (_pri > 800) then { _multiplier = _multiplier + 2 };
-        if (_pri > _resources) then { _pri = _resources };
-        _resources = _resources - _pri;
-        [_name, _pri * _multiplier] spawn OT_fnc_NATOCounterObjective;
-        diag_log format ["Overthrow: Counter-attacking %1", _name];
-        server setVariable ["NATOlastcounter", _name, true];
-        server setVariable ["NATOattacking", _name, true];
-        server setVariable ["NATOattackstart", time, true];
-        server setVariable ["NATOlastattack", time, true];
-        _countered = true;
-    };
+    _x params ["_pos", "_name"];
 
     if !(_name in _abandoned) then {
         private _drone = spawner getVariable [format ["drone%1", _name], objNull];
@@ -135,5 +106,3 @@ private _lastCounter = server getVariable ["NATOlastcounter", ""];
 } forEach (OT_objectiveData + OT_NATOComms);
 
 server setVariable ["NATOresources", _resources];
-
-_countered;
