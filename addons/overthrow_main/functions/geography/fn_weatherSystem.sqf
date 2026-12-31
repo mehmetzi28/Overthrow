@@ -153,6 +153,7 @@ ot_weather_change_time = 350 + (random 600);
         120 setWindDir (85 + random 10);
 
         server setVariable ['temperature', (_weather select 5), true];
+        server setVariable ['forecast', ot_weather_change_forecast, true];
         ot_weather_change_time = time + (350 + (random 600));
     "
 ] call OT_fnc_addActionLoop;

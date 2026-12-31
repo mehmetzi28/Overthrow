@@ -43,7 +43,7 @@ if (_garrison == -1) then {
 private _mrkid = format ["%1-police", _town];
 createMarkerLocal [_mrkid, _pos];
 _mrkid setMarkerShapeLocal "ICON";
-_mrkid setMarkerTextLocal "2";
+_mrkid setMarkerTextLocal format ["%1", server getVariable [format ["police%1", _town], 2]];
 _mrkid setMarkerTypeLocal "o_installation";
 _mrkid setMarkerColorLocal "ColorGUER";
 _mrkid setMarkerAlpha 1;

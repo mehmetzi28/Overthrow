@@ -390,7 +390,7 @@ if (_canTute) then {
                     _talk pushBack "Anything for the resistance";
                     _code = {
                         params ["", "_gangid", "_gang"];
-                        private _town = player call OT_fnc_nearestTown;
+                        private _town = _gang select 2;
                         private _mrkid = format ["gang%1", _town];
                         createMarkerLocal [_mrkid, _gang select 4];
                         _mrkid setMarkerTypeLocal "ot_Camp";
@@ -417,7 +417,7 @@ if (_canTute) then {
                                         ["What if I gave you $50?", format ["Yeah, OK. I know of a gang called %1, I'll mark their camp on your map, maybe they'll have some jobs for you", _name]],
                                         {
                                             params ["", "_gangid", "_gang"];
-                                            private _town = player call OT_fnc_nearestTown;
+                                            private _town = _gang select 2;
                                             [-50] call OT_fnc_money;
                                             private _mrkid = format ["gang%1", _town];
                                             createMarkerLocal [_mrkid, _gang select 4];
@@ -623,7 +623,7 @@ if (_canBuyBoats) then {
                                 _driver globalChat "Alright, bye";
                             };
                             if (random 100 > 90) then {
-                                [player] spawn OT_fnc_NATOsearch;
+                                [player] remoteExec ["OT_fnc_NATOsearch", 2, false];
                             };
                             if (!alive _driver) exitWith {};
                             private _timeout = time + 800;

@@ -10,7 +10,7 @@ if (_town in (server getVariable ["NATOabandoned", []]) || OT_adminMode) then {
 private _cursel = lbCurSel 1500;
 lbClear 1500;
 private _done = [];
-private _SearchTerm = ctrlText 1700;
+private _SearchTerm = toLowerANSI (ctrlText 1700);
 {
     private _cls = _x;
     if (_SearchTerm in toLowerANSI _cls) then {

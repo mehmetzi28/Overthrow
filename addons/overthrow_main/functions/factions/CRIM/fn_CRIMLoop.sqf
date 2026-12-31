@@ -10,6 +10,12 @@ if (crim_counter >= 12) then {
         private _pos = server getVariable _x;
 
         private _gangs = OT_civilians getVariable [format ["gangs%1", _x], []];
+        // Forget gangs that joined the resistance, or this town never gets a new one
+        private _known = _gangs select { (OT_civilians getVariable [format ["gang%1", _x], []]) isNotEqualTo [] };
+        if (_known isNotEqualTo _gangs) then {
+            _gangs = _known;
+            OT_civilians setVariable [format ["gangs%1", _town], _gangs, true];
+        };
         if (_gangs isNotEqualTo []) then {
             private _gangid = _gangs select 0;
             private _gang = OT_civilians getVariable [format ["gang%1", _gangid], []];
@@ -82,7 +88,7 @@ if (crim_counter >= 12) then {
 
                 //Chance to reveal gang camp if support is high
 
-                if !(_gangid in _revealed) then {
+                if (!(_gangid in _revealed) && { !isNil { OT_civilians getVariable format ["gang%1", _gangid] } }) then {
                     private _support = [_town] call OT_fnc_support;
                     if ((random (300 + (_level * 50))) < _support) then {
                         format ["Citizens in %1 have notified us of gang nearby with %2 members (%3)", _town, _numingang + 1, _name] remoteExec ["OT_fnc_notifyMinor", 0, false];

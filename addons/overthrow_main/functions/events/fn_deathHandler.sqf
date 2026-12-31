@@ -182,13 +182,13 @@ call {
         };
 
         if (!isNil "_vehgarrison") then {
-            private _vg = server getVariable format ["vehgarrison%1", _vehgarrison];
+            private _vg = server getVariable [format ["vehgarrison%1", _vehgarrison], []];
             _vg deleteAt (_vg find (typeOf _me));
             server setVariable [format ["vehgarrison%1", _vehgarrison], _vg, false];
         };
 
         if (!isNil "_airgarrison") then {
-            private _vg = server getVariable format ["airgarrison%1", _airgarrison];
+            private _vg = server getVariable [format ["airgarrison%1", _airgarrison], []];
             _vg deleteAt (_vg find (typeOf _me));
             server setVariable [format ["airgarrison%1", _airgarrison], _vg, false];
         };

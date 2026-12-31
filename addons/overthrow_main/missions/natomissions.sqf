@@ -20,7 +20,7 @@ private _markerPos = _p2 select 0;
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description, _steps, "Whatever the convoy carries", "the convoy reaches its destination"],
+    [_title, _description, _steps, "Whatever the convoy carries", "the convoy reaches its destination, or can no longer leave"],
     _markerPos,
     {
         //No setup required
@@ -30,11 +30,15 @@ private _markerPos = _p2 select 0;
         //Fail check...
         //something is alive and made it to destination
         params ["_missiondef"];
-        _missiondef params ["_id", "", "", "_p2"];
+        _missiondef params ["_id", "", "_p1", "_p2"];
         private _group = spawner getVariable [format ["spawn%1", _id], nil];
         private _topos = _p2 select 0;
         private _failed = false;
-        if (!isNil "_group" && (units _group) isNotEqualTo []) then {
+        //The convoy never leaves if NATO loses the place it starts from
+        if (isNil "_group") exitWith {
+            (_p1 select 1) in (server getVariable ["NATOabandoned", []]);
+        };
+        if ((units _group) isNotEqualTo []) then {
             private _pos = getPos (leader _group);
             if ((_pos distance2D _topos) < 50) exitWith { _failed = true };
         };
@@ -47,6 +51,7 @@ private _markerPos = _p2 select 0;
         params ["_missiondef"];
         _missiondef params ["_id"];
         private _group = spawner getVariable [format ["spawn%1", _id], nil];
+        if (isNil "_group") exitWith { false }; //Hasn't left yet
         (units _group) isEqualTo [];
     },
     {

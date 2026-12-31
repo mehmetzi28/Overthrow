@@ -8,7 +8,7 @@ _loadout params ["_primary", "_secondary", "_tertiary", "_uniform", "_vest", "_b
 
 if (_primary isNotEqualTo []) then {
     private _pWpn = _primary select 0;
-    private _pItems = [_primary select 1, _primary select 2, _primary select 3];
+    private _pItems = [_primary select 1, _primary select 2, _primary select 3, _primary select 6];
     private _pAmmo = (_primary select 4) select 0;
 
     if ([_ammobox, _pWpn, 1] call CBA_fnc_removeWeaponCargo) then {
@@ -57,6 +57,11 @@ if (_tertiary isNotEqualTo []) then {
                 _unit addMagazine _tAmmo;
             };
         };
+        {
+            if ([_ammobox, _x, 1] call CBA_fnc_removeItemCargo) then {
+                _unit addHandgunItem _x;
+            };
+        } forEach ([_tertiary select 1, _tertiary select 2, _tertiary select 3] - [""]);
     };
 };
 

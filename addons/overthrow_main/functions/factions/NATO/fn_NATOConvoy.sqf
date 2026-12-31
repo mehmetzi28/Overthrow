@@ -10,7 +10,6 @@ private _topos = server getVariable _to;
 private _dir = (_frompos getDir _topos);
 
 private _group = createGroup blufor;
-spawner setVariable [format ["spawn%1", _missionid], _group, false];
 _group setFormation "COLUMN";
 private _track = objNull;
 
@@ -47,6 +46,8 @@ if ([_topos, _fromregion] call OT_fnc_regionIsConnected) then {
         } forEach (allCurators);
         sleep 0.3;
     } forEach (_vehtypes);
+    // Not before there is somebody in it, the convoy job counts an empty group as destroyed
+    spawner setVariable [format ["spawn%1", _missionid], _group, false];
 
     {
         private _pos = _convoypos findEmptyPosition [10, 100, OT_NATO_Vehicle_HVT];

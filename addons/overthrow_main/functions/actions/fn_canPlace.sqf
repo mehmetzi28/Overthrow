@@ -4,7 +4,7 @@ private _isbase = false;
 private _canplace = true;
 
 if (_typecls != "Base") then {
-    private _ob = player call OT_fnc_nearestLocation;
+    private _ob = _pos call OT_fnc_nearestLocation;
     if ((_ob select 1) isEqualTo "Business") then {
         private _obpos = (_ob select 2) select 0;
         private _obname = (_ob select 0);

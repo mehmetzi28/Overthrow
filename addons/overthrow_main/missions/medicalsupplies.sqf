@@ -53,7 +53,7 @@ private _reward = format ["+25 support and %1 in %2", _effect, _destinationName]
         {
             private _c = _x;
 
-            if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1) then {
+            if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1 && { !(_x isKindOf "CAManBase") }) then {
                 {
                     _x params ["_cls", "_amt"];
                     if (_cls == _itemcls && _amt >= _numitems) exitWith {
@@ -77,7 +77,7 @@ private _reward = format ["+25 support and %1 in %2", _effect, _destinationName]
             //Take the medical supplies
             {
                 private _c = _x;
-                if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1) then {
+                if ((_x call OT_fnc_hasOwner) && (speed _x) < 0.1 && { !(_x isKindOf "CAManBase") }) then {
                     {
                         _x params ["_cls", "_amt"];
                         if (_cls == _itemcls && _amt >= _numitems) exitWith {
