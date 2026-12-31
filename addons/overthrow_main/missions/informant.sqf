@@ -27,12 +27,17 @@ private _params = [_destination, _destinationName, _jobid];
 private _markerPos = _destination; //randomize the marker position a bit
 
 //Build a mission description and title
-private _description = format ["A defector from the resistance is hiding in %1 under NATO protection and giving them sensitive information. He needs to be silenced. <br/><br/>Reward: $%2", _destinationName, [OT_informantReward, 1, 0, true] call CBA_fnc_formatNumber];
+private _description = format ["A defector from the resistance is hiding in %1 under NATO protection and giving them sensitive information. He needs to be silenced.", _destinationName];
 private _title = format ["NATO informant in %1", _destinationName];
+private _steps = [
+    "Go to the house at the marker. There are up to 5 guards",
+    "Kill the informant. If NATO sees you within 15 m, he is warned and runs away"
+];
+private _reward = format ["$%1 for the killer", [OT_informantReward, 1, 0, true] call CBA_fnc_formatNumber];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //Spawn a dude and some protection
@@ -113,6 +118,7 @@ private _title = format ["NATO informant in %1", _destinationName];
 
         if (_alerted && !_alreadyAlerted) then {
             _civ enableAI "MOVE";
+            [_jobid, "The informant has been warned and is running away"] call OT_fnc_jobUpdate;
             format ["NATO Informant has been alerted."] remoteExec ["OT_fnc_notifyMinor", 0, false];
             private _wp = (group _civ) addWaypoint [[[[_destination, 500]]] call BIS_fnc_randomPos, 0];
             _wp setWaypointSpeed "FULL";

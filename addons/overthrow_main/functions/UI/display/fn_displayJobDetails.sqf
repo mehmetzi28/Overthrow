@@ -1,6 +1,7 @@
 params ["_ctrl", "_index"];
 
 disableSerialization;
+if (_index < 0) exitWith {};
 
 private _id = _ctrl lbData _index;
 private _job = [];
@@ -9,29 +10,17 @@ private _job = [];
     if (_jobid isEqualTo _id) exitWith { _job = _j };
 } forEach (spawner getVariable ["OT_activeJobs", []]);
 
+private _display = ctrlParent _ctrl;
+OT_jobDropping = "";
+(_display displayCtrl 1602) ctrlSetText "Give Up";
+
 if (_job isNotEqualTo []) then {
-    _job params ["_info", "_markerPos"];
-    _info params ["_title", "_desc"];
-    private _remains = spawner getVariable [format ["OT_jobRemain%1", _id], 0];
-    private _noexpire = spawner getVariable [format ["OT_jobNoExpire%1", _id], false];
-
-    private _remainTxt = "";
-    if !(_noexpire) then {
-        private _hrs = floor (_remains / 60);
-        private _mins = _remains - (_hrs * 60);
-        _remainTxt = format ["Expires in %1 hrs %2 mins", _hrs, _mins];
+    private _minutes = if (spawner getVariable [format ["OT_jobNoExpire%1", _id], false]) then {
+        0;
+    } else {
+        spawner getVariable [format ["OT_jobRemain%1", _id], 0];
     };
+    private _progress = spawner getVariable [format ["OT_jobProgress%1", _id], ""];
 
-    private _textctrl = (findDisplay 8000) displayCtrl 1100;
-
-    _textctrl ctrlSetStructuredText parseText format [
-        "
-    	<t align='center' size='1.1'>%1</t><br/><br/>
-        <t align='center' size='0.8'>%2</t><br/>
-    	<t align='center' size='0.8'>%3</t><br/>
-    ",
-        _title,
-        _remainTxt,
-        _desc
-    ];
+    (_display displayCtrl 1100) ctrlSetStructuredText parseText ([_id, _job, _minutes, _progress] call OT_fnc_jobBriefing);
 };

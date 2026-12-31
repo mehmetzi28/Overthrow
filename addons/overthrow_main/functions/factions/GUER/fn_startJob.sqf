@@ -1,5 +1,6 @@
 params ["_id", "_job", "_repeat", "_expires"];
 _job params ["_info", "_markerPos", "_setup", "_fail", "_success", "_end", "_jobparams"];
+private _given = count _jobparams;
 if !(_jobparams call _setup) exitWith {
     private _active = spawner getVariable ["OT_activeJobs", []];
     private _idx = -1;
@@ -15,6 +16,17 @@ if !(_jobparams call _setup) exitWith {
     _active = spawner getVariable ["OT_activeJobIds", []];
     _active deleteAt (_active find _id);
     spawner setVariable ["OT_activeJobIds", _active, true];
+    [_id] remoteExec ["OT_fnc_jobTrack", 0, false];
+    [_id] call OT_fnc_jobReset;
+};
+
+// What the setup spawned, so that the server can clean it up if this player leaves. Only what it
+// added to the parameters, the others can hold things that don't belong to the job
+private _things = (flatten (_jobparams select [_given, count _jobparams])) select {
+    (_x isEqualType objNull || { _x isEqualType grpNull }) && { !isNull _x };
+};
+if (_things isNotEqualTo []) then {
+    spawner setVariable [format ["OT_jobThings%1", _id], _things, true];
 };
 
 [
@@ -38,7 +50,12 @@ if !(_jobparams call _setup) exitWith {
                     (_this select 0) set [12, _date]; //updates _lastdate
                     if (_expires < 1) then { _remains = 1 };
                     private _wassuccess = false;
+                    private _dropped = false;
                     if (call {
+                        if (spawner getVariable [format ["OT_jobDrop%1", _id], false]) exitWith {
+                            _dropped = true;
+                            true;
+                        };
                         if (_remains <= 0) exitWith {
                             _wassuccess = false;
                             true;
@@ -73,14 +90,17 @@ if !(_jobparams call _setup) exitWith {
                         if (_wassuccess) then {
                             format ["Job completed: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyGood", 0, false];
                         } else {
-                            if (_remains > 0) then {
-                                format ["Job failed: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyBad", 0, false];
-                            } else {
-                                format ["Job expired: %1", (_job select 0) select 0] remoteExec ["OT_fnc_notifyBad", 0, false];
+                            private _what = call {
+                                if (_dropped) exitWith { "Job given up: %1" };
+                                if (_remains > 0) exitWith { "Job failed: %1" };
+                                "Job expired: %1";
                             };
+                            format [_what, (_job select 0) select 0] remoteExec ["OT_fnc_notifyBad", 0, false];
                         };
+                        [_id] remoteExec ["OT_fnc_jobTrack", 0, false];
+                        [_id] call OT_fnc_jobReset;
 
-                        if (_remains > 0) then {
+                        if (_remains > 0 && !_dropped) then {
                             if (_repeat < 1) then {
                                 private _completed = server getVariable ["OT_completedJobIds", []];
                                 _completed pushBack _id;

@@ -3,17 +3,21 @@ _jobparams params ["_town"];
 
 private _markerPos = server getVariable [_town, []];
 
-private _effect = "Stability in the town will drop 10%, Reward: $200, +5 Resistance Support";
-
 //Build a mission description and title
-private _description = format ["It's time to tell NATO what we think of them and get the public behind the resistance in %1. Do 5 tags in the town. Spraypaint can be purchased from General stores marked with a ($) icon and used on walls with the ACE self-interact key (Ctrl + Windows key by default)<br/><br/>%2", _town, _effect];
+private _description = format ["It's time to tell NATO what we think of them and get the public behind the resistance in %1.", _town];
 private _title = format ["Graffiti in %1", _town];
+private _steps = [
+    "Buy spray paint in a general store, they are marked with a ($) on the map",
+    format ["Spray 5 tags on walls in %1 with the ACE self-interact key (Ctrl + Windows key by default)", _town],
+    "Keep out of sight of NATO while you do it"
+];
+private _reward = format ["$200, +5 support. Every tag also lowers the stability of %1 by 2", _town];
 private _startValue = server getVariable [format ["tagsin%1", _town], 0];
-private _params = [_town, _startValue];
+private _params = [_town, _startValue, _jobid];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //No setup required for this mission
@@ -25,12 +29,14 @@ private _params = [_town, _startValue];
     },
     {
         //Success Check
-        params ["_town", "_startValue"];
+        params ["_town", "_startValue", "_jobid"];
+        private _done = (server getVariable [format ["tagsin%1", _town], 0]) - _startValue;
+        [_jobid, format ["%1 of 5 tags done", _done min 5]] call OT_fnc_jobUpdate;
 
-        (server getVariable [format ["tagsin%1", _town], 0]) >= _startValue + 5;
+        _done >= 5;
     },
     {
-        params ["_town", "_startValue", "_wassuccess"];
+        params ["_town", "", "", "_wassuccess"];
 
         //If mission was a success
         if (_wassuccess) then {

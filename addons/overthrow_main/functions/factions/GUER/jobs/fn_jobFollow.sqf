@@ -1,0 +1,19 @@
+/*
+    Description:
+    Gives the player a waypoint to a job, which moves along when the job has a next place to go to.
+
+    Parameters:
+        _id: STRING - ID of the job
+        _job: ARRAY - Job, see the files in the missions folder
+
+    Usage: [_id, _job] call OT_fnc_jobFollow;
+
+    Returns: Nothing
+*/
+
+params ["_id", "_job"];
+
+OT_missionMarker = nil;
+OT_trackedJob = _id;
+OT_trackedJobTitle = (_job select 0) select 0;
+[_id, [_id, _job] call OT_fnc_jobPos] call OT_fnc_jobTrack;

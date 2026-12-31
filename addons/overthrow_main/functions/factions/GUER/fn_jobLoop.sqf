@@ -1,6 +1,7 @@
 job_system_counter = job_system_counter + 1;
 if (job_system_counter >= 12) then {
     job_system_counter = 0;
+    [] call OT_fnc_jobRemoveOrphans;
     {
         _x params ["_name", ["_target", ""], "_condition", "", "", "_chance", "", "_requestable"];
         if (_name isEqualTo "Informant") then { _chance = _chance * OT_informantJobRate };

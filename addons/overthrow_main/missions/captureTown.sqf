@@ -7,15 +7,18 @@ private _params = [_destinationName, _faction];
 private _markerPos = server getVariable [_destinationName, []];
 private _factionName = server getVariable format ["factionname%1", _faction];
 
-private _effect = format ["The town will get a small boost in stability as %1 helps quell the populace.<br/><t size='0.9'>Reward: $2,500 resistance funds, +10 (%1)</t>", _factionName];
-
 //Build a mission description and title
-private _description = format ["%1 would prefer if %2 was controlled by the resistance. Drop stability in that town by killing Gendarmerie or doing other jobs until it reaches zero. <br/><br/>%3", _factionName, _destinationName, _effect];
+private _description = format ["%1 would prefer if %2 was controlled by the resistance.", _factionName, _destinationName];
 private _title = format ["Capture %1 for %2", _destinationName, _factionName];
+private _steps = [
+    format ["Lower the stability of %1 to zero. Killing Gendarmerie there, graffiti and other jobs all help", _destinationName],
+    "Win the battle for the town once NATO sends its troops"
+];
+private _reward = format ["$2,500 resistance funds, +10 standing with %1, +10 stability in the town", _factionName];
 
 //The data below is what is returned to the gun dealer/faction rep, _markerPos is where to put the mission marker, the code in {} brackets is the actual mission code, only run if the player accepts
 [
-    [_title, _description],
+    [_title, _description, _steps, _reward],
     _markerPos,
     {
         //No setup required for this mission

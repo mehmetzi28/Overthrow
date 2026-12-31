@@ -10,6 +10,5 @@ private _job = [];
 } forEach (spawner getVariable ["OT_activeJobs", []]);
 
 if (_job isNotEqualTo []) then {
-    _job params ["_info", "_markerPos"];
-    [player, _markerPos, _info select 0] call OT_fnc_givePlayerWaypoint;
+    [_id, _job] call OT_fnc_jobFollow;
 };
