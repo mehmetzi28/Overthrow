@@ -24,6 +24,9 @@ if (isNil "_close") then {
     } forEach (OT_airportData call BIS_fnc_arrayShuffle);
 };
 
+// NATO has no base left that they could come from
+if (isNil "_close") exitWith {};
+
 private _group = [_close, blufor, OT_NATO_Group_Engineers] call BIS_fnc_spawnGroup;
 
 sleep 0.5;

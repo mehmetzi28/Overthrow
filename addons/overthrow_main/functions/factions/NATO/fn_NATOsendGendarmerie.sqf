@@ -89,6 +89,12 @@ if (!isNil "_close") then {
     sleep 1;
 
     _group call OT_fnc_initGendarmPatrol;
+
+    // They leave together with the rest of the garrison
+    private _spawnid = spawner getVariable [format ["spawnid%1", _town], ""];
+    if (_spawnid isNotEqualTo "") then {
+        spawner setVariable [_spawnid, (spawner getVariable [_spawnid, []]) + _groups, false];
+    };
 };
 
 _groups;

@@ -198,6 +198,7 @@ if (_tgroup isEqualType grpNull) then {
         params ["_veh", "_tgroup", "_frompos", "_byair"];
         private _done = false;
         private _stillfor = 0;
+        private _moved = false;
         private _lastpos = getPos _veh;
         while {
             sleep 10;
@@ -213,12 +214,15 @@ if (_tgroup isEqualType grpNull) then {
             };
             if (_veh distance _lastpos < 0.5) then {
                 _stillfor = _stillfor + 10;
-                if (_stillfor > 60) then {
+                // Not a helicopter that hovers, or a vehicle that has come back and waits to be removed
+                if (_stillfor > 60 && { ((getPos _veh) select 2) < 2 } && { !_moved || { (_veh distance2D _frompos) > 200 } }) then {
                     //what are you doing? gtfo
                     _eject = true;
                 };
             } else {
                 _stillfor = 0;
+                _moved = true;
+                _lastpos = getPos _veh;
             };
             if (_eject) exitWith {
                 while { (waypoints _tgroup) isNotEqualTo [] } do {
@@ -232,9 +236,11 @@ if (_tgroup isEqualType grpNull) then {
                 _done = true;
                 waitUntil {
                     sleep 2;
-                    (crew _veh) isEqualTo [];
+                    // The dead stay in their seats
+                    (crew _veh) findIf { alive _x } isEqualTo -1;
                 };
                 [_veh] call OT_fnc_cleanup;
+                [_tgroup] call OT_fnc_cleanup;
             };
             if (_byair && (_veh getVariable ["OT_deployedTroops", false])) exitWith {
                 [_veh, _frompos] spawn OT_fnc_landAndCleanupHelicopter;

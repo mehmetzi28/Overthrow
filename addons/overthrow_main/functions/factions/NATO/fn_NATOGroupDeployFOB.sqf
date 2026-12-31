@@ -2,7 +2,7 @@ private _leader = _this;
 
 private _group = group _leader;
 private _targetPos = _leader getVariable ["OT_targetPos", objNull];
-private _veh = vehicle _leader;
+private _veh = objectParent _leader; // Null if they came by parachute
 
 private _near = false;
 

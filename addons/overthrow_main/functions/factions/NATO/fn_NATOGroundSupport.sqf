@@ -37,7 +37,8 @@ while { _count < _num } do {
         _x addCuratorEditableObjects [[_veh]];
     } forEach (allCurators);
 
-    _attackpos = _attackpos findEmptyPosition [50, 200, _vehtype];
+    private _free = _attackpos findEmptyPosition [50, 200, _vehtype];
+    if (_free isNotEqualTo []) then { _attackpos = _free };
     private _roads = _attackpos nearRoads 150;
     if (_roads isNotEqualTo []) then {
         _attackpos = ASLToAGL (getPosASL (selectRandom _roads));

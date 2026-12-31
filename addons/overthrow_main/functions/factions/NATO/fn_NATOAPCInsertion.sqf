@@ -95,6 +95,7 @@ if (_tgroup isEqualType grpNull) then {
         params ["_veh", "_tgroup", "_frompos"];
         private _done = false;
         private _stillfor = 0;
+        private _moved = false;
         private _lastpos = getPos _veh;
         while {
             sleep 10;
@@ -110,12 +111,15 @@ if (_tgroup isEqualType grpNull) then {
             };
             if (_veh distance _lastpos < 0.5) then {
                 _stillfor = _stillfor + 10;
-                if (_stillfor > 60) then {
+                // Not when it has come back and waits to be removed
+                if (_stillfor > 60 && { !_moved || { (_veh distance2D _frompos) > 200 } }) then {
                     //what are you doing? gtfo
                     _eject = true;
                 };
             } else {
                 _stillfor = 0;
+                _moved = true;
+                _lastpos = getPos _veh;
             };
             if (_eject) then {
                 while { (waypoints _tgroup) isNotEqualTo [] } do {

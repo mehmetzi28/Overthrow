@@ -22,6 +22,9 @@ while {
         spawner setVariable [format ["drone%1", _obname], objNull, false];
     };
 
+    // NATO empties this list when it reads it
+    _targets = _drone getVariable ["OT_seenTargets", []];
+
     {
         if (alive _x) then {
             // The drone will sometimes miss targets
