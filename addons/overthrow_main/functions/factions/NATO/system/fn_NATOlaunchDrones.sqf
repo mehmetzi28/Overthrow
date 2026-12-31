@@ -102,7 +102,7 @@ private _resources = server getVariable ["NATOresources", 2000];
             };
         };
     };
-    if (_resources <= 0) exitWith { _resources = 0 };
+    if (_resources <= 10) exitWith {}; // Can be below zero after a lost battle
 } forEach (OT_objectiveData + OT_NATOComms);
 
 server setVariable ["NATOresources", _resources];

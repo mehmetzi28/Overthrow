@@ -17,6 +17,7 @@ if (isNil "OT_townsSortedByPopulation") then {
 };
 
 private _countered = false;
+private _lost = "";
 private _resources = server getVariable ["NATOresources", 2000];
 private _abandoned = server getVariable ["NATOabandoned", []];
 private _diff = server getVariable ["OT_difficulty", 1];
@@ -101,6 +102,7 @@ private _popControl = call OT_fnc_getControlledPopulation;
     // Abandon Town with <100 population if it has dropped to 0 stability
     if (_population < 100 && { (_stability isEqualTo 0) }) then {
         _abandoned pushBack _town;
+        _lost = _town;
         server setVariable [format ["garrison%1", _town], 0, true];
         format ["NATO has abandoned %1", _town] remoteExec ["OT_fnc_notifyGood", 0, false];
         _countered = true;
@@ -111,5 +113,8 @@ private _popControl = call OT_fnc_getControlledPopulation;
 
 [server, "NATOabandoned", _abandoned] call OT_fnc_publishIfChanged;
 server setVariable ["NATOresources", _resources];
+
+// Shows on the map who holds the town now
+if (_lost isNotEqualTo "") then { [_lost, 0] call OT_fnc_stability };
 
 _countered;
