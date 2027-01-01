@@ -6,13 +6,17 @@ private _groups = [];
 private _numCiv = server getVariable [format ["%1employ", _name], 0];
 if (_numCiv isEqualTo 0) exitWith { [] };
 
-private _group = createGroup independent;
+// Civilians, so that NATO doesn't shoot them and they don't count as soldiers in battles nearby
+private _group = createGroup civilian;
 _group setBehaviour "SAFE";
 _groups pushBack _group;
+// Somebody who is hired while this is running joins the same group
+spawner setVariable [format ["employees%1", _name], _group, false];
 
 while { _count < _numCiv } do {
-    _pos = [[[_pos, 50]]] call BIS_fnc_randomPos;
-    private _civ = _group createUnit [OT_civType_worker, _pos, [], 0, "NONE"];
+    private _start = [[[_pos, 50]]] call BIS_fnc_randomPos;
+    private _civ = _group createUnit [OT_civType_worker, _start, [], 0, "NONE"];
+    _civ setVariable ["shopcheck", true, true]; // The cleanup of crowded towns leaves them alone
     _civ setBehaviour "SAFE";
     private _identity = call OT_fnc_randomLocalIdentity;
     _identity set [1, ""]; // Retain original worker clothes
@@ -21,7 +25,6 @@ while { _count < _numCiv } do {
     _count = _count + 1;
     sleep 0.3;
 };
-spawner setVariable [format ["employees%1", _name], _group, false];
 
 private _dest = _pos getPos [random 100, random 360];
 private _bdg = [_pos, ["Building"]] call OT_fnc_getRandomBuilding;

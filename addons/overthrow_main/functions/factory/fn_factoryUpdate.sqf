@@ -90,6 +90,10 @@ private _problem = "";
 if (!(_current isKindOf "Bag_Base") && _current isKindOf "AllVehicles") then {
     private _name = _current call OT_fnc_vehicleGetName;
     private _pos = OT_factoryVehicleSpawn findEmptyPosition [5, 100, _current];
+    // There is rarely room for a boat on land, a spot that fits a truck will do
+    if (_pos isEqualTo [] && { _current isKindOf "Ship" }) then {
+        _pos = OT_factoryVehicleSpawn findEmptyPosition [5, 100, "B_Truck_01_transport_F"];
+    };
     if (_pos isEqualTo []) exitWith {
         _problem = format ["Factory has no room to produce %1, please clear the road", _name];
     };
@@ -118,6 +122,15 @@ if (!(_current isKindOf "Bag_Base") && _current isKindOf "AllVehicles") then {
         _container addMagazineCargoGlobal [_current, _batch];
     };
     _container addItemCargoGlobal [_current, _batch];
+};
+
+// Something that has no room and was removed from the queue would block the factory forever
+if (_problem isNotEqualTo "" && { _next isNotEqualTo _current }) exitWith {
+    [_money] call OT_fnc_resistanceFunds;
+    format ["Factory has given up on %1, the money was returned", _current call OT_fnc_getClassDisplayName] remoteExec ["OT_fnc_notifyMinor", 0, false];
+    [""] call OT_fnc_factoryProblem;
+    server setVariable ["GEURproducing", "", true];
+    server setVariable ["GEURproducetime", 0, true];
 };
 
 [_problem] call OT_fnc_factoryProblem;

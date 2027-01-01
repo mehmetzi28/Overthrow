@@ -8,7 +8,9 @@
     Returns: Nothing
 */
 
-private _wages = (server getVariable ["Factoryemploy", 2]) * ([] call OT_fnc_factoryWage);
+private _wage = [] call OT_fnc_factoryWage;
+server setVariable ["factoryWage", _wage, true];
+private _wages = (server getVariable ["Factoryemploy", 2]) * _wage;
 private _paid = ([] call OT_fnc_resistanceFunds) >= _wages;
 if (_paid && _wages > 0) then {
     [-_wages] call OT_fnc_resistanceFunds;
