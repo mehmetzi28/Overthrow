@@ -1,6 +1,7 @@
 /*
     Description:
-    Gives the player a waypoint to a job, which moves along when the job has a next place to go to.
+    Tracks a job: it gets a marker on the map and a waypoint, which move along when the job has a next
+    place to go to. A player tracks one job at a time, the other ones are not on the map.
 
     Parameters:
         _id: STRING - ID of the job

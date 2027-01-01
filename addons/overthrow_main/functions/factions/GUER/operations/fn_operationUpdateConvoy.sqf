@@ -48,10 +48,14 @@ if (time >= (_op get "nextReport")) then {
         _marker = createMarker [format ["%1-convoy", _op get "id"], _pos];
         _marker setMarkerTypeLocal "mil_dot";
         _marker setMarkerColorLocal "ColorRed";
+        _marker setMarkerAlphaLocal 0;
         _marker setMarkerText "Convoy last seen";
         _op set ["reportMarker", _marker];
         (_op get "markers") pushBack _marker;
+        spawner setVariable [format ["OT_jobMarkers%1", _op get "id"], _op get "markers", true];
     } else {
+        // This sends the whole marker, and the host may have it visible
+        _marker setMarkerAlphaLocal 0;
         _marker setMarkerPos _pos;
     };
 };

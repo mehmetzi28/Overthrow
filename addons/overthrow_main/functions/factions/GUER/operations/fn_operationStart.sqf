@@ -58,6 +58,8 @@ OT_operations set [_id, _op];
     _marker setMarkerShapeLocal "ICON";
     _marker setMarkerTypeLocal _icon;
     _marker setMarkerColorLocal _color;
+    // Only shown to players who track it, see OT_fnc_mapHandler
+    _marker setMarkerAlphaLocal 0;
     _marker setMarkerText _text;
     (_op get "markers") pushBack _marker;
 } forEach (_op get "icons");
@@ -70,15 +72,18 @@ if (_type isEqualTo "convoy") then {
     createMarkerLocal [_marker, _pos];
     _marker setMarkerShapeLocal "POLYLINE";
     _marker setMarkerColorLocal "ColorOrange";
+    _marker setMarkerAlphaLocal 0;
     _marker setMarkerPolyline _line;
     (_op get "markers") pushBack _marker;
 };
+
+spawner setVariable [format ["OT_jobMarkers%1", _id], _op get "markers", true];
 
 // A convoy has its own schedule. The others end after 8 hours in the game
 private _expires = [8, 0] select (_type isEqualTo "convoy");
 [_id, [_type, "", {}, OT_fnc_operationJob, 1, 0, _expires], []] call OT_fnc_assignJob;
 OT_operationSearching = false;
 
-format ["New operation: %1. It is marked on the map and listed in your jobs", _op get "title"] remoteExec ["OT_fnc_notifyGood", 0, false];
+format ["New operation: %1. Track it in your jobs to see it on the map", _op get "title"] remoteExec ["OT_fnc_notifyGood", 0, false];
 diag_log format ["Overthrow: Operation %1 (%2) at %3", _id, _type, _pos];
 "";

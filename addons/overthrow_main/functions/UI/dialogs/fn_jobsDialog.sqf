@@ -25,7 +25,8 @@ _jobs sort true;
     _x params ["_distance", "_title", "_id"];
 
     private _where = ["", format ["  (%1)", [_distance] call OT_fnc_jobDistanceText]] select (_distance < 1e9);
-    private _idx = _list lbAdd (_title + _where);
+    private _isTracked = _id isEqualTo (missionNamespace getVariable ["OT_trackedJob", ""]);
+    private _idx = _list lbAdd (_title + _where + (["", "  [Tracked]"] select _isTracked));
     _list lbSetData [_idx, _id];
 
     // Running out

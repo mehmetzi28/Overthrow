@@ -17,7 +17,7 @@ private _fnc_request = {
 };
 
 [
-    "<t align='center' size='1.4'>Operations</t><br/><br/><t align='center' size='0.8'>Each one takes place within a few kilometers and is marked on the map. Up to two can run at the same time.</t>",
+    "<t align='center' size='1.4'>Operations</t><br/><br/><t align='center' size='0.8'>Each one takes place within a few kilometers and is marked on the map while you track it. Up to two can run at the same time.</t>",
     ["Ambush a supply convoy", _fnc_request, ["convoy"]],
     ["Rescue prisoners", _fnc_request, ["rescue"]],
     ["Sabotage NATO equipment", _fnc_request, ["sabotage"]],

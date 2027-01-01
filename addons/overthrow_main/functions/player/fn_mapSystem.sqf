@@ -105,6 +105,7 @@ OT_mapcache_vehicles = [];
 OT_mapcache_radar = [];
 OT_mapcache_bodies = [];
 OT_mapcache_jobs = [];
+OT_mapcache_shownMarkers = [];
 //3 second Cache
 [
     {
@@ -203,6 +204,7 @@ OT_mapcache_jobs = [];
             private _pos = [_id, _job] call OT_fnc_jobPos;
             if (_pos isNotEqualTo [] && { (_id find "operation-") isNotEqualTo 0 }) then {
                 OT_mapcache_jobs pushBack [
+                    _id,
                     _pos,
                     (_job select 0) select 0,
                     spawner getVariable [format ["OT_jobRadius%1", _id], 0]
