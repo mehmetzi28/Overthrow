@@ -11,4 +11,5 @@ private _job = [];
 
 if (_job isNotEqualTo []) then {
     [_id, _job] call OT_fnc_jobFollow;
+    format ["Tracking: %1", (_job select 0) select 0] call OT_fnc_notifyMinor;
 };

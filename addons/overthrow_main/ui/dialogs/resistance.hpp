@@ -301,7 +301,8 @@ class OT_dialog_jobs {
         };
         class RscButton_1600: RscOverthrowButton {
             idc = 1600;
-            text = "Set Waypoint"; //--- ToDo: Localize;
+            text = "Track"; //--- ToDo: Localize;
+            tooltip = "Show this job on the map and get a waypoint to it. Only one job at a time";
             x = "0.840312 * safeZoneW + safeZoneX";
             y = "0.676 * safeZoneH + safeZoneY";
             w = "0.0515625 * safeZoneW";
@@ -311,7 +312,8 @@ class OT_dialog_jobs {
         };
         class RscButton_1601: RscOverthrowButton {
             idc = 1601;
-            text = "Clear Waypoint"; //--- ToDo: Localize;
+            text = "Stop Tracking"; //--- ToDo: Localize;
+            tooltip = "Remove the tracked job from the map. It stays in this list";
             x = "0.778437 * safeZoneW + safeZoneX";
             y = "0.676 * safeZoneH + safeZoneY";
             w = "0.0567187 * safeZoneW";

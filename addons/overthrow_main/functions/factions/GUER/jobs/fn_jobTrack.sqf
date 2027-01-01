@@ -23,10 +23,8 @@ if (_pos isEqualTo []) exitWith {
     };
 };
 
-// Nor should a job take away a waypoint that the player has picked since
-if (!isNil "OT_missionMarker" && { OT_missionMarker isNotEqualTo (missionNamespace getVariable ["OT_trackedJobPos", []]) }) exitWith {
-    OT_trackedJob = "";
-};
+// Nor should a job take away a waypoint that the player has picked since. It stays on the map
+if (!isNil "OT_missionMarker" && { OT_missionMarker isNotEqualTo (missionNamespace getVariable ["OT_trackedJobPos", []]) }) exitWith {};
 
 private _title = missionNamespace getVariable ["OT_trackedJobTitle", ""];
 OT_trackedJobPos = _pos;

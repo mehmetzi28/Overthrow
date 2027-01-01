@@ -12,7 +12,7 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * Buy several items at once, and sell your vehicles to car and boat dealers
 * Optional town markets, where prices react to what players buy and sell
 * Operations: ambush a supply convoy, rescue prisoners or sabotage NATO equipment, close to where you are
-* Clearer jobs: every job says what to do, where, for how much and by when, shows its progress and marks the next place on the map
+* Clearer jobs: every job says what to do, where, for how much and by when, shows its progress and marks the next place on the map while you track it
 * New jobs: find a lost shipment, bring back a stolen car, clear old mines or plant a listening device at a NATO base
 * A bigger factory: hire workers to build faster, upgrade it through three levels up to tanks and attack aircraft, and have your businesses deliver wood, steel and plastic to it
 * New businesses that make plastic on every map, and steel on Livonia and Malden

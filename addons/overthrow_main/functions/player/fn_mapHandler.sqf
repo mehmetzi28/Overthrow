@@ -187,9 +187,26 @@ if (OT_showEnemyGroups) then {
     } forEach OT_mapcache_enemies;
 };
 
-//Draw jobs, their names only when zoomed in a bit
+//Only the job that this player tracks is on the map
+private _tracked = missionNamespace getVariable ["OT_trackedJob", ""];
+
+//Operations have real markers. They are invisible for everyone until they are made visible here
+private _markers = [];
+if (_tracked isNotEqualTo "") then {
+    _markers = spawner getVariable [format ["OT_jobMarkers%1", _tracked], []];
+};
 {
-    _x params ["_pos", "_title", "_radius"];
+    if !(_x in _markers) then { _x setMarkerAlphaLocal 0 };
+} forEach OT_mapcache_shownMarkers;
+{
+    if (markerAlpha _x < 1) then { _x setMarkerAlphaLocal 1 };
+} forEach _markers;
+OT_mapcache_shownMarkers = +_markers;
+
+//Draw the job, its name only when zoomed in a bit
+{
+    _x params ["_id", "_pos", "_title", "_radius"];
+    if (_id isNotEqualTo _tracked) then { continue };
     if (_radius > 0) then {
         _mapCtrl drawEllipse [
             _pos,
