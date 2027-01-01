@@ -184,6 +184,11 @@ if ((date select 3) != _lasthr) then {
             };
         };
     } forEach (server getVariable ["GEURowned", []]);
+
+    if ("Factory" in (server getVariable ["GEURowned", []])) then {
+        [] call OT_fnc_factoryWages;
+        [] call OT_fnc_factorySupply;
+    };
 };
 
 if ((date select 4) != _lastmin) then {
@@ -249,182 +254,7 @@ if ((date select 4) != _lastmin) then {
         server setVariable ["reschems", _chems + 1, true];
     };
 
-    if ("Factory" in (server getVariable ["GEURowned", []])) then {
-        private _currentCls = server getVariable ["GEURproducing", ""];
-        if (_currentCls != "") then {
-            private _queue = server getVariable ["factoryQueue", []];
-            private _changed = false;
-            if (_queue isNotEqualTo []) then {
-                private _item = _queue select 0;
-                if ((_item select 0) != _currentCls) then {
-                    server setVariable ["GEURproducetime", 0, true];
-                    server setVariable ["GEURproducing", "", true];
-                    _changed = true;
-                };
-            };
-            if (_changed) exitWith {
-                _queue = server getVariable ["factoryQueue", []];
-                if (_queue isNotEqualTo []) then {
-                    private _item = _queue select 0;
-                    server setVariable ["GEURproducing", _item select 0, true];
-                };
-            };
-
-            private _cost = cost getVariable [_currentCls, []];
-            if (_cost isNotEqualTo []) then {
-                _cost params ["_base", "_wood", "_steel", "_plastic"];
-                if (isNil "_plastic") then {
-                    _plastic = 0;
-                };
-                private _b = 1;
-                if (_base > 240) then {
-                    _b = 10;
-                };
-                if (_base > 10000) then {
-                    _b = 20;
-                };
-                if (_base > 20000) then {
-                    _b = 30;
-                };
-                if (_base > 50000) then {
-                    _b = 60;
-                };
-                private _timetoproduce = _b + (round (_wood + 1)) + (round (_steel * 0.2)) + (round (_plastic * 5));
-                if (_timetoproduce > 120) then { _timetoproduce = 120 };
-                if (_timetoproduce < 5) then { _timetoproduce = 5 };
-                private _timespent = server getVariable ["GEURproducetime", 0];
-
-                private _numtoproduce = 1;
-                if (_wood < 1 && _wood > 0) then {
-                    _numtoproduce = round (1 / _wood);
-                };
-                if (_steel < 1 && _steel > 0) then {
-                    _numtoproduce = round (1 / _steel);
-                };
-                if (_plastic < 1 && _plastic > 0) then {
-                    _numtoproduce = round (1 / _plastic);
-                };
-                private _costtoproduce = round ((_base * _numtoproduce) * 0.6);
-
-                if (_timespent isEqualTo 0) then {
-                    private _veh = OT_factoryPos nearestObject OT_item_CargoContainer;
-                    if (_veh isEqualTo objNull) then {
-                        private _p = OT_factoryPos findEmptyPosition [5, 100, OT_item_CargoContainer];
-                        if (_p isNotEqualTo []) then {
-                            _veh = OT_item_CargoContainer createVehicle _p;
-                            [_veh, (server getVariable ["generals", []]) select 0] call OT_fnc_setOwner;
-                            clearWeaponCargoGlobal _veh;
-                            clearMagazineCargoGlobal _veh;
-                            clearBackpackCargoGlobal _veh;
-                            clearItemCargoGlobal _veh;
-                        } else {
-                            format ["Factory has no room to place container, please clear marker area"] remoteExec ["OT_fnc_notifyMinor", 0, false];
-                            spawner setVariable ["GEURproduceerror", "Factory has no room to place container, please clear marker area", true];
-                        };
-                    };
-                    private _dowood = ["OT_wood", _wood, OT_factoryPos] call OT_fnc_hasFromCargoContainers;
-                    private _dosteel = ["OT_steel", _steel, OT_factoryPos] call OT_fnc_hasFromCargoContainers;
-                    private _doplastic = ["OT_plastic", _plastic, OT_factoryPos] call OT_fnc_hasFromCargoContainers;
-                    private _domoney = ([] call OT_fnc_resistanceFunds >= _costtoproduce);
-                    if (_dowood && _dosteel && _doplastic && _domoney) then {
-                        ["OT_wood", _wood, OT_factoryPos] call OT_fnc_takeFromCargoContainers;
-                        ["OT_steel", _steel, OT_factoryPos] call OT_fnc_takeFromCargoContainers;
-                        ["OT_plastic", _plastic, OT_factoryPos] call OT_fnc_takeFromCargoContainers;
-                        [-_costtoproduce] call OT_fnc_resistanceFunds;
-                        _timespent = _timespent + OT_factoryProductionMulti;
-                    } else {
-                        private _need = "";
-                        if !(_dowood) then { _need = _need + format ["%1 x wood ", _wood] };
-                        if !(_dosteel) then { _need = _need + format ["%1 x steel ", _steel] };
-                        if !(_doplastic) then { _need = _need + format ["%1 x plastic ", _plastic] };
-                        if !(_domoney) then { _need = _need + format ["$%1 resistance funds", _costtoproduce] };
-                        format ["Factory has insufficient resources to produce item (need: %1)", _need] remoteExec ["OT_fnc_notifyMinor", 0, false];
-                        spawner setVariable ["GEURproduceerror", format ["Factory has insufficient resources to produce item (need: %1)", _need], true];
-                    };
-                } else {
-                    _timespent = _timespent + OT_factoryProductionMulti;
-                };
-                if (_timespent >= _timetoproduce) then {
-                    _timespent = 0;
-
-                    private _produced = true;
-
-                    if (!(_currentCls isKindOf "Bag_Base") && _currentCls isKindOf "AllVehicles") then {
-                        private _p = OT_factoryVehicleSpawn findEmptyPosition [5, 100, _currentCls];
-                        if (_p isNotEqualTo []) then {
-                            private _veh = _currentCls createVehicle _p;
-                            //[_veh,(server getVariable ["generals",[]]) select 0] call OT_fnc_setOwner;
-                            _veh setVariable ["OT_forceSaveUnowned", true, true]; // Save this vehicle even if it is unowned (we know somebody must have requested it at the factory, so they'll come back and claim it... eventually)
-                            clearWeaponCargoGlobal _veh;
-                            clearMagazineCargoGlobal _veh;
-                            clearBackpackCargoGlobal _veh;
-                            clearItemCargoGlobal _veh;
-                            _veh setDir OT_factoryVehicleDir;
-                            format ["Factory has produced %1 x %2", _numtoproduce, _currentCls call OT_fnc_vehicleGetName] remoteExec ["OT_fnc_notifyMinor", 0, false];
-                        } else {
-                            format ["Factory has no room to produce %1, please clear the road", _currentCls call OT_fnc_vehicleGetName] remoteExec ["OT_fnc_notifyMinor", 0, false];
-                            // Already paid for, so keep it queued and try again next time
-                            _timespent = _timetoproduce;
-                            _produced = false;
-                        };
-                    } else {
-                        private _veh = OT_factoryPos nearestObject OT_item_CargoContainer;
-                        if (_veh isEqualTo objNull) then {
-                            private _p = OT_factoryPos findEmptyPosition [5, 100, OT_item_CargoContainer];
-                            _veh = OT_item_CargoContainer createVehicle _p;
-                            [_veh, (server getVariable ["generals", []]) select 0] call OT_fnc_setOwner;
-                            clearWeaponCargoGlobal _veh;
-                            clearMagazineCargoGlobal _veh;
-                            clearBackpackCargoGlobal _veh;
-                            clearItemCargoGlobal _veh;
-                        };
-                        [_veh, _currentCls, _numtoproduce] call {
-                            params ["_veh", "_currentCls", "_numtoproduce"];
-                            if (_currentCls isKindOf "Bag_Base") exitWith {
-                                _currentCls = _currentCls call BIS_fnc_basicBackpack;
-                                _veh addBackpackCargoGlobal [_currentCls, _numtoproduce];
-                            };
-                            if (_currentCls isKindOf ["Rifle", configFile >> "CfgWeapons"]) exitWith {
-                                _veh addWeaponCargoGlobal [_currentCls, _numtoproduce];
-                            };
-                            if (_currentCls isKindOf ["Launcher", configFile >> "CfgWeapons"]) exitWith {
-                                _veh addWeaponCargoGlobal [_currentCls, _numtoproduce];
-                            };
-                            if (_currentCls isKindOf ["Pistol", configFile >> "CfgWeapons"]) exitWith {
-                                _veh addWeaponCargoGlobal [_currentCls, _numtoproduce];
-                            };
-                            if (_currentCls isKindOf ["Default", configFile >> "CfgMagazines"]) exitWith {
-                                _veh addMagazineCargoGlobal [_currentCls, _numtoproduce];
-                            };
-                            _veh addItemCargoGlobal [_currentCls, _numtoproduce];
-                        };
-                    };
-
-                    if (_produced) then {
-                        _queue = server getVariable ["factoryQueue", []];
-                        if (_queue isNotEqualTo []) then {
-                            private _item = _queue select 0;
-                            if (_item select 1 > 1) then {
-                                _item set [1, (_item select 1) - 1];
-                            } else {
-                                _queue deleteAt 0;
-                            };
-                            server setVariable ["factoryQueue", _queue, true];
-                        };
-
-                        server setVariable ["GEURproducing", "", true];
-                    };
-                };
-                server setVariable ["GEURproducetime", _timespent, true];
-            };
-        } else {
-            private _queue = server getVariable ["factoryQueue", []];
-            if (_queue isNotEqualTo []) then {
-                private _item = _queue select 0;
-                server setVariable ["GEURproducing", _item select 0, true];
-            };
-        };
-    };
+    [] call OT_fnc_factoryUpdate;
 
     {
         _x params ["_owner", "_name", "_unit", "_rank"];

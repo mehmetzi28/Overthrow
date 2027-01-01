@@ -179,7 +179,11 @@ OT_allEconomic = [];
     cost setVariable [_name, _x, true];
 } forEach (OT_economicData);
 
-//Factory Marker
+//Factory
+server setVariable ["Factory", OT_factoryPos, true];
+if ("Factory" in (server getVariable ["GEURowned", []])) then {
+    [[] call OT_fnc_factoryLevel] call OT_fnc_factoryProps;
+};
 private _mrk = createMarkerLocal ["Factory", OT_factoryPos];
 _mrk setMarkerShapeLocal "ICON";
 _mrk setMarkerTypeLocal "ot_Factory";

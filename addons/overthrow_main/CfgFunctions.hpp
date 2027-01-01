@@ -407,10 +407,33 @@ class CfgFunctions {
         };
 
         /*
+         * The factory. Its screen is in UI, the queue buttons are in Actions
+         */
+        class Factory {
+            file = "\overthrow_main\functions\factory";
+            class factoryContainer {};
+            class factoryItemLevel {};
+            class factoryLevel {};
+            class factoryProblem {};
+            class factoryProps {};
+            class factoryRecipe {};
+            class factorySpeed {};
+            class factorySupply {};
+            class factoryToggleSupply {};
+            class factoryUpdate {};
+            class factoryUpgrade {};
+            class factoryUpgradeCost {};
+            class factoryWage {};
+            class factoryWages {};
+            class factoryWorkers {};
+        };
+
+        /*
          * Inventory transfer and manegement
          */
         class Inventory {
             file = "\overthrow_main\functions\inventory";
+            class countInCargoContainers {};
             class takeFromCargoContainers {};
             class hasFromCargoContainers {};
             class removeStock {};

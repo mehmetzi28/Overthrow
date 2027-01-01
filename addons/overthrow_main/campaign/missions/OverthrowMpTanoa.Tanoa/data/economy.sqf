@@ -10,6 +10,7 @@ OT_economicData = [
     [[12507.4, 7820.99, 0], "Ouméré Banana Plantations", "", "ACE_Banana"],
     [[8526.85, 12467.3, 0], "Roadhouse"],
     [[11921.1, 10206.5, 0], "Red Spring Surface Mine", "", "OT_Steel"],
+    [[7135, 8115, 0], "Lifou Plastics", "", "OT_Plastic"],
     [[12383, 14135.3, 0], "Ravi-ta Island Resort"],
     [[4687.63, 3590.75, 0], "Katkoula Sugar Plantations", "", "OT_Sugarcane"],
     [[8026.38, 8946.16, 0], "Lifou Sugar Plantations", "", "OT_Sugarcane"],
