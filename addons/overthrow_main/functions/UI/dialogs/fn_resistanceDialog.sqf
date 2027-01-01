@@ -85,6 +85,9 @@ private _income = 0;
         };
     };
 } forEach (server getVariable ["GEURowned", []]);
+if ("Factory" in (server getVariable ["GEURowned", []])) then {
+    _wages = _wages + ((server getVariable ["Factoryemploy", 2]) * ([] call OT_fnc_factoryWage) * 6);
+};
 
 private _balance = _totax - _wages;
 private _text = "<t align='center' size='0.7'>Balance Sheet (per 6 hrs)</t><br/>";

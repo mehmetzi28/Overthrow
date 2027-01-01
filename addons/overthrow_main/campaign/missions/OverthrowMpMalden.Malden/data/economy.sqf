@@ -1,5 +1,7 @@
 OT_economicData = [
     [[7771.07, 7551.41, 0], "Lumberyard", "", "OT_Wood"],
+    [[7135, 7025, 0], "Dourdan Foundry", "", "OT_Steel"],
+    [[5655, 6993, 0], "Arudy Plastics", "", "OT_Plastic"],
     [[3648.58, 3431.52, 0], "La Riviere Shiraz", "", "OT_Grapes"],
     [[3794.2, 3136.28, 0], "La Riviere Cabernet", "", "OT_Grapes"],
     [[4481.35, 4279.98, 0], "Blanches Cabernet", "", "OT_Grapes"],

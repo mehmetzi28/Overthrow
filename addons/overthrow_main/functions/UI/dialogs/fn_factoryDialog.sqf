@@ -3,6 +3,7 @@ createDialog 'OT_dialog_factory';
 private _cursel = lbCurSel 1500;
 lbClear 1500;
 private _done = [];
+private _level = [] call OT_fnc_factoryLevel;
 
 {
     if (isClass (configFile >> "CfgWeapons" >> _x)) then {
@@ -14,7 +15,12 @@ private _done = [];
 
     (_x call OT_fnc_getClassDisplayInfo) params ["_pic", "_name"];
 
-    private _idx = lbAdd [1500, format ["%1", _name]];
+    private _needed = _x call OT_fnc_factoryItemLevel;
+    private _locked = _needed > _level;
+    if (_locked) then { _name = format ["%1 (level %2)", _name, _needed] };
+
+    private _idx = lbAdd [1500, _name];
+    if (_locked) then { lbSetColor [1500, _idx, [0.5, 0.5, 0.5, 1]] };
     lbSetPicture [1500, _idx, _pic];
     lbSetData [1500, _idx, _x];
 } forEach (server getVariable ["GEURblueprints", []]);

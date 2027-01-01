@@ -3,7 +3,7 @@ diag_log "Overthrow: Virtualization start";
 {
     _x params ["_p", "_i"];
     [_p, OT_fnc_spawnBusinessEmployees, [_p, _i]] call OT_fnc_registerSpawner;
-} forEach (OT_economicData);
+} forEach (OT_economicData + [[OT_factoryPos, "Factory"]]);
 
 diag_log format ["Overthrow: %1 businesses virtualized", count OT_economicData];
 

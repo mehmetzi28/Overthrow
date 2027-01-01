@@ -31,6 +31,7 @@ if ((_b select 1) isEqualTo "Business") then {
                 private _money = [] call OT_fnc_resistanceFunds;
                 if (_money >= _price) then {
                     [-_price] call OT_fnc_resistanceFunds;
+                    server setVariable ["factoryLevel", 1, true];
                     server setVariable ["GEURowned", _owned + [_name], true];
                     server setVariable [format ["%1employ", _name], 2, true];
                     _pos remoteExec ["OT_fnc_resetSpawn", 2, false];

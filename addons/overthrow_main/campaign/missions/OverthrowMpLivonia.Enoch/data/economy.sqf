@@ -5,6 +5,8 @@ OT_economicData = [
     [[5180.36, 10351, 0], "Gliniska Farm"],
     [[1352.23, 8005, 0], "Topolin Farm"],
     [[1223.91, 8923.21, 0], "Topolin Quarry"],
+    [[7400, 6400, 0], "Radunin Steelworks", "", "OT_Steel"],
+    [[6230, 7920, 0], "Nidek Plastics", "", "OT_Plastic"],
     [[5210.57, 5668.39, 0], "Huta Sawmill", "OT_Wood", "OT_Lumber"]
 ];
 OT_factoryPos = [7343.56, 2838.22, 0];

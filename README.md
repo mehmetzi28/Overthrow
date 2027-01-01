@@ -14,6 +14,8 @@ The goal is to modernise Overthrow: fix long-standing bugs, make it run better a
 * Operations: ambush a supply convoy, rescue prisoners or sabotage NATO equipment, close to where you are
 * Clearer jobs: every job says what to do, where, for how much and by when, shows its progress and marks the next place on the map
 * New jobs: find a lost shipment, bring back a stolen car, clear old mines or plant a listening device at a NATO base
+* A bigger factory: hire workers to build faster, upgrade it through three levels up to tanks and attack aircraft, and have your businesses deliver wood, steel and plastic to it
+* New businesses that make plastic on every map, and steel on Livonia and Malden
 * Co-op fixes: recruits and squads of other players are kept
 * Fixes for selling, exporting, warehouses, factories, delivery jobs and Arma 3 2.18+ buttons
 * Zeus tools for battles and player money (with Zeus Enhanced)

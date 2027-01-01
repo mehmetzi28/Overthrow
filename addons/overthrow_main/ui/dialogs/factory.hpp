@@ -153,11 +153,47 @@ class OT_dialog_factory {
         class RscButton_1608: RscOverthrowButton {
             idc = 1608;
             text = "Reverse-Engineer"; //--- ToDo: Localize;
-            x = "0.432969 * safeZoneW + safeZoneX";
-            y = "0.797 * safeZoneH + safeZoneY";
-            w = "0.128906 * safeZoneW";
+            x = "0.216406 * safeZoneW + safeZoneX";
+            y = "0.808 * safeZoneH + safeZoneY";
+            w = "0.144375 * safeZoneW";
             h = "0.066 * safeZoneH";
             action = "closeDialog 0; [] call OT_fnc_reverseEngineerDialog;";
+        };
+        class RscButton_1609: RscOverthrowButton {
+            idc = 1609;
+            text = "Hire"; //--- ToDo: Localize;
+            x = "0.365937 * safeZoneW + safeZoneX";
+            y = "0.808 * safeZoneH + safeZoneY";
+            w = "0.0670312 * safeZoneW";
+            h = "0.066 * safeZoneH";
+            action = "[1] call OT_fnc_factoryWorkers";
+        };
+        class RscButton_1610: RscOverthrowButton {
+            idc = 1610;
+            text = "Fire"; //--- ToDo: Localize;
+            x = "0.438125 * safeZoneW + safeZoneX";
+            y = "0.808 * safeZoneH + safeZoneY";
+            w = "0.0670312 * safeZoneW";
+            h = "0.066 * safeZoneH";
+            action = "[-1] call OT_fnc_factoryWorkers";
+        };
+        class RscButton_1611: RscOverthrowButton {
+            idc = 1611;
+            text = "Supply: On"; //--- ToDo: Localize;
+            x = "0.510313 * safeZoneW + safeZoneX";
+            y = "0.808 * safeZoneH + safeZoneY";
+            w = "0.103125 * safeZoneW";
+            h = "0.066 * safeZoneH";
+            action = "[] call OT_fnc_factoryToggleSupply";
+        };
+        class RscButton_1612: RscOverthrowButton {
+            idc = 1612;
+            text = "Upgrade"; //--- ToDo: Localize;
+            x = "0.618594 * safeZoneW + safeZoneX";
+            y = "0.808 * safeZoneH + safeZoneY";
+            w = "0.149530 * safeZoneW";
+            h = "0.066 * safeZoneH";
+            action = "[] call OT_fnc_factoryUpgrade";
         };
         class RscListbox_1500: RscOverthrowListBox {
             idc = 1500;
@@ -258,7 +294,14 @@ class OT_dialog_factory {
             x = "0.365937 * safeZoneW + safeZoneX";
             y = "0.522 * safeZoneH + safeZoneY";
             w = "0.402187 * safeZoneW";
-            h = "0.275 * safeZoneH";
+            h = "0.176 * safeZoneH";
+        };
+        class RscStructuredText_1105: RscOverthrowStructuredText {
+            idc = 1105;
+            x = "0.365937 * safeZoneW + safeZoneX";
+            y = "0.703 * safeZoneH + safeZoneY";
+            w = "0.402187 * safeZoneW";
+            h = "0.094 * safeZoneH";
         };
         ////////////////////////////////////////////////////////
         // GUI EDITOR OUTPUT END

@@ -15,6 +15,7 @@ if (isNull _group) then {
 
     private _civ = _group createUnit [OT_civType_worker, _pos, [], 0, "NONE"];
 
+    _civ setVariable ["shopcheck", true, true]; // The cleanup of crowded towns leaves them alone
     _civ setBehaviour "SAFE";
     private _identity = call OT_fnc_randomLocalIdentity;
     _identity set [1, ""]; // Retain original worker clothes

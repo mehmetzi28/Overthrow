@@ -18,7 +18,7 @@ private _blueprints = server getVariable ["GEURblueprints", []];
 } forEach (_playerstock);
 
 {
-    if (!(_x isKindOf "Animal") && !(_x isKindOf "CaManBase") && alive _x && (damage _x) isEqualTo 0) then {
+    if (!(_x isKindOf "Animal") && !(_x isKindOf "CaManBase") && alive _x && (damage _x) isEqualTo 0 && !(typeOf _x in _blueprints) && (unitIsUAV _x || { (crew _x) isEqualTo [] })) then {
         private _cls = typeOf _x;
         (_cls call OT_fnc_getClassDisplayInfo) params ["_pic", "_name"];
 

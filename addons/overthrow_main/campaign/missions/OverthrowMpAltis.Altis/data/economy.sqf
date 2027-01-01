@@ -5,6 +5,7 @@ OT_economicData = [
     [[21319.1, 10421.5, 0], "Surf Club"],
     [[16596.7, 12764.5, 0], "Altis Financial Services"],
     [[17092.5, 11294.6, 0], "Pyrgos Mines", "", "OT_Steel"],
+    [[12850, 14900, 0], "Stavros Plastics", "", "OT_Plastic"],
     [[12146.1, 8418.28, 0], "Vikos Lumberyard", "", "OT_Wood"],
     [[17139.3, 13050.5, 0], "Pyrgos Vineyard", "", "OT_Grapes"],
     [[18123.6, 13022.5, 0], "Olive Plantation", "", "OT_Olives"],
